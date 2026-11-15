@@ -7,9 +7,9 @@ stats:
   - { value: "6", label: "dashboard modes" }
   - { value: "2", label: "builders" }
   - { value: "9", label: "naming audit checks" }
-order: 2
+order: 3
 status: private
-repo: "https://github.com/zihjyunderek/City_Demo"
+repo: "https://github.com/zihjyunderek/City-Demo"
 ---
 
 The city research runs a long chain for every city: about a hundred tract metrics, factor analysis, dimension indices, clusters, and an MGWR of resident satisfaction on the dimensions. City-Demo turns one run of that chain into a single HTML file that a reviewer can open without any setup and read from the first metric to the last coefficient.
