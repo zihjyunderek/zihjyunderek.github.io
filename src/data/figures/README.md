@@ -23,7 +23,7 @@ Source: U.S. Census Bureau, American Community Survey 2019–2023 5-year estimat
 
 Maps draw each tract from `geometry/nyc_tracts.json`: one SVG path per GEOID, in drawing units, written by stage `geometry` (`scripts/figures/s06_geometry.py`) from `scripts/figures/data/geometry/nyc_tracts_2023.shp`. Those shapes are U.S. Census Bureau TIGER/Line 2023 census tracts clipped to the shoreline, saved once by `scripts/extract_tracts.py` with GEOID as their only attribute. The map CSVs name each tract by GEOID and carry no coordinates.
 
-`city-milestone/study_cities.csv` and `geometry/study_cities.json` are an illustration, not an analysis: the census tracts of the 15 city research study cities, each city fitted to its own square, shaded by tract area within the city. `scripts/draw_study_cities.py` draws them from TIGER/Line 2023 tract layers, reading nothing but the shapes and the land area (to leave water-only tracts out). The layers are about 30 MB and are not committed.
+`gensler-milestone/study_cities.csv` and `geometry/study_cities.json` are an illustration, not an analysis: the census tracts of the 15 city research study cities, each city fitted to its own square, shaded by tract area within the city. `scripts/draw_study_cities.py` draws them from TIGER/Line 2023 tract layers, reading nothing but the shapes and the land area (to leave water-only tracts out). The layers are about 30 MB and are not committed.
 
 These pages describe client work whose data is confidential. Their figures show the same methods on public data and are not the client's results.
 

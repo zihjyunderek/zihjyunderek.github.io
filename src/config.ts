@@ -13,7 +13,7 @@ export const SITE = {
    */
   alternateName: '黃子竣',
   shortName: 'Derek Huang',
-  jobTitle: 'Data Analyst',
+  jobTitle: 'Project Consultant',
   /** Current employer. Leave '' between roles; JSON-LD then omits worksFor. */
   org: '',
   title: 'Zih-Jyun (Derek) Huang 黃子竣',
@@ -63,11 +63,13 @@ export const PERSON_ID = `${SITE.url}/#person`;
 export const WEBSITE_ID = `${SITE.url}/#website`;
 
 /**
- * Display labels for the four project areas, in the order the projects page
- * lists them (sentence case, per site rules). Project names follow the area:
- * city research-*, City-*, GW-* and the spatial methods, then finance.
+ * Display labels for the project areas, in the order the projects page lists
+ * them (sentence case, per site rules). Project names follow the area:
+ * Gensler-*, city research-*, GW-* and the spatial methods, then finance. An area with
+ * no project (urban) is skipped.
  */
 export const DOMAINS: Record<string, string> = {
+  gensler: 'Gensler',
   city: 'city research',
   urban: 'Urban analytics',
   spatial: 'Geospatial statistics',

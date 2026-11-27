@@ -1,13 +1,13 @@
 ---
 title: "City-Typology"
 tagline: "Which kinds of neighborhood design go with how residents rate their city: regional profiles from clustering, multipliers from MGWR, and competing dimension designs tested on a fixed gate across 15 cities."
-domain: urban
+domain: city
 stack: ["Python", "Factor analysis", "Genetic algorithm", "MGWR"]
 stats:
   - { value: "15", label: "cities" }
   - { value: "6", label: "competing dimension splits" }
   - { value: "fixed", label: "gate before results" }
-order: 9
+order: 4
 status: private
 repo: "https://github.com/zihjyunderek/City-Typology"
 ---

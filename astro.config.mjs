@@ -26,6 +26,15 @@ export default defineConfig({
     '/projects/pygwpcc': '/projects/gw-corr/',
     '/projects/spatial-factor-analysis': '/projects/spatial-fa/',
     '/projects/python-notebook-toolkit': '/projects/',
+    // 2026-11-27: repositories renamed (City-Milestone -> Gensler-Milestone, City-* -> city research-*);
+    // City-Size-Demo became a work task and Gensler-data is no longer listed.
+    '/projects/city-milestone': '/projects/gensler-milestone/',
+    '/projects/city-clusters': '/projects/city-clusters/',
+    '/projects/city-indices': '/projects/city-indices/',
+    '/projects/city-survey': '/projects/city-survey/',
+    '/projects/city-typology': '/projects/city-typology/',
+    '/projects/city-size-demo': '/projects/',
+    '/projects/gensler-data': '/projects/',
   },
   integrations: [
     // Project pages that show figures are `.mdx`, so prose can place a
