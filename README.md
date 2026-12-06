@@ -108,7 +108,7 @@ How a figure has to look (spacing, grouping, wording, color) is set down in `doc
 python scripts/fetch_acs.py                      # once; reads CENSUS_API_KEY from the gitignored .env
 python scripts/extract_tracts.py PATH/TO/tracts.shp  # once; keeps GEOID and the polygon, nothing else
 python scripts/draw_study_cities.py PATH/TO/shapefiles  # once; the Gensler-Milestone drawing, shapes only
-pip install -r scripts/requirements-figures.txt
+uv sync
 python scripts/build_figures.py                  # all stages; the MGWR stage takes about fifteen minutes
 python scripts/build_figures.py index archetypes # or only the stages named
 ```
@@ -129,7 +129,7 @@ npm run dev       # dev server at http://localhost:4321 (hot reload)
 npm run build     # static output to ./dist
 npm run preview   # serve the production build locally
 
-python scripts/build_cv.py    # regenerate the CV PDF (needs: pip install reportlab)
+uv run python scripts/build_cv.py    # regenerate the CV PDF
 ```
 
 Windows one-click: `scripts/dev.bat` (dev server) or `scripts/preview.bat` (production build + preview). Both auto-install on first run. Full workflow in Chinese: `docs/local-dev.md`.
