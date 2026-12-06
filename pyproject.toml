@@ -1,0 +1,32 @@
+[project]
+name = "zihjyunderek-github-io"
+version = "0.1.0"
+description = "Figure builds for the personal site"
+readme = "README.md"
+requires-python = ">=3.14"
+authors = [{ name = "Zih Jyun Huang (Derek)", email = "derek4953098@gmail.com" }]
+dependencies = [
+    "numpy>=2.5.3",
+    "pandas>=3.0.5",
+    "scipy>=1.18.1",
+    "scikit-learn>=1.9.1",
+    "mgwr>=2.2.1",
+    "spglm>=1.1.0",
+    "libpysal>=4.15.1",
+    "esda>=2.10.0",
+    "kmedoids>=0.5.5",
+    "shapely>=2.2.0",
+    "geopandas>=1.2.0",
+    "pyogrio>=0.13.0",
+    "reportlab>=5.1.3",
+]
+
+[dependency-groups]
+dev = ["ruff>=0.14"]
+
+[tool.uv]
+package = false
+
+[tool.ruff]
+line-length = 120
+target-version = "py314"
