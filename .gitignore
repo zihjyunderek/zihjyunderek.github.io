@@ -21,7 +21,6 @@ __pycache__/
 *.pem
 *.key
 
-
 # Logs and caches
 *.log
 .cache/
