@@ -1,0 +1,6 @@
+Method,Breaches,"Rate, %",Kupiec p,Christoffersen p
+Historical sim.,102,1.14,0.20,< 0.001
+Normal,184,2.05,< 0.001,< 0.001
+Student-t,143,1.59,< 0.001,< 0.001
+EWMA,193,2.15,< 0.001,< 0.001
+Filtered HS,96,1.07,0.51,0.013

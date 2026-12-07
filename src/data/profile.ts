@@ -197,6 +197,6 @@ export const skillGroups = [
   },
   {
     name: 'Practice',
-    items: 'Data visualization, agentic workflows with AI coding agents, project management',
+    items: 'Data visualization, coding with AI agents, project management',
   },
 ];

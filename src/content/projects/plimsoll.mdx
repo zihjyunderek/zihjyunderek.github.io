@@ -1,0 +1,81 @@
+---
+title: "Plimsoll"
+tagline: "A market-risk engine where every estimator cites its paper and every number has a test: VaR and expected shortfall, backtests, Euler risk allocation and limits, run here on 35 years of the TAIEX."
+domain: finance
+stack: ["Python", "NumPy", "SciPy", "PostgreSQL"]
+stats:
+  - { value: "5", label: "VaR methods" }
+  - { value: "8,969", label: "daily TAIEX forecasts" }
+  - { value: "1.07%", label: "FHS breach rate at 99%" }
+order: 16
+status: public
+repo: "https://github.com/zihjyunderek/Plimsoll"
+basis: public-data
+---
+
+Plimsoll measures the market risk of a book: Value-at-Risk and expected shortfall from five estimators, the standard backtests, Euler allocation of VaR to positions, stress windows and limit use. The name comes from the load line painted on a ship's hull; a risk limit is the same line drawn on a portfolio.
+
+Each estimator follows its published form (RiskMetrics EWMA, historical and filtered historical simulation, normal and Student-t), each forecast uses only the returns before its day, and each formula is pinned by a test; `docs/methodology.md` lists the source and the test for every one. The repository also runs a synthetic three-asset demo with a fixed seed, so anyone can reproduce it without market data.
+
+## Thirty-five years of the TAIEX
+
+The example on this page runs the engine on the Taiwan Stock Exchange's daily close of the TAIEX from January 1990 to November 2026. Every method forecasts the next day's VaR from the 500 returns before it, which gives 8,969 daily forecasts from 1992 on. A well-calibrated 99% VaR is breached on 1% of days, so the ratio of the breach rate to the nominal rate should be close to one.
+
+<Figure
+  data="breach_ratio.csv"
+  type="dot"
+  x="ratio"
+  y="method"
+  color="level"
+  reference={1}
+  referenceLabel="As often as the level says"
+  xLabel="Breach rate divided by the nominal rate"
+  title="How often each method's VaR was breached, relative to its level"
+  caption="Right of the line the method understated risk. A ratio of 2 at 99% means losses beyond the VaR on 2% of days instead of 1%. Historical sim.: historical simulation. EWMA: RiskMetrics, normal with exponentially weighted volatility. Filtered HS: filtered historical simulation."
+  source="Plimsoll, examples/taiex (summary.csv). TAIEX daily close, Taiwan Stock Exchange, 1990-01-04 to 2026-11-27."
+/>
+
+The normal and EWMA models are breached about twice as often as they should be at 99%: TAIEX returns have fatter tails than a normal distribution allows. Historical simulation gets the average right but adapts slowly. Filtered historical simulation, which scales past returns by today's volatility, is breached on 1.07% of days at 99% and 2.68% at 97.5%.
+
+<Figure
+  data="tests.csv"
+  type="table"
+  title="Backtests of the 99% VaR"
+  caption="Kupiec tests whether the breach rate equals 1%. Christoffersen adds whether breaches arrive independently of each other. Small p-values reject the model."
+  source="Plimsoll, examples/taiex (summary.csv)."
+/>
+
+Only historical and filtered historical simulation pass the Kupiec test. None of the five passes the conditional-coverage test at 5%: even filtered historical simulation (p = 0.013) sees breaches cluster in turbulent weeks more than chance allows.
+
+## The supervisor's view
+
+Basel's traffic light counts the breaches of the 99% VaR in the last 250 trading days: up to 4 is green, 5 to 9 yellow, 10 or more red. Yellow and red raise the multiplier a bank applies to its VaR when it sets market-risk capital.
+
+<Figure
+  data="zones.csv"
+  type="cell"
+  x="year"
+  y="method"
+  color="zone"
+  text="code"
+  order="Green, Yellow, Red"
+  title="Worst Basel zone reached in each year, 1993 to 2026"
+  caption="For each year, the zone of the worst 250-day window ending in that year. G green, Y yellow, R red."
+  source="Plimsoll, examples/taiex (zones_by_year.csv)."
+/>
+
+The normal model ends 17 of 34 years in the red zone, EWMA 5, historical simulation 1 (2025) and filtered historical simulation none.
+
+<Figure
+  data="episodes.csv"
+  type="table"
+  title="Breaches of the 99% VaR in five stress episodes"
+  caption="Expected: the number of breaches a correct 99% VaR would show over the episode's trading days."
+  source="Plimsoll, examples/taiex (episodes.csv). Episodes: Aug 1997 to Dec 1998, Mar 2000 to Oct 2001, May 2008 to Mar 2009, Jan to Apr 2020, Jan to Oct 2022."
+/>
+
+In the 2008 crisis the normal model was breached 16 times where about 2 were expected; filtered historical simulation was not breached at all. In the first months of the pandemic every method was breached at least twice where fewer than one breach was expected.
+
+## Engineering
+
+The package is four modules, one per step, plus the demo and a command line: estimators and rolling forecasts, backtests (Kupiec, Christoffersen, dynamic quantile, Basel traffic light, FZ0 loss for VaR and ES together), book returns with component VaR and stress windows, and limits. A PostgreSQL schema with read-only and writer roles holds runs for later comparison. The code and the TAIEX example are in the [Plimsoll repository](https://github.com/zihjyunderek/Plimsoll).

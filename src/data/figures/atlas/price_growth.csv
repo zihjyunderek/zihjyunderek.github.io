@@ -1,0 +1,49 @@
+city,year,change,price
+Taipei,2019,0,591
+Taipei,2020,4,614
+Taipei,2021,8,641
+Taipei,2022,15,680
+Taipei,2023,18,698
+Taipei,2024,28,758
+Taipei,2025,33,785
+Taipei,2026 H1,38,815
+New Taipei,2019,0,329
+New Taipei,2020,3,340
+New Taipei,2021,11,364
+New Taipei,2022,19,390
+New Taipei,2023,24,406
+New Taipei,2024,39,457
+New Taipei,2025,41,463
+New Taipei,2026 H1,42,468
+Taichung,2019,0,198
+Taichung,2020,3,204
+Taichung,2021,12,222
+Taichung,2022,23,244
+Taichung,2023,29,256
+Taichung,2024,42,281
+Taichung,2025,39,275
+Taichung,2026 H1,38,273
+Taoyuan,2019,0,185
+Taoyuan,2020,3,190
+Taoyuan,2021,6,195
+Taoyuan,2022,18,218
+Taoyuan,2023,29,239
+Taoyuan,2024,45,268
+Taoyuan,2025,44,267
+Taoyuan,2026 H1,45,268
+Kaohsiung,2019,0,169
+Kaohsiung,2020,3,175
+Kaohsiung,2021,16,196
+Kaohsiung,2022,29,218
+Kaohsiung,2023,47,247
+Kaohsiung,2024,72,290
+Kaohsiung,2025,52,256
+Kaohsiung,2026 H1,57,265
+Tainan,2019,0,155
+Tainan,2020,6,164
+Tainan,2021,15,178
+Tainan,2022,30,202
+Tainan,2023,43,222
+Tainan,2024,59,248
+Tainan,2025,56,241
+Tainan,2026 H1,58,245

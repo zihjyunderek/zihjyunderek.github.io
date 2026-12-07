@@ -1,0 +1,11 @@
+method,level,ratio
+Historical sim.,99% VaR,1.14
+Normal,99% VaR,2.05
+Student-t,99% VaR,1.59
+EWMA,99% VaR,2.15
+Filtered HS,99% VaR,1.07
+Historical sim.,97.5% VaR,1.05
+Normal,97.5% VaR,1.29
+Student-t,97.5% VaR,1.25
+EWMA,97.5% VaR,1.49
+Filtered HS,97.5% VaR,1.07
