@@ -1,0 +1,37 @@
+city,age,gap
+Taipei,0-5 years,0
+Taipei,5-10 years,-15
+Taipei,10-20 years,-19
+Taipei,20-30 years,-32
+Taipei,30-40 years,-33
+Taipei,40+ years,-38
+New Taipei,0-5 years,0
+New Taipei,5-10 years,-14
+New Taipei,10-20 years,-19
+New Taipei,20-30 years,-29
+New Taipei,30-40 years,-39
+New Taipei,40+ years,-36
+Taichung,0-5 years,0
+Taichung,5-10 years,-4
+Taichung,10-20 years,-5
+Taichung,20-30 years,-29
+Taichung,30-40 years,-35
+Taichung,40+ years,-30
+Taoyuan,0-5 years,0
+Taoyuan,5-10 years,-7
+Taoyuan,10-20 years,-14
+Taoyuan,20-30 years,-27
+Taoyuan,30-40 years,-38
+Taoyuan,40+ years,-31
+Kaohsiung,0-5 years,0
+Kaohsiung,5-10 years,-13
+Kaohsiung,10-20 years,-17
+Kaohsiung,20-30 years,-36
+Kaohsiung,30-40 years,-46
+Kaohsiung,40+ years,-44
+Tainan,0-5 years,0
+Tainan,5-10 years,-3
+Tainan,10-20 years,-9
+Tainan,20-30 years,-27
+Tainan,30-40 years,-38
+Tainan,40+ years,-38

@@ -1,0 +1,6 @@
+Episode,Expected,Historical sim.,Normal,Student-t,EWMA,Filtered HS
+1997-98 Asian crisis,3.9,6,12,10,10,3
+2000-01 tech bust,4.3,10,11,10,6,2
+2008 financial crisis,2.3,6,16,10,5,0
+2020 pandemic,0.6,6,10,9,5,2
+2022 rate shock,2.0,2,8,4,4,3

@@ -1,0 +1,103 @@
+---
+title: "Atlas"
+tagline: "A spatial database of Taiwan's housing, population and access built from open government data. First study: prices, rents and gross yields in the six municipalities, 2019 to 2026."
+domain: urban
+stack: ["Python", "PostGIS", "pandas", "GeoPandas"]
+stats:
+  - { value: "1.19M", label: "records after cleaning" }
+  - { value: "31", label: "quarterly releases" }
+  - { value: "6", label: "municipalities" }
+  - { value: "+58%", label: "Tainan prices since 2019" }
+featured: true
+order: 1
+status: public
+repo: "https://github.com/zihjyunderek/Atlas"
+basis: public-data
+---
+
+Atlas collects Taiwan's open government data on housing, population and access into one PostgreSQL and PostGIS database, then runs studies on it. Everything in it is public: the Ministry of the Interior's actual price registration of property transactions, boundaries from the National Land Surveying and Mapping Center, and population and access layers to come. Each download is recorded with its URL, size, checksum and licence, so any table can be rebuilt from the sources.
+
+The first study reads 31 quarterly releases, from the first quarter of 2019 to the third quarter of 2026, for Taipei, New Taipei, Taoyuan, Taichung, Tainan and Kaohsiung. After cleaning, that is 718,372 sales of existing homes, 326,451 presale contracts and 149,252 whole-unit leases signed up to June 2026.
+
+## Putting every price on one footing
+
+The registration files list the total price and the total area, both including any parking space. The study takes the parking space's own price and area out before computing NT$ per ping (3.3 m²), and drops records that bundle a parking space without pricing it. It also drops special-relationship sales, presale completions filed as ordinary sales, cancelled presale contracts and the top and bottom 1% of unit prices in each city and year. Rents come from whole-unit leases only, since a room in a shared flat is a different product.
+
+## Prices since 2019
+
+<Figure
+  data="price_growth.csv"
+  type="cell"
+  x="year"
+  y="city"
+  color="change"
+  text="price"
+  title="Median price of existing homes, by city and year"
+  caption="The number in each cell is the median price in NT$ thousand per ping, parking excluded. The shade is the change since 2019: darker means a larger rise. 2026 covers contracts signed from January to June."
+  source="Atlas, studies/2026-12_Prices-and-Rents (city_year.csv). Actual price registration, Ministry of the Interior, releases 108S1 to 115S3."
+/>
+
+Prices rose everywhere, and fastest where they started lowest. By the first half of 2026 the median existing home cost 58% more per ping than in 2019 in Tainan and 57% more in Kaohsiung, against 38% in Taipei. Kaohsiung peaked in 2024 at NT$290,000 per ping and fell 12% the following year. Taoyuan, Taichung and Tainan have been flat since 2024, while Taipei kept rising, to NT$815,000 per ping.
+
+## Districts of Taipei and New Taipei
+
+<Figure
+  data="district_map.csv"
+  type="map"
+  geometry="taipei_districts"
+  place="towncode"
+  color="value"
+  toggle="view"
+  blank="Fewer than 30 records"
+  title="Price, rent and gross yield by district, July 2025 to June 2026"
+  caption="Each shape is a district. Switch views to compare the price of a home, the rent it earns and the ratio of the two. Gross yield is twelve months of median rent divided by the median price, before costs and vacancy."
+  source="Atlas, studies/2026-12_Prices-and-Rents (district_latest.csv). Boundaries: Ministry of the Interior, via the taiwan-atlas package."
+/>
+
+Daan and Zhongzheng are the most expensive districts, at about NT$1.05 million per ping. Rents do not follow prices one for one: Zhongzheng returns 1.37% a year before costs, the lowest of the 32 districts with enough leases, while Zhongshan returns 2.17% at a lower price. Across Taipei, yields fell from 1.84% in 2023 to 1.59% in the first half of 2026, because prices rose faster than rents.
+
+<Figure
+  data="yield.csv"
+  type="cell"
+  x="year"
+  y="city"
+  color="yield"
+  text="yield"
+  title="Gross rental yield by city and year, %"
+  caption="Twelve months of median rent per ping divided by the median price per ping. Whole-unit leases are recorded in useful numbers only from 2023, so the series starts there."
+  source="Atlas, studies/2026-12_Prices-and-Rents (city_year.csv)."
+/>
+
+## New homes, presale and age
+
+<Figure
+  data="presale.csv"
+  type="dot"
+  x="price"
+  y="city"
+  color="contract"
+  xLabel="Median price, NT$ thousand per ping"
+  title="Presale contracts against existing homes up to five years old"
+  caption="July 2025 to June 2026. A presale contract buys a home before it is built; the comparison is with homes completed in the last five years in the same city."
+  source="Atlas, studies/2026-12_Prices-and-Rents (presale_premium.csv)."
+/>
+
+A presale contract costs more per ping than a home finished in the last five years in every city. The gap is 8% in Taipei, 11% in New Taipei and 52% in Taichung.
+
+<Figure
+  data="age_gap.csv"
+  type="cell"
+  x="age"
+  y="city"
+  color="gap"
+  text="gap"
+  title="Price by building age, against homes up to five years old, %"
+  caption="Median price per ping of each age band compared with the band of homes up to five years old, in the same city, July 2025 to June 2026."
+  source="Atlas, studies/2026-12_Prices-and-Rents (age_profile.csv)."
+/>
+
+The discount for age grows in steps. Homes 30 to 40 years old sell 33% to 46% below new ones; in Taichung and Tainan the first ten years cost less than 5%, in Taipei and New Taipei about 15%.
+
+## What comes next
+
+The next study asks whether the premium for living near a metro station differs across districts, with a hedonic model whose coefficients vary in space (MGWR). That needs each transaction placed on the map first. The code, the tests and every table above are in the [Atlas repository](https://github.com/zihjyunderek/Atlas).

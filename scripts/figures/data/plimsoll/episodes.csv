@@ -1,0 +1,26 @@
+method,episode,days,breaches,expected
+historical,1997-98 Asian crisis,390,6,3.9
+historical,2000-01 tech bust,434,10,4.34
+historical,2008 financial crisis,228,6,2.28
+historical,2020 pandemic,64,6,0.64
+historical,2022 rate shock,202,2,2.02
+normal,1997-98 Asian crisis,390,12,3.9
+normal,2000-01 tech bust,434,11,4.34
+normal,2008 financial crisis,228,16,2.28
+normal,2020 pandemic,64,10,0.64
+normal,2022 rate shock,202,8,2.02
+student_t,1997-98 Asian crisis,390,10,3.9
+student_t,2000-01 tech bust,434,10,4.34
+student_t,2008 financial crisis,228,10,2.28
+student_t,2020 pandemic,64,9,0.64
+student_t,2022 rate shock,202,4,2.02
+ewma,1997-98 Asian crisis,390,10,3.9
+ewma,2000-01 tech bust,434,6,4.34
+ewma,2008 financial crisis,228,5,2.28
+ewma,2020 pandemic,64,5,0.64
+ewma,2022 rate shock,202,4,2.02
+fhs,1997-98 Asian crisis,390,3,3.9
+fhs,2000-01 tech bust,434,2,4.34
+fhs,2008 financial crisis,228,0,2.28
+fhs,2020 pandemic,64,2,0.64
+fhs,2022 rate shock,202,3,2.02

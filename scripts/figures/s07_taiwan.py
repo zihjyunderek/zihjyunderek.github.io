@@ -1,0 +1,111 @@
+"""Figures for the Atlas page: home prices, rents and yields in Taiwan's six municipalities.
+
+Reads the summary tables of the Atlas study "Prices, rents and yields, 2019-2026"
+(copied to scripts/figures/data/atlas/) and the Taipei and New Taipei district
+boundaries, and writes src/data/figures/atlas/*.csv and the district shapes
+src/data/figures/geometry/taipei_districts.json. No number is computed here that
+the study has not computed: this stage only reshapes, rounds and labels.
+"""
+
+from __future__ import annotations
+
+import json
+import logging
+
+import geopandas as gpd
+import numpy as np
+import pandas as pd
+import shapely
+
+from figures import config
+from figures.s06_geometry import path, project
+
+logger = logging.getLogger(__name__)
+OUT = config.FIGURE_DATA / "atlas"
+
+
+def _read(name: str) -> pd.DataFrame:
+    df = pd.read_csv(config.ATLAS_DATA / name)
+    if "city" in df and not set(df["city"]) <= set(config.ATLAS_CITIES):
+        raise ValueError(f"{name}: unknown cities {set(df['city']) - set(config.ATLAS_CITIES)}")
+    return df
+
+
+def _city_order(df: pd.DataFrame) -> pd.DataFrame:
+    rank = {c: i for i, c in enumerate(config.ATLAS_CITIES)}
+    return df.sort_values("city", key=lambda s: s.map(rank), kind="stable")
+
+
+def geometry() -> dict[str, str]:
+    """Taipei and New Taipei districts as drawing paths; returns district name -> TOWNCODE."""
+    towns = gpd.read_file(config.TAIPEI_TOWNS).sort_values("TOWNCODE")
+    if len(towns) != 41:
+        raise ValueError(f"expected the 41 districts of Taipei and New Taipei, got {len(towns)}")
+    placed, height = project(np.asarray(towns.geometry))
+    simple = shapely.coverage_simplify(placed, config.MAP_TOLERANCE)
+    places = {code: path(shape) for code, shape in zip(towns["TOWNCODE"], simple)}
+    head = {"source": config.TAIPEI_SHAPES_SOURCE, "width": config.MAP_WIDTH, "height": height}
+    lines = [f"{json.dumps(code)}:{json.dumps(d)}" for code, d in places.items()]
+    body = json.dumps(head, separators=(",", ":"))[:-1] + ',"places":{\n' + ",\n".join(lines) + "\n}}\n"
+    config.TAIPEI_SHAPES.write_text(body, encoding="utf-8")
+    logger.info("  > %d districts, drawing %d x %d", len(places), config.MAP_WIDTH, height)
+    city = towns["COUNTYNAME"].map({"台北市": "Taipei", "新北市": "New Taipei"})
+    return dict(zip(city + "|" + towns["TOWNNAME"], towns["TOWNCODE"]))
+
+
+def run() -> None:
+    OUT.mkdir(parents=True, exist_ok=True)
+    codes = geometry()
+
+    # 1. existing-home prices by city and year, shaded by the change since 2019
+    year = _city_order(_read("city_year.csv"))
+    growth = pd.DataFrame({
+        "city": year["city"],
+        "year": year["year"].astype(str).replace({"2026": "2026 H1"}),
+        "change": year["existing_vs_2019_pct"].round(0).astype(int),
+        "price": (year["existing"] / 1000).round(0).astype(int),
+    })
+    growth.to_csv(OUT / "price_growth.csv", index=False)
+
+    # 2. gross yield by city and year, from 2023 (rents are sparse before)
+    y = year[year["year"] >= 2023]
+    yields = pd.DataFrame({
+        "city": y["city"],
+        "year": y["year"].astype(str).replace({"2026": "2026 H1"}),
+        "yield": y["gross_yield_pct"].map("{:.2f}".format),
+    })
+    yields.to_csv(OUT / "yield.csv", index=False)
+
+    # 3. districts of Taipei and New Taipei: price, rent and gross yield
+    dist = _read("district_latest.csv")
+    dist = dist[dist["city"].isin(["Taipei", "New Taipei"])].copy()
+    dist["towncode"] = (dist["city"] + "|" + dist["district"]).map(codes)
+    if dist["towncode"].isna().any():
+        raise ValueError(f"districts without a shape: {dist.loc[dist['towncode'].isna(), 'district'].tolist()}")
+    views = [
+        ("Price, NT$ thousand per ping", (dist["price"] / 1000).map("{:.0f}".format)),
+        ("Rent, NT$ per ping per month", dist["rent"].map("{:.0f}".format)),
+        ("Gross yield, %", dist["gross_yield_pct"].map("{:.2f}".format)),
+    ]
+    # a district with too few records has no value: blank, which the map draws as "No value"
+    views = [(name, v.replace("nan", "")) for name, v in views]
+    rows = [pd.DataFrame({"view": name, "towncode": dist["towncode"], "value": v}) for name, v in views]
+    pd.concat(rows).to_csv(OUT / "district_map.csv", index=False)
+
+    # 4. presale contracts against existing homes up to five years old
+    prem = _city_order(_read("presale_premium.csv"))
+    presale = pd.concat([
+        pd.DataFrame({"city": prem["city"], "contract": "Presale", "price": (prem["presale"] / 1000).round(0).astype(int)}),
+        pd.DataFrame({"city": prem["city"], "contract": "Existing, up to 5 years old",
+                      "price": (prem["existing_0_5"] / 1000).round(0).astype(int)}),
+    ])
+    presale.to_csv(OUT / "presale.csv", index=False)
+
+    # 5. price by building age, against homes up to five years old
+    age = _city_order(_read("age_profile.csv"))
+    pd.DataFrame({
+        "city": age["city"],
+        "age": age["age"].astype(str) + " years",
+        "gap": age["vs_newest_pct"].round(0).astype(int),
+    }).to_csv(OUT / "age_gap.csv", index=False)
+    logger.info("  > wrote %s", ", ".join(sorted(p.name for p in OUT.glob("*.csv"))))

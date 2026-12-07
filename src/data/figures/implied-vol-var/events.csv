@@ -1,0 +1,25 @@
+event,pair,window,atm
+"2018-07-06, US-China tariffs on $34bn",EUR/USD,10 days before,7.44
+"2018-07-06, US-China tariffs on $34bn",USD/JPY,10 days before,6.7
+"2018-07-06, US-China tariffs on $34bn",AUD/USD,10 days before,8.74
+"2019-05-10, US tariff raised to 25%",EUR/USD,10 days before,5.24
+"2019-05-10, US tariff raised to 25%",USD/JPY,10 days before,5.96
+"2019-05-10, US tariff raised to 25%",AUD/USD,10 days before,8.79
+"2019-08-23, tariffs raised from 25% to 30%",EUR/USD,10 days before,5.08
+"2019-08-23, tariffs raised from 25% to 30%",USD/JPY,10 days before,8.28
+"2019-08-23, tariffs raised from 25% to 30%",AUD/USD,10 days before,7.66
+"2025-04-02, universal US tariffs",EUR/USD,10 days before,8.05
+"2025-04-02, universal US tariffs",USD/JPY,10 days before,9.55
+"2025-04-02, universal US tariffs",AUD/USD,10 days before,9.23
+"2018-07-06, US-China tariffs on $34bn",EUR/USD,10 days after,6.28
+"2018-07-06, US-China tariffs on $34bn",USD/JPY,10 days after,6.15
+"2018-07-06, US-China tariffs on $34bn",AUD/USD,10 days after,7.68
+"2019-05-10, US tariff raised to 25%",EUR/USD,10 days after,4.69
+"2019-05-10, US tariff raised to 25%",USD/JPY,10 days after,5.84
+"2019-05-10, US tariff raised to 25%",AUD/USD,10 days after,7.22
+"2019-08-23, tariffs raised from 25% to 30%",EUR/USD,10 days after,5.09
+"2019-08-23, tariffs raised from 25% to 30%",USD/JPY,10 days after,8.11
+"2019-08-23, tariffs raised from 25% to 30%",AUD/USD,10 days after,7.84
+"2025-04-02, universal US tariffs",EUR/USD,10 days after,12.75
+"2025-04-02, universal US tariffs",USD/JPY,10 days after,15.17
+"2025-04-02, universal US tariffs",AUD/USD,10 days after,16.37

@@ -39,14 +39,6 @@ MIN_POPULATION = 500
 MIN_HOUSEHOLDS = 200
 
 # ==========================================================================
-# [Config] Satisfaction score (simulated; no public survey has this structure)
-# ==========================================================================
-SATISFACTION_CITIES = {"City A": 180, "City B": 240, "City C": 150}  # tracts per city
-SATISFACTION_MODES = ("Car", "Walk", "Transit")
-SATISFACTION_QUESTIONS = 4
-SATISFACTION_DECIMALS = 4  # the delivered CSVs are rounded to four decimals
-
-# ==========================================================================
 # [Config] MGWR: what explains rent, and at which spatial scale
 # ==========================================================================
 # column -> (label on the figures, take the logarithm first)
@@ -115,3 +107,22 @@ EXCLUSION_COMPONENTS: dict[str, tuple[str, str, str]] = {
 }
 EXCLUSION_WINSOR = (0.01, 0.99)  # percentiles the components are clipped to before scaling
 INDEX_LABEL = "Exclusion index"
+
+
+# ==========================================================================
+# [Config] Atlas and the risk projects (stages `taiwan` and `risk`)
+# ==========================================================================
+# Copies of the published outputs of the public repositories, refreshed by hand
+# when a repository reruns: Atlas studies/2026-12_Prices-and-Rents/data/,
+# Plimsoll examples/taiex/output/ and demo/output/, G7-VaR results/tables/.
+ATLAS_DATA = REPO_ROOT / "scripts" / "figures" / "data" / "atlas"
+PLIMSOLL_DATA = REPO_ROOT / "scripts" / "figures" / "data" / "plimsoll"
+G7VAR_DATA = REPO_ROOT / "scripts" / "figures" / "data" / "g7-var"
+# Taipei and New Taipei districts: the taiwan-atlas package (MIT; npm, version
+# 2021.9.20), towns-10t.json, which redistributes the Ministry of the Interior's
+# district boundaries (鄉鎮市區界線, TWD97 longitude and latitude).
+TAIPEI_TOWNS = REPO_ROOT / "scripts" / "figures" / "data" / "geometry" / "taipei_towns.geojson"
+TAIPEI_SHAPES = FIGURE_DATA / "geometry" / "taipei_districts.json"
+TAIPEI_SHAPES_SOURCE = "Ministry of the Interior district boundaries, via the taiwan-atlas package (1:10,000)"
+# Cities in the order the Atlas figures list them: by price, highest first.
+ATLAS_CITIES = ["Taipei", "New Taipei", "Taichung", "Taoyuan", "Kaohsiung", "Tainan"]

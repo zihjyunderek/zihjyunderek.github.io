@@ -3,12 +3,13 @@
     python scripts/build_figures.py                # every stage
     python scripts/build_figures.py mgwr index     # only the stages named
 
-Stages read the public ACS extract saved by scripts/fetch_acs.py and the tract
-shapes saved by scripts/extract_tracts.py (no network, no key), and write to
+Stages read the public ACS extract saved by scripts/fetch_acs.py, the tract
+shapes saved by scripts/extract_tracts.py, and the copies of the Atlas, Plimsoll
+and G7-VaR outputs in scripts/figures/data/ (no network, no key), and write to
 src/data/figures/<project>/ and, for the map shapes, src/data/figures/geometry/.
 The site then draws the figures from those files at build time. Settings:
 scripts/figures/config.py.
-Packages: pip install -r scripts/requirements-figures.txt
+Packages: uv sync (pyproject.toml)
 """
 
 from __future__ import annotations
@@ -28,7 +29,8 @@ STAGES = {
     "mgwr": "figures.s02_mgwr",
     "archetypes": "figures.s03_archetypes",
     "index": "figures.s04_exclusion_index",
-    "satisfaction": "figures.s05_satisfaction",
+    "taiwan": "figures.s07_taiwan",
+    "risk": "figures.s08_risk",
 }
 
 

@@ -1,0 +1,171 @@
+method,year,zone,code
+Historical sim.,1993,Green,G
+Historical sim.,1994,Yellow,Y
+Historical sim.,1995,Yellow,Y
+Historical sim.,1996,Green,G
+Historical sim.,1997,Green,G
+Historical sim.,1998,Yellow,Y
+Historical sim.,1999,Green,G
+Historical sim.,2000,Yellow,Y
+Historical sim.,2001,Yellow,Y
+Historical sim.,2002,Green,G
+Historical sim.,2003,Green,G
+Historical sim.,2004,Green,G
+Historical sim.,2005,Green,G
+Historical sim.,2006,Green,G
+Historical sim.,2007,Yellow,Y
+Historical sim.,2008,Yellow,Y
+Historical sim.,2009,Yellow,Y
+Historical sim.,2010,Green,G
+Historical sim.,2011,Green,G
+Historical sim.,2012,Green,G
+Historical sim.,2013,Green,G
+Historical sim.,2014,Green,G
+Historical sim.,2015,Yellow,Y
+Historical sim.,2016,Yellow,Y
+Historical sim.,2017,Green,G
+Historical sim.,2018,Yellow,Y
+Historical sim.,2019,Yellow,Y
+Historical sim.,2020,Yellow,Y
+Historical sim.,2021,Yellow,Y
+Historical sim.,2022,Green,G
+Historical sim.,2023,Green,G
+Historical sim.,2024,Yellow,Y
+Historical sim.,2025,Red,R
+Historical sim.,2026,Yellow,Y
+Normal,1993,Green,G
+Normal,1994,Yellow,Y
+Normal,1995,Yellow,Y
+Normal,1996,Yellow,Y
+Normal,1997,Red,R
+Normal,1998,Red,R
+Normal,1999,Yellow,Y
+Normal,2000,Red,R
+Normal,2001,Red,R
+Normal,2002,Green,G
+Normal,2003,Green,G
+Normal,2004,Green,G
+Normal,2005,Green,G
+Normal,2006,Yellow,Y
+Normal,2007,Red,R
+Normal,2008,Red,R
+Normal,2009,Red,R
+Normal,2010,Green,G
+Normal,2011,Red,R
+Normal,2012,Red,R
+Normal,2013,Green,G
+Normal,2014,Green,G
+Normal,2015,Red,R
+Normal,2016,Red,R
+Normal,2017,Green,G
+Normal,2018,Red,R
+Normal,2019,Red,R
+Normal,2020,Red,R
+Normal,2021,Red,R
+Normal,2022,Yellow,Y
+Normal,2023,Yellow,Y
+Normal,2024,Yellow,Y
+Normal,2025,Red,R
+Normal,2026,Red,R
+Student-t,1993,Green,G
+Student-t,1994,Yellow,Y
+Student-t,1995,Yellow,Y
+Student-t,1996,Yellow,Y
+Student-t,1997,Yellow,Y
+Student-t,1998,Red,R
+Student-t,1999,Yellow,Y
+Student-t,2000,Yellow,Y
+Student-t,2001,Yellow,Y
+Student-t,2002,Green,G
+Student-t,2003,Green,G
+Student-t,2004,Green,G
+Student-t,2005,Green,G
+Student-t,2006,Yellow,Y
+Student-t,2007,Red,R
+Student-t,2008,Red,R
+Student-t,2009,Red,R
+Student-t,2010,Green,G
+Student-t,2011,Yellow,Y
+Student-t,2012,Yellow,Y
+Student-t,2013,Green,G
+Student-t,2014,Green,G
+Student-t,2015,Red,R
+Student-t,2016,Red,R
+Student-t,2017,Green,G
+Student-t,2018,Yellow,Y
+Student-t,2019,Yellow,Y
+Student-t,2020,Red,R
+Student-t,2021,Red,R
+Student-t,2022,Yellow,Y
+Student-t,2023,Green,G
+Student-t,2024,Yellow,Y
+Student-t,2025,Red,R
+Student-t,2026,Yellow,Y
+EWMA,1993,Yellow,Y
+EWMA,1994,Yellow,Y
+EWMA,1995,Red,R
+EWMA,1996,Yellow,Y
+EWMA,1997,Yellow,Y
+EWMA,1998,Red,R
+EWMA,1999,Yellow,Y
+EWMA,2000,Yellow,Y
+EWMA,2001,Yellow,Y
+EWMA,2002,Yellow,Y
+EWMA,2003,Yellow,Y
+EWMA,2004,Yellow,Y
+EWMA,2005,Yellow,Y
+EWMA,2006,Yellow,Y
+EWMA,2007,Yellow,Y
+EWMA,2008,Red,R
+EWMA,2009,Yellow,Y
+EWMA,2010,Red,R
+EWMA,2011,Yellow,Y
+EWMA,2012,Yellow,Y
+EWMA,2013,Yellow,Y
+EWMA,2014,Yellow,Y
+EWMA,2015,Yellow,Y
+EWMA,2016,Yellow,Y
+EWMA,2017,Yellow,Y
+EWMA,2018,Yellow,Y
+EWMA,2019,Yellow,Y
+EWMA,2020,Red,R
+EWMA,2021,Yellow,Y
+EWMA,2022,Yellow,Y
+EWMA,2023,Green,G
+EWMA,2024,Yellow,Y
+EWMA,2025,Yellow,Y
+EWMA,2026,Yellow,Y
+Filtered HS,1993,Green,G
+Filtered HS,1994,Yellow,Y
+Filtered HS,1995,Yellow,Y
+Filtered HS,1996,Green,G
+Filtered HS,1997,Green,G
+Filtered HS,1998,Yellow,Y
+Filtered HS,1999,Green,G
+Filtered HS,2000,Green,G
+Filtered HS,2001,Green,G
+Filtered HS,2002,Green,G
+Filtered HS,2003,Yellow,Y
+Filtered HS,2004,Yellow,Y
+Filtered HS,2005,Green,G
+Filtered HS,2006,Yellow,Y
+Filtered HS,2007,Yellow,Y
+Filtered HS,2008,Green,G
+Filtered HS,2009,Green,G
+Filtered HS,2010,Yellow,Y
+Filtered HS,2011,Yellow,Y
+Filtered HS,2012,Green,G
+Filtered HS,2013,Green,G
+Filtered HS,2014,Yellow,Y
+Filtered HS,2015,Yellow,Y
+Filtered HS,2016,Green,G
+Filtered HS,2017,Green,G
+Filtered HS,2018,Yellow,Y
+Filtered HS,2019,Green,G
+Filtered HS,2020,Green,G
+Filtered HS,2021,Green,G
+Filtered HS,2022,Yellow,Y
+Filtered HS,2023,Green,G
+Filtered HS,2024,Yellow,Y
+Filtered HS,2025,Yellow,Y
+Filtered HS,2026,Green,G
