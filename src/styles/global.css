@@ -66,7 +66,7 @@
   --serif: 'Source Serif 4 Variable', Georgia, 'Times New Roman', serif;
   --mono:  'JetBrains Mono Variable', ui-monospace, 'Cascadia Code', monospace;
 
-  --fs-hero:    clamp(2rem, 4.2vw, 2.5rem);      /* home name */
+  --fs-hero:    clamp(1.875rem, 3.8vw, 2.25rem); /* home name */
   --fs-page:    clamp(1.75rem, 3.6vw, 2.125rem); /* page titles */
   --fs-section: 1.3125rem;                       /* rail section names */
   --fs-item:    1.0625rem;                       /* item titles, group names */

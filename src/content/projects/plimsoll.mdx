@@ -1,6 +1,6 @@
 ---
 title: "Plimsoll"
-tagline: "A market-risk engine where every estimator cites its paper and every number has a test: VaR and expected shortfall, backtests, Euler risk allocation and limits, run here on 35 years of the TAIEX."
+tagline: "A market-risk engine where every estimator cites its paper and every formula is pinned by a test: VaR and expected shortfall, backtests, Euler risk allocation and limits, run here on the TAIEX since 1990."
 domain: finance
 stack: ["Python", "NumPy", "SciPy", "PostgreSQL"]
 stats:
@@ -17,7 +17,7 @@ Plimsoll measures the market risk of a book: Value-at-Risk and expected shortfal
 
 Each estimator follows its published form (RiskMetrics EWMA, historical and filtered historical simulation, normal and Student-t), each forecast uses only the returns before its day, and each formula is pinned by a test; `docs/methodology.md` lists the source and the test for every one. The repository also runs a synthetic three-asset demo with a fixed seed, so anyone can reproduce it without market data.
 
-## Thirty-five years of the TAIEX
+## The TAIEX since 1990
 
 The example on this page runs the engine on the Taiwan Stock Exchange's daily close of the TAIEX from January 1990 to November 2026. Every method forecasts the next day's VaR from the 500 returns before it, which gives 8,969 daily forecasts from 1992 on. A well-calibrated 99% VaR is breached on 1% of days, so the ratio of the breach rate to the nominal rate should be close to one.
 
@@ -64,7 +64,7 @@ Basel's traffic light counts the breaches of the 99% VaR in the last 250 trading
   source="Plimsoll, examples/taiex (zones_by_year.csv)."
 />
 
-The normal model ends 17 of 34 years in the red zone, EWMA 5, historical simulation 1 (2025) and filtered historical simulation none.
+The normal model reaches the red zone in 17 of 34 years, EWMA in 5, historical simulation in 1 (2025) and filtered historical simulation in none.
 
 <Figure
   data="episodes.csv"

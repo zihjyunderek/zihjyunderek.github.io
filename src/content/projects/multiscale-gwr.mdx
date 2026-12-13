@@ -1,6 +1,6 @@
 ---
 title: "MGWR"
-tagline: "Multiscale geographically weighted regression on New York City rents: predictors chosen by AICc, three nested models, a bandwidth for every predictor, and the diagnostics that keep local estimates honest."
+tagline: "Multiscale geographically weighted regression on New York City rents: predictors chosen by AICc, three nested models, a bandwidth for every predictor, and diagnostics for the local estimates."
 domain: spatial
 stack: ["Python", "MGWR", "GWR", "GeoPandas"]
 stats:
@@ -14,7 +14,7 @@ repo: "https://github.com/zihjyunderek/MGWR"
 basis: public-data
 ---
 
-Conventional regression assumes one relationship holds everywhere: that an extra point of income changes rents by the same amount in Manhattan as in Staten Island. Cities do not work that way. **Multiscale Geographically Weighted Regression (MGWR)** fits a coefficient for every place and lets each predictor choose the distance over which its relationship holds. The result is a coefficient surface per variable, not a single number.
+Ordinary regression fits one coefficient per predictor for the whole city, so an extra point of income is assumed to change rents by the same amount in Manhattan as in Staten Island. **Multiscale Geographically Weighted Regression (MGWR)** fits a coefficient for every place and lets each predictor choose the distance over which its relationship holds, which gives a coefficient surface per variable instead of a single number.
 
 > I run this workflow across US cities in the City Design Index, whose data is confidential under NDA. The example below runs the same steps on public American Community Survey data for New York City.
 
@@ -52,7 +52,7 @@ The five predictors are then fitted three ways: one coefficient for the whole ci
   source="Same tracts and predictors as Figure 1."
 />
 
-One city-wide coefficient per predictor explains 65% of the variation in log rent and leaves residuals that cluster on the map (Moran's I 0.111). Letting coefficients vary raises the adjusted R² to 0.729 with one shared bandwidth and to 0.747 with a bandwidth for each predictor, and the clustering disappears. MGWR has the lowest AICc, 3,389 against 3,483 for GWR. Its residual Moran's I is slightly negative (−0.024, p = 0.012): small, but worth watching when a bandwidth is as narrow as 44 tracts.
+One city-wide coefficient per predictor explains 65% of the variation in log rent and leaves residuals that cluster on the map (Moran's I 0.111). Letting coefficients vary raises the adjusted R² to 0.729 with one shared bandwidth and to 0.747 with a bandwidth for each predictor, and the positive clustering disappears. MGWR has the lowest AICc, 3,389 against 3,483 for GWR. Its residual Moran's I is slightly negative (−0.024, p = 0.012): small, but worth watching when a bandwidth is as narrow as 44 tracts.
 
 <Figure
   data="bandwidths.csv"
@@ -67,7 +67,7 @@ One city-wide coefficient per predictor explains 65% of the variation in log ren
   source="Same tracts and predictors as Figure 1. Adaptive bisquare kernel, bandwidths chosen by AICc."
 />
 
-GWR settles on 199 tracts for every term. MGWR spreads the terms from 44 to 1,015 tracts. Income works at the smallest scale: its link with rent changes within a few dozen tracts. Education works at the largest: the 1,015 nearest tracts, almost half the city, inform each local estimate.
+GWR settles on 199 tracts for every term. MGWR spreads the terms from 44 to 1,015 tracts. Income's coefficient varies at the smallest scale, changing within a few dozen tracts. Education's varies at the largest: the 1,015 nearest tracts, almost half the city, inform each local estimate.
 
 <Figure
   data="coefficients.csv"
@@ -110,4 +110,4 @@ City-wide, no predictor is collinear: the largest VIF is 2.37. Inside GWR neighb
   source="Same models as Table 1. Tract boundaries: TIGER/Line 2023 (U.S. Census Bureau)."
 />
 
-Under OLS, neighboring tracts tend to err in the same direction. Under GWR and MGWR the colors mix, which is what the drop in Moran's I in Table 1 measures. The change is subtle to the eye, which is why the statistic is reported beside every residual map.
+Under OLS, neighboring tracts tend to err in the same direction. Under GWR and MGWR the colors mix, which is what the drop in Moran's I in Table 1 measures. The change is hard to see by eye, so the statistic is reported beside every residual map.

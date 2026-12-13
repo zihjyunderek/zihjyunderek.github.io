@@ -4,9 +4,9 @@ tagline: "Master's thesis (NCCU, 2026): forecasting FX spot Value-at-Risk from o
 domain: finance
 stack: ["Python", "Quantile Regression", "CatBoost", "PyTorch"]
 stats:
-  - { value: "G7", label: "currency pairs" }
-  - { value: "VaR", label: "risk forecasting" }
-  - { value: "QR + ML", label: "dual approach" }
+  - { value: "7", label: "currency pairs" }
+  - { value: "13", label: "models compared" }
+  - { value: "6 years", label: "out-of-sample, 2020–2025" }
 featured: true
 order: 15
 repo: "https://github.com/zihjyunderek/G7-VaR"
@@ -14,22 +14,20 @@ status: research
 basis: published
 ---
 
-My master's thesis at NCCU Money and Banking (M.S., 2026): *Forecasting FX Spot Value-at-Risk (VaR) Using Implied Volatility: Evidence from G7 Currency Pairs*. It bridges the two halves of my background: market-risk practice from CTBC and Foxconn treasury internships, and the statistical modeling I use daily. The question is deceptively simple: **can the market's own forward-looking view of volatility predict tomorrow's downside risk better than history can?**
+My master's thesis at NCCU (M.S. Money and Banking, 2026): *Forecasting FX Spot Value-at-Risk (VaR) Using Implied Volatility: Evidence from G7 Currency Pairs*. The question is whether option prices, which carry the market's expectation of future volatility, forecast tomorrow's downside risk better than past returns do.
 
-## The idea
+## Method
 
-Traditional Value-at-Risk looks backward: it estimates how bad a loss could be from the distribution of past returns. But option prices encode the market's *forward* expectation of volatility. This project extracts implied volatilities from FX option chains and uses them as predictors of spot-rate VaR, comparing two estimation philosophies:
+Standard VaR models estimate the loss distribution from past returns. FX options price volatility over the coming week or month, so their implied volatilities, risk reversals and butterflies can enter a VaR model as forward-looking inputs. The thesis compares two ways of using them:
 
-- **Quantile Regression**: models the conditional tail directly, no distributional assumption about returns. You estimate the 1% or 5% quantile as a function of implied vol, rather than estimating a whole distribution and reading off its tail.
-- **Machine Learning (gradient-boosted trees)**: captures nonlinear, regime-dependent relationships between the implied-vol surface and realized tail risk that a linear quantile model would miss.
+- **Quantile regression (QR-IM).** The 1%, 2.5% or 5% quantile of the next day's return is modelled directly as a linear function of the implied-volatility inputs, with no assumption about the shape of the return distribution.
+- **Machine learning.** Gradient-boosted trees, random forests and neural networks take the same inputs and can pick up nonlinear and regime-dependent links that a linear quantile model misses.
 
-## Why it matters
-
-Implied volatility is a leading indicator; realized volatility is a lagging one. A VaR model fed by implied vol can react to a brewing crisis *before* it shows up in the return history, exactly when a risk desk most needs the warning. The project benchmarks implied-vol-driven VaR against classical historical and parametric approaches across all G7 crosses, then backtests coverage with standard exception tests.
+Both are benchmarked against historical simulation, RiskMetrics and GARCH-family models, and every forecast is backtested with the standard coverage and independence tests.
 
 ## Backtest results
 
-The thesis compares 13 models on seven currency pairs (the G7 currencies and USD/TWD). Each model forecasts the 1% VaR every trading day from January 2020 to December 2025, out of sample. A well-calibrated model is breached on 1% of days.
+The thesis compares 13 models on seven currency pairs: six major currencies against the US dollar (EUR, GBP, JPY, CAD, AUD, CHF) and USD/TWD. Each model forecasts the 1% VaR every trading day from January 2020 to December 2025, out of sample. A well-calibrated model is breached on 1% of days.
 
 <Figure
   data="breach_ratio_1pct.csv"
@@ -47,9 +45,9 @@ The thesis compares 13 models on seven currency pairs (the G7 currencies and USD
   source="Thesis Table 5-2. Out-of-sample period January 2020–December 2025, 1,565 daily forecasts per pair (1,470 for USD/TWD)."
 />
 
-Historical simulation and RiskMetrics are breached too often in every pair, on 1.34% to 2.45% of days. GJR-GARCH, XGBoost and LightGBM err the other way, below 1% in every pair. FFNN and RNN understate risk the most, with ratios up to 8.10% and 3.45%.
+Historical simulation and RiskMetrics are breached too often in every pair, on 1.34% to 2.45% of days. GJR-GARCH, XGBoost and LightGBM err the other way, below 1% in every pair. FFNN and RNN understate risk the most, with breach rates up to 8.10% and 3.45%.
 
-Supervisors grade a VaR model with the Basel traffic light: the number of breaches in the last 250 trading days places it in a green, yellow or red zone.
+Supervisors grade a VaR model with the Basel traffic light: the number of breaches in the last 250 trading days puts it in a green, yellow or red zone.
 
 <Figure
   data="basel_zone.csv"
@@ -65,8 +63,27 @@ Supervisors grade a VaR model with the Basel traffic light: the number of breach
   source="Thesis Table 5-10. Window: the last 250 out-of-sample trading days."
 />
 
-QR-IM, GJR-GARCH and all four ensemble models are green in every pair. Each neural network leaves the green zone in at least three pairs, and FFNN and RNN reach red. The thesis singles out LightGBM and CatBoost: both are green in all seven pairs, with breach ratios of 0.27% to 0.89% and 0.54% to 1.15%. The two figures are read together: GJR-GARCH and XGBoost are also green, but only because they overstate risk, which the first figure shows as dots far left of the line.
+QR-IM, GJR-GARCH and all four ensemble models are green in every pair. Each neural network leaves the green zone in at least three pairs, and FFNN and RNN reach red. The thesis singles out LightGBM and CatBoost: both are green in all seven pairs, with breach rates of 0.27% to 0.89% and 0.54% to 1.15%. GJR-GARCH and XGBoost are green too, but because they overstate risk, as the first figure shows with their dots far left of the line.
+
+## Around tariff announcements
+
+Chapter 7 of the thesis follows one-week at-the-money implied volatility around four US tariff announcements, comparing the 10 trading days before each with the 10 days after.
+
+<Figure
+  data="events.csv"
+  type="dot"
+  x="atm"
+  y="event"
+  detail="pair"
+  color="window"
+  xLabel="One-week ATM implied volatility, % a year"
+  title="Implied volatility before and after four US tariff announcements"
+  caption="Each dot is one currency pair (EUR/USD, USD/JPY, AUD/USD): the mean of the 10 trading days before or after the announcement. Hover or tap a dot for the pair."
+  source="Thesis Table 7-1."
+/>
+
+After the three announcements of 2018 and 2019, implied volatility was little changed or lower. The universal tariffs of April 2025 were different: one-week volatility rose by 4.7 points in EUR/USD, 5.6 in USD/JPY and 7.1 in AUD/USD. A VaR model that reads only past returns registers such a change only after it has appeared in realised returns; one that reads option prices can reflect it in the next day's forecast.
 
 ## Engineering
 
-The repository is laid out like a replication package: one configuration file holds every setting and the nineteen runs, one module implements each method section of the thesis, three scripts produce the forecasts, the event studies and the tables, and every table of the thesis is a CSV under `results/`. A test reads each result table of the published thesis and checks every printed value against those results, so the code and the thesis cannot drift apart. The licensed market data are not included; the README lists the Bloomberg tickers needed to rebuild them. The complete implementation lives in the [G7-VaR repository](https://github.com/zihjyunderek/G7-VaR) on GitHub.
+The repository is laid out as a replication package. One configuration file holds every setting and the nineteen runs, one module implements each method section of the thesis, three scripts produce the forecasts, the event studies and the tables, and every table of the thesis is a CSV under `results/`. A test reads each result table of the published thesis and checks every printed value against those results, so the code and the thesis cannot drift apart. The licensed market data are not included; the README lists the Bloomberg tickers needed to rebuild them. The code is in the [G7-VaR repository](https://github.com/zihjyunderek/G7-VaR).
