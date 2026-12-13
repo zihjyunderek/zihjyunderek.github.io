@@ -13,7 +13,7 @@ repo: "https://github.com/zihjyunderek/City-Clusters"
 basis: public-data
 ---
 
-Describing a city tract by tract produces too many numbers to read. Clustering condenses them into a few **urban archetypes**: groups of neighborhoods that look alike on many measures at once. Rather than trust one method, the pipeline runs seven algorithms across three families and reports them side by side, then settles on K-Medoids for the archetypes themselves.
+Describing a city tract by tract produces too many numbers to read. Clustering condenses them into a few **urban archetypes**: groups of neighborhoods that look alike on many measures at once. The pipeline runs seven algorithms across three families, reports them side by side, and uses K-Medoids for the archetypes themselves.
 
 > The 137 isochrone metrics and the client results are confidential under NDA. The figures on this page rerun the same steps on twelve public American Community Survey indicators for New York City.
 
@@ -29,12 +29,12 @@ In the client work each tract is described by 137 isochrone metrics, what can be
 
 For every method and every K the pipeline computes three validity indices and writes everything into one self-contained dashboard per city.
 
-## Deliberate choices
+## Design choices
 
 - **K-Medoids for the archetypes.** A medoid is a real tract, not an average, so every archetype has a neighborhood one can point to and describe.
 - **A fused distance.** Distance in the features is blended with distance on the ground, so tracts that are both alike and near land together.
 - **Robust scaling.** Centering on the median and scaling by the interquartile range keeps outlier tracts, with extreme rent or pollution, from dominating.
-- **FasterPAM.** The `kmedoids` implementation of FasterPAM (Schubert and Rousseeuw, 2021) is fast and reproducible at city scale.
+- **FasterPAM.** The `kmedoids` package implements FasterPAM (Schubert and Rousseeuw, 2021); a fixed seed makes every run repeatable.
 
 ## New York City, step by step
 
@@ -66,7 +66,7 @@ Density-based methods take no K. They find dense regions and leave the rest as n
   source="Same tracts as Figure 1."
 />
 
-On this data they find one or two clusters. DBSCAN keeps 97% of tracts in two clusters, OPTICS puts every tract in one, and HDBSCAN finds two dense cores and leaves 90% of tracts as noise. Neighborhood indicators change gradually from tract to tract, so the archetypes below are cuts through a continuum, not islands.
+On this data they find one or two clusters. DBSCAN keeps 97% of tracts in two clusters, OPTICS puts every tract in one, and HDBSCAN finds two dense cores and leaves 90% of tracts as noise. The data show no sharply separated groups, so the archetypes below are best read as cuts through a continuum.
 
 <Figure
   data="archetype_map.csv"
@@ -106,7 +106,7 @@ The geography weight decides how far closeness on the ground counts.
   source="Same tracts as Figure 1, K = 5. Tract boundaries: TIGER/Line 2023 (U.S. Census Bureau)."
 />
 
-Each archetype has a medoid, the tract with the smallest total distance to the other members. It is a real place with real numbers, not an average.
+Each archetype has a medoid, the tract with the smallest total distance to the other members: an actual tract with its own numbers, not an average.
 
 <Figure
   data="medoids.csv"

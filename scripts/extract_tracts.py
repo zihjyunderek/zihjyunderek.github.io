@@ -14,8 +14,7 @@ read: rounding them would open slivers between neighbouring tracts. The
 figure builder turns the shapes into drawing paths (stage `geometry` of
 scripts/build_figures.py).
 
-Packages: geopandas and shapely, both installed with libpysal from
-scripts/requirements-figures.txt.
+Packages: geopandas and shapely, both in pyproject.toml (uv sync).
 """
 
 from __future__ import annotations

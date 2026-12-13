@@ -35,9 +35,8 @@ zihjyunderek.github.io/
 ├── scripts/                      # build_cv.py (CV), fonts/ (Lato, OFL), dev.bat, preview.bat
 │   ├── fetch_acs.py              # one-off download of the public ACS extract (needs a free API key)
 │   ├── extract_tracts.py         # one-off save of the census tract shapes, GEOID and polygon only
-│   ├── draw_study_cities.py      # one-off drawing of the 15 city research study cities from public tract boundaries
-│   ├── build_figures.py          # rebuilds the figure CSVs and map shapes from those two
-│   └── figures/                  # the analyses, one stage per file; config.py; data/ (the extract, the shapes)
+│   ├── build_figures.py          # rebuilds the figure CSVs and map shapes
+│   └── figures/                  # one stage per file; config.py; data/ (ACS extract, shapes, copies of Atlas, Plimsoll and G7-VaR outputs)
 ├── .github/                      # CI: deploy.yml (Pages), dependabot.yml (updates)
 └── LICENSE                       # MIT for code; written content reserved
 ```
@@ -62,7 +61,7 @@ repo: "https://github.com/zihjyunderek/..."   # optional; private repo links are
 
 Markdown body renders as the project detail page.
 
-Project names follow their repository, and the file name is the name in lower case. Gensler first (`Gensler-Milestone`, `Gensler-tasks`), then city research, the city research repositories by weight: `City-Demo`, `City-Papers`, `City-Typology`, `City-Survey`, `City-Clusters`, `City-Indices` (`order` in the frontmatter); then `Multiscale-GWR`, `GW-RF`, `GW-PCA`, `GW-Corr`, `Spatial-FA` (geospatial statistics) and the thesis (quantitative finance). Gensler-data is not listed (NDA). A renamed or merged project keeps its old address through `redirects` in `astro.config.mjs`.
+Project names follow their repository, and the file name is the name in lower case. The site lists the projects that can be shown with figures: `Atlas` (urban analytics), `City-Clusters` and `City-Indices` (city research, on public data), `Multiscale-GWR` (geospatial statistics), the thesis and `Plimsoll` (quantitative finance); `order` in the frontmatter sets the order. A renamed, merged or removed project keeps its old address through `redirects` in `astro.config.mjs` (removed ones point to `/projects/`).
 ```
 
 **Add a figure**: a figure is drawn from a CSV when the site is built and sits inline in the prose. The page receives finished SVG and HTML, so the site stays free of client JS; hover labels and the view switch are CSS.
@@ -107,10 +106,9 @@ How a figure has to look (spacing, grouping, wording, color) is set down in `doc
 ```bash
 python scripts/fetch_acs.py                      # once; reads CENSUS_API_KEY from the gitignored .env
 python scripts/extract_tracts.py PATH/TO/tracts.shp  # once; keeps GEOID and the polygon, nothing else
-python scripts/draw_study_cities.py PATH/TO/shapefiles  # once; the Gensler-Milestone drawing, shapes only
 uv sync
 python scripts/build_figures.py                  # all stages; the MGWR stage takes about fifteen minutes
-python scripts/build_figures.py index archetypes # or only the stages named
+python scripts/build_figures.py taiwan risk      # or only the stages named
 ```
 
 Settings (variables, K, seed, map drawing) live in `scripts/figures/config.py`. After a rebuild, check the numbers quoted in the page text against the new CSVs. Maps draw census tracts from `src/data/figures/geometry/nyc_tracts.json`, which stage `geometry` writes from the shapes in `scripts/figures/data/geometry/` (TIGER/Line 2023 tracts clipped to the shoreline; GEOID is the only attribute kept). The extract comes from the Census Bureau Data API; this site is not endorsed or certified by the Census Bureau.

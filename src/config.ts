@@ -15,10 +15,10 @@ export const SITE = {
   shortName: 'Derek Huang',
   jobTitle: 'Project Consultant',
   /** Current employer. Leave '' between roles; JSON-LD then omits worksFor. */
-  org: '',
+  org: 'Gensler Research Institute',
   title: 'Zih-Jyun (Derek) Huang 黃子竣',
   description:
-    'Portfolio of Zih-Jyun (Derek) Huang (黃子竣): spatial statistics, urban analytics, quantitative risk. Formerly Gensler Research Institute, incoming risk management MA at CTBC Bank.',
+    'Portfolio of Zih-Jyun (Derek) Huang (黃子竣): spatial statistics, urban analytics, quantitative risk. Project Consultant at Gensler Research Institute, incoming risk management MA at CTBC Bank.',
   email: 'derek4953098@gmail.com',
   github: 'https://github.com/zihjyunderek',
   linkedin: 'https://www.linkedin.com/in/derekhuang0426/',
@@ -35,7 +35,8 @@ export const SITE = {
     'spatial statistics',
     'MGWR',
     'geographically weighted regression',
-    'GWPCA',
+    'Taiwan housing prices',
+    'PostGIS',
     'city research',
     'urban analytics',
     'Value at Risk',
@@ -64,14 +65,13 @@ export const WEBSITE_ID = `${SITE.url}/#website`;
 
 /**
  * Display labels for the project areas, in the order the projects page lists
- * them (sentence case, per site rules). Project names follow the area:
- * Gensler-*, city research-*, GW-* and the spatial methods, then finance. An area with
- * no project (urban) is skipped.
+ * them (sentence case, per site rules). An area with no project (today:
+ * gensler) is skipped.
  */
 export const DOMAINS: Record<string, string> = {
-  gensler: 'Gensler',
-  city: 'city research',
   urban: 'Urban analytics',
+  city: 'city research',
   spatial: 'Geospatial statistics',
   finance: 'Quantitative finance',
+  gensler: 'Gensler',
 };

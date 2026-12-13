@@ -50,13 +50,12 @@ dev 模式為了即時性會跳過部分優化；preview 才是 GitHub Pages 真
 
 ## 重新產生圖表資料
 
-受 NDA 保護的專案頁，圖表改用公開的 ACS（美國社區調查）資料重跑同一套方法。資料與分析腳本都在 repo 裡：
+受 NDA 保護的專案頁，圖表改用公開的 ACS（美國社區調查）資料重跑同一套方法；Atlas、Plimsoll 與論文事件研究的圖，讀 `scripts/figures/data/` 裡從各 public repo 複製來的輸出（stage `taiwan`、`risk`）。資料與分析腳本都在 repo 裡：
 
 ```text
 python scripts\fetch_acs.py                       只需一次；API key 放在 repo 根目錄的 .env（已被 .gitignore 排除）
 python scripts\extract_tracts.py <tract 圖層路徑>  只需一次；從 tract 邊界圖層只取 GEOID 和多邊形
-python scripts\draw_study_cities.py <shapefiles 資料夾>  只需一次；Gensler-Milestone 的 15 城市示意圖，只用邊界
-pip install -r scripts\requirements-figures.txt   分析用的 Python 套件（網站本身不需要）
+uv sync                                           分析用的 Python 套件（pyproject.toml；網站本身不需要）
 python scripts\build_figures.py                   重跑全部分析，覆寫 src/data/figures/ 的 CSV 與地圖形狀
 ```
 

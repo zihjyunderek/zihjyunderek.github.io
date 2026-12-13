@@ -82,6 +82,8 @@ def run() -> None:
     dist["towncode"] = (dist["city"] + "|" + dist["district"]).map(codes)
     if dist["towncode"].isna().any():
         raise ValueError(f"districts without a shape: {dist.loc[dist['towncode'].isna(), 'district'].tolist()}")
+    # a district with no record at all still gets a row, so it reads "too few records" like the rest
+    dist = dist.set_index("towncode").reindex(sorted(codes.values())).rename_axis("towncode").reset_index()
     views = [
         ("Price, NT$ thousand per ping", (dist["price"] / 1000).map("{:.0f}".format)),
         ("Rent, NT$ per ping per month", dist["rent"].map("{:.0f}".format)),

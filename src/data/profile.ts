@@ -56,14 +56,14 @@ export const experience: ExperienceEntry[] = [
     role: 'Compulsory Military Service, 206th Infantry Brigade',
     when: '2026/08 – 2026/12',
     where: 'Guanxi, Hsinchu',
-    note: 'Statutory military service of the Republic of China (Taiwan): basic training, then assignment to the 206th Infantry Brigade in Guanxi, Hsinchu. Email remains the best way to reach me during service.',
+    note: 'Statutory military service of the Republic of China (Taiwan): basic training, then assignment to the 206th Infantry Brigade in Guanxi, Hsinchu. Email is the best way to reach me during service.',
   },
   {
     org: 'Gensler Research Institute',
     role: 'Project Consultant, Cities Research',
-    when: '2025/02 – 2026/08',
+    when: '2025/02 – present',
     where: 'New York (remote from Taipei)',
-    note: 'Statistical research on major US cities. Geospatial regression models linking urban indicators to population, home prices, and rents. Flagship study: "Decoding the City: Unveiling NYC\'s Geographical Phenomena with MGWR".',
+    note: 'Statistical research on major US cities for the city research: geospatial regression models linking urban indicators to population, home prices, rents and city satisfaction. Flagship study: "Decoding the City: Unveiling NYC\'s Geographical Phenomena with MGWR".',
   },
   {
     org: 'CTBC Bank',
@@ -193,7 +193,7 @@ export const skillGroups = [
   },
   {
     name: 'Tools',
-    items: 'Python (pandas, GeoPandas, scikit-learn, Plotly), R, Stata, EViews, Power BI, LaTeX, Docker, Git',
+    items: 'Python (pandas, GeoPandas, scikit-learn, Plotly), R, Stata, EViews, Power BI, PostgreSQL and PostGIS, LaTeX, Git',
   },
   {
     name: 'Practice',
