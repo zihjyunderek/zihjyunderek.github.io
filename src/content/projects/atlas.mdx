@@ -1,6 +1,6 @@
 ---
 title: "Atlas"
-tagline: "A spatial database of Taiwan's housing, population and access built from open government data. First study: prices, rents and gross yields in the six municipalities, 2019 to 2026."
+tagline: "A spatial database of Taiwan's housing, population and access built from open government data. Studies: prices, rents and yields since 2019, and four studies of the 2024 to 2026 credit squeeze."
 domain: urban
 stack: ["Python", "PostGIS", "pandas", "GeoPandas"]
 stats:
@@ -97,6 +97,70 @@ A presale contract costs more per ping than a home finished in the last five yea
 />
 
 The discount for age grows up to the 30 to 40 year band: those homes sell 33% to 46% below new ones. Homes over 40 years old sell slightly higher than that band everywhere except Taipei. In Taichung and Tainan the first ten years cost less than 5%, in Taipei and New Taipei 14% to 15%.
+
+## The 2024 to 2026 credit squeeze
+
+In August 2024 the central bank asked banks to cap their property lending, and in September it brought in its seventh and strictest round of loan rules. Four further studies follow what happened next, on a panel of every residential sale and presale contract registered in the seven big markets (the six municipalities and Hsinchu) since 2012: 56 quarterly releases. The full pages, with more charts, are on the [Atlas study site](https://zihjyunderek.github.io/Atlas/).
+
+<Figure
+  data="squeeze_volume_price.csv"
+  type="dot"
+  x="change"
+  y="city"
+  color="measure"
+  xLabel="Change, 2024 H1 to 2026 H1, %"
+  reference={0}
+  referenceLabel="no change"
+  title="Volume falls first: presale contracts against presale prices"
+  caption="Presale contracts signed, and the price of a presale contract compared with contracts in the same building (project fixed effects), first half of 2024 against the first half of 2026."
+  source="Atlas, studies/2026-12_Presale-Volume-Price (city_change.csv)."
+/>
+
+Presale contracts fell 77% across the seven markets, by 90% in Kaohsiung and 37% in Taipei. Prices did not follow: compared with itself, the same building sold 4% to 11% higher. The adjustment came in volume, as it does when credit limits who can buy while sellers who need not sell hold their prices.
+
+<Figure
+  data="squeeze_ceiling.csv"
+  type="cell"
+  x="year"
+  y="city"
+  color="share"
+  text="share"
+  title="The NT$10 million ceiling: share of homes priced at NT$10 million or less, %"
+  caption="Existing homes and presale contracts together, every other year. The youth home loan of August 2023 lends up to NT$10 million."
+  source="Atlas, studies/2026-12_Price-Thresholds (price_band_shares.csv)."
+/>
+
+Ten million buys a shrinking slice: two thirds of homes in 2014, under a third now, and one in seventeen in Taipei. Prices do not bunch at that figure, since the cap limits the loan and not the price. They do bunch below the high-priced-home line (NT$70 million in Taipei, 60 million in New Taipei, 40 million elsewhere), where the loan-to-value cap falls to 30%.
+
+<Figure
+  data="squeeze_cancel.csv"
+  type="dot"
+  x="share"
+  y="vintage"
+  color="horizon"
+  xLabel="Contracts cancelled, %"
+  title="The cancellation cohorts: presale contracts cancelled within 180 and 365 days"
+  caption="By quarter of signing; Kaplan-Meier estimates that allow for each contract being followed for a different length of time. A lower bound: the files are still catching up."
+  source="Atlas, studies/2026-12_Presale-Cancellations (km_by_vintage.csv)."
+/>
+
+Later contracts cancel faster: 0.35% within 180 days for those signed in early 2024, 1.03% for early 2025. Where the project's later contracts sold for less, cancellations run three times higher.
+
+<Figure
+  data="squeeze_drivers.csv"
+  type="dot"
+  x="effect"
+  y="driver"
+  color="series"
+  xLabel="Effect on housing volume, %"
+  reference={0}
+  referenceLabel="no effect"
+  title="Stocks up, homes down? What moved housing volume"
+  caption="One regression of monthly volume on the past year's TAIEX return and the two policy periods, with month dummies and a trend."
+  source="Atlas, studies/2026-12_Stocks-and-Housing (level_model.csv)."
+/>
+
+The stock market more than doubled while housing slumped, but not because stocks pulled money away: a rising TAIEX goes with more housing deals, not fewer. Since the seventh round, with the stock market held fixed, existing-home sales run 46% below the rest of the sample and presale contracts 65% below. The central bank's policy rate stayed at 2% throughout: the squeeze in these data is the quantity of credit.
 
 ## What comes next
 

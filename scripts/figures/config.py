@@ -113,7 +113,9 @@ INDEX_LABEL = "Exclusion index"
 # [Config] Atlas and the risk projects (stages `taiwan` and `risk`)
 # ==========================================================================
 # Copies of the published outputs of the public repositories, refreshed by hand
-# when a repository reruns: Atlas studies/2026-12_Prices-and-Rents/data/,
+# when a repository reruns: Atlas studies/2026-12_Prices-and-Rents/data/ and, as
+# squeeze_*.csv, the four credit-tightening studies of 2026-12-15 (city_change.csv,
+# price_band_shares.csv, km_by_vintage.csv, level_model.csv),
 # Plimsoll examples/taiex/output/ and demo/output/, G7-VaR results/tables/.
 ATLAS_DATA = REPO_ROOT / "scripts" / "figures" / "data" / "atlas"
 PLIMSOLL_DATA = REPO_ROOT / "scripts" / "figures" / "data" / "plimsoll"
@@ -126,3 +128,5 @@ TAIPEI_SHAPES = FIGURE_DATA / "geometry" / "taipei_districts.json"
 TAIPEI_SHAPES_SOURCE = "Ministry of the Interior district boundaries, via the taiwan-atlas package (1:10,000)"
 # Cities in the order the Atlas figures list them: by price, highest first.
 ATLAS_CITIES = ["Taipei", "New Taipei", "Taichung", "Taoyuan", "Kaohsiung", "Tainan"]
+# The credit-tightening studies add Hsinchu, where presale building concentrates.
+ATLAS_MARKETS = ["Taipei", "New Taipei", "Hsinchu County", "Hsinchu City", "Taichung", "Taoyuan", "Kaohsiung", "Tainan"]
