@@ -74,7 +74,7 @@ repo 內**所有被 git 追蹤的檔案都是可公開的**，沒有 private/pub
 
 **畫面怪怪的/套件壞掉** — 刪掉 `node_modules` 資料夾後重新雙擊 `scripts/dev.bat`（會自動重裝）。
 
-**`git pull` 或切換分支後套件有變動（Dependabot 更新，或加入圖表功能的那次 commit）** — 執行一次 `npm ci`，本機才會換成新版套件。`dev.bat` 與 `preview.bat` 只在 `node_modules` 不存在時安裝，不會自動更新；沒同步的話，本機 preview 跑的是舊版 Astro，結果不等於線上版。用 `npm ci` 而不是 `npm install`，才不會改動 `package-lock.json`。
+**`git pull` 或切換分支後套件有變動（依賴更新，或加入圖表功能的那次 commit）** — 執行一次 `npm ci`，本機才會換成新版套件。`dev.bat` 與 `preview.bat` 只在 `node_modules` 不存在時安裝，不會自動更新；沒同步的話，本機 preview 跑的是舊版 Astro，結果不等於線上版。用 `npm ci` 而不是 `npm install`，才不會改動 `package-lock.json`。
 
 **出現 `Node.js vXX is not supported by Astro!`** — 本機或 CI 的 Node 版本低於 Astro 的最低需求（Astro 7.4 為 v22.23.4，可用 `node -v` 確認）。本機請安裝 v24 LTS 後重開終端機；CI 的版本在 `.github/workflows/deploy.yml` 的 `node-version`。
 

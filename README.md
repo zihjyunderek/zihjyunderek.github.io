@@ -37,7 +37,7 @@ zihjyunderek.github.io/
 │   ├── extract_tracts.py         # one-off save of the census tract shapes, GEOID and polygon only
 │   ├── build_figures.py          # rebuilds the figure CSVs and map shapes
 │   └── figures/                  # one stage per file; config.py; data/ (ACS extract, shapes, copies of Atlas, Plimsoll and G7-VaR outputs)
-├── .github/                      # CI: deploy.yml (Pages), dependabot.yml (updates)
+├── .github/                      # CI: deploy.yml (Pages)
 └── LICENSE                       # MIT for code; written content reserved
 ```
 
@@ -157,7 +157,7 @@ After first deploy: verify the domain in [Google Search Console](https://search.
 
 ## Maintenance
 
-- Dependabot opens monthly update PRs for npm packages and GitHub Actions (`.github/dependabot.yml`).
+- Dependencies are updated by hand: `npm outdated`, raise the versions in `package.json`, `npm install`, `npm run build`, then commit `package.json` and `package-lock.json` together.
 - Dependencies are pinned via `package-lock.json`; CI installs with `npm ci`.
 - Figures use four packages at build time only (`@astrojs/mdx`, `@observablehq/plot`, `linkedom`, `d3-dsv`), pinned to exact versions. None of them ships to the browser.
 - `package.json` is `private` (never publishable to npm) and declares `engines.node >= 22.23.4`, the minimum of the installed Astro (7.4). CI pins Node 24 in `.github/workflows/deploy.yml`; raise both together.
