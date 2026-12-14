@@ -1,0 +1,64 @@
+city,year,share
+Taipei,2014,18
+Taipei,2016,18
+Taipei,2018,16
+Taipei,2020,14
+Taipei,2022,11
+Taipei,2024,7
+Taipei,2026 Jan-Jul,6
+New Taipei,2014,52
+New Taipei,2016,55
+New Taipei,2018,45
+New Taipei,2020,40
+New Taipei,2022,31
+New Taipei,2024,20
+New Taipei,2026 Jan-Jul,20
+Hsinchu County,2014,67
+Hsinchu County,2016,62
+Hsinchu County,2018,64
+Hsinchu County,2020,53
+Hsinchu County,2022,38
+Hsinchu County,2024,20
+Hsinchu County,2026 Jan-Jul,22
+Hsinchu City,2014,85
+Hsinchu City,2016,76
+Hsinchu City,2018,57
+Hsinchu City,2020,56
+Hsinchu City,2022,47
+Hsinchu City,2024,24
+Hsinchu City,2026 Jan-Jul,23
+Taichung,2014,78
+Taichung,2016,78
+Taichung,2018,68
+Taichung,2020,61
+Taichung,2022,42
+Taichung,2024,25
+Taichung,2026 Jan-Jul,33
+Taoyuan,2014,79
+Taoyuan,2016,83
+Taoyuan,2018,75
+Taoyuan,2020,67
+Taoyuan,2022,49
+Taoyuan,2024,33
+Taoyuan,2026 Jan-Jul,36
+Kaohsiung,2014,78
+Kaohsiung,2016,79
+Kaohsiung,2018,76
+Kaohsiung,2020,70
+Kaohsiung,2022,57
+Kaohsiung,2024,35
+Kaohsiung,2026 Jan-Jul,47
+Tainan,2014,89
+Tainan,2016,86
+Tainan,2018,81
+Tainan,2020,71
+Tainan,2022,56
+Tainan,2024,41
+Tainan,2026 Jan-Jul,46
+Seven markets,2014,65
+Seven markets,2016,67
+Seven markets,2018,61
+Seven markets,2020,54
+Seven markets,2022,41
+Seven markets,2024,27
+Seven markets,2026 Jan-Jul,30

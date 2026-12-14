@@ -1,7 +1,9 @@
-"""Figures for the Atlas page: home prices, rents and yields in Taiwan's six municipalities.
+"""Figures for the Atlas page: home prices, rents and yields in Taiwan's six municipalities,
+and the 2024-2026 credit squeeze.
 
 Reads the summary tables of the Atlas study "Prices, rents and yields, 2019-2026"
-(copied to scripts/figures/data/atlas/) and the Taipei and New Taipei district
+and of the four credit-tightening studies (squeeze_*.csv, all copied to
+scripts/figures/data/atlas/) and the Taipei and New Taipei district
 boundaries, and writes src/data/figures/atlas/*.csv and the district shapes
 src/data/figures/geometry/taipei_districts.json. No number is computed here that
 the study has not computed: this stage only reshapes, rounds and labels.
@@ -24,16 +26,50 @@ logger = logging.getLogger(__name__)
 OUT = config.FIGURE_DATA / "atlas"
 
 
-def _read(name: str) -> pd.DataFrame:
+def _read(name: str, cities: list[str] = config.ATLAS_CITIES) -> pd.DataFrame:
     df = pd.read_csv(config.ATLAS_DATA / name)
-    if "city" in df and not set(df["city"]) <= set(config.ATLAS_CITIES):
-        raise ValueError(f"{name}: unknown cities {set(df['city']) - set(config.ATLAS_CITIES)}")
+    if "city" in df and not set(df["city"]) <= set(cities):
+        raise ValueError(f"{name}: unknown cities {set(df['city']) - set(cities)}")
     return df
 
 
-def _city_order(df: pd.DataFrame) -> pd.DataFrame:
-    rank = {c: i for i, c in enumerate(config.ATLAS_CITIES)}
+def _city_order(df: pd.DataFrame, cities: list[str] = config.ATLAS_CITIES) -> pd.DataFrame:
+    rank = {c: i for i, c in enumerate(cities)}
     return df.sort_values("city", key=lambda s: s.map(rank), kind="stable")
+
+
+def squeeze() -> None:
+    """The four credit-tightening studies: one figure each, reshaped and rounded only."""
+    markets = config.ATLAS_MARKETS
+
+    # 1. presale volume against the quality-adjusted presale price, 2024 H1 to 2026 H1
+    c = _city_order(_read("squeeze_city_change.csv", [*markets, "Seven markets"]).query("city != 'Seven markets'"), markets)
+    pd.concat([
+        pd.DataFrame({"city": c["city"], "measure": "Presale contracts", "change": c["presale_volume_chg_pct"].round(0).astype(int)}),
+        pd.DataFrame({"city": c["city"], "measure": "Presale price, same building", "change": c["presale_index_chg_pct"].round(0).astype(int)}),
+    ]).to_csv(OUT / "squeeze_volume_price.csv", index=False)
+
+    # 2. share of transactions priced at NT$10 million or less, by market and year
+    b = _city_order(_read("squeeze_price_bands.csv", [*markets, "Seven markets"]), [*markets, "Seven markets"])
+    b = b[b["year"] % 2 == 0]                                   # every other year keeps the grid readable
+    pd.DataFrame({"city": b["city"], "year": b["year"].astype(str).replace({"2026": "2026 Jan-Jul"}),
+                  "share": (100 * b["share_le_10m"]).round(0).astype(int)}).to_csv(OUT / "squeeze_ceiling.csv", index=False)
+
+    # 3. presale contracts cancelled within 180 and 365 days, by quarter of signing
+    k = _read("squeeze_cancellations.csv")
+    k = k[k["vintage"] != "All"]
+    rows = [pd.DataFrame({"vintage": k["vintage"], "horizon": f"{h} days", "share": k[f"cum_{h}d_pct"].round(2)})
+            for h in (180, 365)]
+    cancel = pd.concat(rows).dropna(subset=["share"])
+    cancel.to_csv(OUT / "squeeze_cancel.csv", index=False)
+
+    # 4. what moved housing volume: the stock market against the credit rules
+    lv = _read("squeeze_level_model.csv")
+    names = {"ret_12m": "TAIEX up 10% over a year", "youth": "Youth-loan period", "seventh": "Seventh round of controls"}
+    series = {"sale": "Existing-home sales", "presale": "Presale contracts"}
+    eff = np.where(lv["term"] == "ret_12m", 100 * (np.exp(0.1 * lv["coef"]) - 1), lv["pct_effect"])
+    pd.DataFrame({"driver": lv["term"].map(names), "series": lv["series"].map(series),
+                  "effect": np.round(eff, 0).astype(int)}).to_csv(OUT / "squeeze_drivers.csv", index=False)
 
 
 def geometry() -> dict[str, str]:
@@ -110,4 +146,5 @@ def run() -> None:
         "age": age["age"].astype(str) + " years",
         "gap": age["vs_newest_pct"].round(0).astype(int),
     }).to_csv(OUT / "age_gap.csv", index=False)
+    squeeze()
     logger.info("  > wrote %s", ", ".join(sorted(p.name for p in OUT.glob("*.csv"))))
