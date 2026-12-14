@@ -2,3 +2,4 @@ User-agent: *
 Allow: /
 
 Sitemap: https://zihjyunderek.github.io/sitemap-index.xml
+Sitemap: https://zihjyunderek.github.io/Atlas/sitemap.xml
