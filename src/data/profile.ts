@@ -1,5 +1,6 @@
 /**
- * Profile data: status, experience, education, skill groups.
+ * Profile data: status, experience (positions), activities, education,
+ * skill groups.
  * Update THIS file when your CV changes; pages render from it automatically.
  * The one-page CV is generated from `scripts/build_cv.py`, which mirrors
  * this file; change both together.
@@ -88,6 +89,10 @@ export const experience: ExperienceEntry[] = [
     where: 'Taipei',
     note: 'Analyzed China\'s macroeconomy, wrote for the Trade Insight bi-weekly (International Trade Administration), and built an internal economic database.',
   },
+];
+
+/** Activities: competitions and other work that is not a position (Experience page, below Positions). */
+export const activities: ExperienceEntry[] = [
   {
     org: 'CFA Research Challenge, Taiwan Final',
     role: '2nd Place, Best Written Report',

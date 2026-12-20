@@ -2,20 +2,15 @@
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import Section from '../components/Section.astro';
-import ProjectItem from '../components/ProjectItem.astro';
 import Entry from '../components/Entry.astro';
+import ContactList from '../components/ContactList.astro';
+import ProjectBand from '../components/ProjectBand.astro';
+import { outlineSvg } from '../lib/figures/thumbs';
 import { SITE, PERSON_ID, WEBSITE_ID } from '../config';
-import { experience, status, skillGroups } from '../data/profile';
+import { education, experience, status } from '../data/profile';
 
 const allProjects = await getCollection('projects');
 const totalProjects = allProjects.length;
-
-// Home lists the three core projects: featured first, then by sort order.
-const sorted = [...allProjects].sort((a, b) => a.data.order - b.data.order);
-const featured = [
-  ...sorted.filter((p) => p.data.featured),
-  ...sorted.filter((p) => !p.data.featured),
-].slice(0, 3);
 
 // Home page shows only a teaser of experience; full list lives at /experience/.
 const recentExperience = experience.slice(0, 3);
@@ -85,6 +80,12 @@ const profilePageLd = {
 
 <Base jsonLd={[personLd, websiteLd, profilePageLd]}>
 
+  <div class="hero">
+  <!-- Background: the outlines of New York's census tracts (TIGER/Line 2023), the base of the city projects -->
+  <div class="hero-bg" aria-hidden="true">
+    <Fragment set:html={outlineSvg('nyc_tracts', 'bg-nyc')} />
+  </div>
+
   <!-- Introduction: square portrait in the rail; the text column spans its height -->
   <section class="wrap rail intro" id="profile">
     <div class="rail-side">
@@ -133,15 +134,17 @@ const profilePageLd = {
       </div>
     </div>
   </section>
+  </div>
 
-  <Section id="projects" title="Selected projects">
-    <ul class="items projects">
-      {featured.map((p) => <ProjectItem project={p} />)}
-    </ul>
-    <div class="actions"><a class="btn ghost" href="/projects/">All {totalProjects} projects</a></div>
-  </Section>
+  <ProjectBand total={totalProjects} />
 
   <Section id="experience" title="Experience">
+    <ul class="items timeline">
+      {education.map((e) => (
+        <Entry when={e.when} title={e.school} sub={e.degree} />
+      ))}
+    </ul>
+    <hr class="sub-rule" />
     <ul class="items timeline">
       {recentExperience.map((e) => (
         <Entry when={e.when} title={e.org} sub={`${e.role}, ${e.where}`} />
@@ -150,23 +153,8 @@ const profilePageLd = {
     <div class="actions"><a class="btn ghost" href="/experience/">Full experience ({totalExperience})</a></div>
   </Section>
 
-  <Section id="skills" title="Skills">
-    <dl class="pairs">
-      {skillGroups.map((g) => (
-        <div><dt>{g.name}</dt><dd>{g.items}</dd></div>
-      ))}
-    </dl>
-    <div class="actions"><a class="btn ghost" href="/skills/">Education and certificates</a></div>
-  </Section>
-
   <Section id="contact" title="Contact">
-    <ul class="contact-list">
-      <li><strong>Email:</strong> <a href={`mailto:${SITE.email}`}>{SITE.email}</a></li>
-      <li><strong>GitHub:</strong> <a href={SITE.github} target="_blank" rel="noopener noreferrer">{SITE.github.replace('https://', '')}</a></li>
-      {SITE.linkedin && (
-        <li><strong>LinkedIn:</strong> <a href={SITE.linkedin} target="_blank" rel="noopener noreferrer">{SITE.linkedin.replace('https://www.', '').replace(/\/$/, '')}</a></li>
-      )}
-    </ul>
+    <ContactList cv={false} />
   </Section>
 
 </Base>

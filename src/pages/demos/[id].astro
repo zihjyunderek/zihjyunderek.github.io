@@ -1,0 +1,108 @@
+---
+/**
+ * One demo on its own page (2026-12-20), laid out like a project page: the
+ * breadcrumb, the contents pinned in the rail, the title and lead, then the
+ * dashboard itself, a summary, the data with its public sources and, when
+ * there is one, the project it belongs to. Text lives in src/data/demos.ts.
+ */
+import Base from '../../layouts/Base.astro';
+import { SITE, PERSON_ID } from '../../config';
+import { DEMOS, type Demo } from '../../data/demos';
+import DeskDemo from '../../components/demos/DeskDemo.astro';
+import CityIndicesDemo from '../../components/demos/CityIndicesDemo.astro';
+import BaselDemo from '../../components/demos/BaselDemo.astro';
+import AtlasDemo from '../../components/demos/AtlasDemo.astro';
+
+export function getStaticPaths() {
+  return DEMOS.map((demo) => ({ params: { id: demo.id }, props: { demo } }));
+}
+
+const { demo } = Astro.props as { demo: Demo };
+const { id, title, basis, line, stack, summary, data, sources, related, external } = demo;
+
+const pageTitle = `${title} – ${SITE.shortName}`;
+const pageUrl = new URL(`/demos/${id}/`, SITE.url).href;
+const contents = [
+  { id: 'dashboard', label: 'Dashboard' },
+  { id: 'summary', label: 'Summary' },
+  { id: 'data', label: 'Data' },
+  ...(related ? [{ id: 'project', label: 'Project' }] : []),
+];
+
+const pageLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebPage',
+  name: title,
+  description: line,
+  url: pageUrl,
+  author: { '@id': PERSON_ID, '@type': 'Person', name: SITE.name, url: `${SITE.url}/` },
+};
+const breadcrumbLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: SITE.url },
+    { '@type': 'ListItem', position: 2, name: 'Demos', item: new URL('/demos/', SITE.url).href },
+    { '@type': 'ListItem', position: 3, name: title, item: pageUrl },
+  ],
+};
+---
+
+<Base title={pageTitle} description={line} jsonLd={[pageLd, breadcrumbLd]}>
+  <article class="wrap rail project-page demo-page">
+    <nav class="rail-main breadcrumb" aria-label="Breadcrumb">
+      <a href="/">Home</a> / <a href="/demos/">Demos</a> / <span>{title}</span>
+    </nav>
+
+    <aside class="rail-side toc-col">
+      <nav class="toc" aria-label="Contents">
+        <p class="toc-title">Contents</p>
+        <ol>
+          {contents.map((c) => <li><a href={`#${c.id}`}>{c.label}</a></li>)}
+        </ol>
+      </nav>
+    </aside>
+
+    <header class="rail-main page-head">
+      <h1>{title}</h1>
+      <p class="lead justify">{line}</p>
+      <p class="facts-line"><span class="area">{basis}</span>. {stack.join(', ')}</p>
+    </header>
+
+    <div class="rail-main body demo-live" id="dashboard">
+      {id === 'desk' && <DeskDemo />}
+      {id === 'city-indices' && <CityIndicesDemo />}
+      {id === 'basel' && <BaselDemo />}
+      {id === 'atlas' && <AtlasDemo />}
+    </div>
+
+    <div class="rail-main prose demo-notes">
+      <h2 id="summary">Summary</h2>
+      <ul>{summary.map((r) => <li>{r}</li>)}</ul>
+
+      <h2 id="data">Data</h2>
+      <p>{data}</p>
+      {sources.length > 0 && (
+        <p class="demo-sources">
+          Public source{sources.length > 1 ? 's' : ''}:{' '}
+          {sources.map((src, i) => (
+            <>{i > 0 && ', '}<a href={src.href} target="_blank" rel="noopener noreferrer">{src.label}</a></>
+          ))}
+        </p>
+      )}
+
+      {related && (
+        <>
+          <h2 id="project">Project</h2>
+          <p>The demo belongs to <a href={related.href}>{related.label}</a>: {related.text}</p>
+        </>
+      )}
+
+      <div class="actions">
+        {related && <a class="btn" href={related.href}>{related.label} project</a>}
+        {external && <a class="btn ghost" href={external.href}>{external.label}</a>}
+        <a class="btn ghost" href="/demos/">All demos</a>
+      </div>
+    </div>
+  </article>
+</Base>

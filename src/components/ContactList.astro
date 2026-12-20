@@ -1,0 +1,45 @@
+---
+/**
+ * The contact channels (2026-12-20): one row each, a mark and then the link,
+ * so every link starts at the same edge. The four marks (mail, GitHub,
+ * LinkedIn, page) are black line icons from Tabler Icons (MIT licence in
+ * src/assets/icons/), inlined so they take the text colour; colour emoji were
+ * tried and dropped (Derek wants black lines). Each row also carries its name
+ * for screen readers.
+ */
+import { SITE } from '../config';
+import mail from '../assets/icons/mail.svg?raw';
+import github from '../assets/icons/brand-github.svg?raw';
+import linkedin from '../assets/icons/brand-linkedin.svg?raw';
+import page from '../assets/icons/file-text.svg?raw';
+
+interface Props {
+  /** The CV row; the home page leaves it out, since its introduction links the CV. */
+  cv?: boolean;
+}
+const { cv = true } = Astro.props;
+
+interface Row { name: string; svg: string; href: string; text: string; external?: boolean; newTab?: boolean }
+const rows: Row[] = [
+  { name: 'Email', svg: mail, href: `mailto:${SITE.email}`, text: SITE.email },
+  { name: 'GitHub', svg: github, href: SITE.github, text: SITE.github.replace('https://', ''), external: true },
+  ...(SITE.linkedin
+    ? [{ name: 'LinkedIn', svg: linkedin, href: SITE.linkedin, text: SITE.linkedin.replace('https://www.', '').replace(/\/$/, ''), external: true }]
+    : []),
+  ...(cv ? [{ name: 'CV', svg: page, href: '/cv/ZihJyunHuang_CV_en.pdf', text: 'One-page CV (PDF)', newTab: true }] : []),
+];
+---
+
+<ul class="contact-list">
+  {rows.map((r) => (
+    <li>
+      <span class="contact-mark" aria-hidden="true" set:html={r.svg} />
+      <span class="sr-only">{r.name}: </span>
+      <a
+        href={r.href}
+        target={r.external || r.newTab ? '_blank' : undefined}
+        rel={r.external ? 'noopener noreferrer' : r.newTab ? 'noopener' : undefined}
+      >{r.text}</a>
+    </li>
+  ))}
+</ul>

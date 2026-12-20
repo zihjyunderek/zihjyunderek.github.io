@@ -10,12 +10,16 @@ interface Props {
   project: CollectionEntry<'projects'>;
   /** Hide the area label when the list is already grouped by area. */
   showDomain?: boolean;
+  /** Preview 2026-12-20: a hero figure beside the text (projects page). */
+  thumb?: { svg: string; basis: string; note: string };
 }
-const { project, showDomain = true } = Astro.props;
+import HeroFigure from './HeroFigure.astro';
+const { project, showDomain = true, thumb } = Astro.props;
 const { title, tagline, domain, stack } = project.data;
 ---
 
-<li class="project">
+<li class={thumb ? "project has-thumb" : "project"}>
+  {thumb && <HeroFigure svg={thumb.svg} basis={thumb.basis} caption={thumb.note} />}
   <h3><a href={`/projects/${project.id}/`}>{title}</a></h3>
   <p class="justify">{tagline}</p>
   <p class="meta">

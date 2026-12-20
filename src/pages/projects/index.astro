@@ -4,6 +4,9 @@ import Base from '../../layouts/Base.astro';
 import Section from '../../components/Section.astro';
 import ProjectItem from '../../components/ProjectItem.astro';
 import { SITE, DOMAINS, PERSON_ID } from '../../config';
+import { allThumbs } from '../../lib/figures/thumbs';
+
+const thumbs = Object.fromEntries(allThumbs().map((t) => [t.key, t]));
 
 const projects = (await getCollection('projects')).sort(
   (a, b) => a.data.order - b.data.order
@@ -16,7 +19,7 @@ const groups = Object.entries(DOMAINS)
 
 const title = `Projects – ${SITE.shortName}`;
 const description =
-  'Projects with figures: Atlas (Taiwan housing prices, rents and yields from open data), city research clusters and indices, multiscale geographically weighted regression, the Plimsoll risk engine on the TAIEX, and option-implied VaR for G7 currencies.';
+  'Projects with figures: Atlas (Taiwan housing prices, rents and yields from open data), city clusters and composite indices for New York tracts, multiscale geographically weighted regression, the Plimsoll risk engine on the TAIEX, and option-implied VaR for G7 currencies.';
 
 const collectionLd = {
   '@context': 'https://schema.org',
@@ -46,8 +49,13 @@ const collectionLd = {
   {groups.map((g) => (
     <Section id={g.key} title={`${g.label} (${g.items.length})`}>
       <ul class="items projects">
-        {g.items.map((p) => <ProjectItem project={p} showDomain={false} />)}
+        {g.items.map((p) => <ProjectItem project={p} showDomain={false} thumb={thumbs[p.id]} />)}
       </ul>
     </Section>
   ))}
+
 </Base>
+
+<script>
+  import '../../scripts/reveal.ts';
+</script>

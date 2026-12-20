@@ -1,0 +1,61 @@
+---
+/**
+ * Demos (2026-12-20): interactive pieces built beside the projects. The page
+ * lists them two to a row, each with its figure, title and one line; the
+ * figure and the title open the demo's own page (src/pages/demos/[id].astro).
+ * Header and grid share the reading column, as on the Projects page.
+ */
+import Base from '../../layouts/Base.astro';
+import Section from '../../components/Section.astro';
+import { SITE, PERSON_ID } from '../../config';
+import { DEMOS } from '../../data/demos';
+
+const title = `Demos – ${SITE.shortName}`;
+const description =
+  'Interactive demos by Zih-Jyun (Derek) Huang: a portfolio desk dashboard on a generated book, a census-tract index dashboard for New York, a Basel traffic-light explorer for the TAIEX and a Taipei housing map.';
+
+const collectionLd = {
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  name: title,
+  description,
+  url: new URL('/demos/', SITE.url).href,
+  author: { '@id': PERSON_ID, '@type': 'Person', name: SITE.name, url: `${SITE.url}/` },
+  hasPart: DEMOS.map((d) => ({
+    '@type': 'CreativeWork',
+    name: d.title,
+    url: new URL(`/demos/${d.id}/`, SITE.url).href,
+  })),
+};
+---
+
+<Base title={title} description={description} jsonLd={[collectionLd]}>
+  <header class="wrap rail page-head">
+    <div class="rail-main">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="/">Home</a> / <span>Demos</span>
+      </nav>
+      <h1>Demos</h1>
+      <p class="page-lead">Interactive pieces built beside the projects: dashboards and small tools, each on public or generated data.</p>
+    </div>
+  </header>
+
+  <Section id="all" title={`All demos (${DEMOS.length})`}>
+    <ul class="demo-grid">
+      {DEMOS.map((d) => (
+        <li class="demo-card">
+          <a class="demo-card-link" href={`/demos/${d.id}/`}>
+            <span class="demo-card-fig" data-reveal aria-hidden="true" set:html={d.thumb()} />
+            <span class="demo-card-title">{d.title}</span>
+          </a>
+          <p class="justify">{d.line}</p>
+          <p class="meta"><span class="tile-basis">{d.basis}</span></p>
+        </li>
+      ))}
+    </ul>
+  </Section>
+</Base>
+
+<script>
+  import '../../scripts/reveal.ts';
+</script>

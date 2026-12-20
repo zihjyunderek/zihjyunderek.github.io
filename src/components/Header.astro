@@ -1,18 +1,22 @@
 ---
-import { SITE } from '../config';
-
+/**
+ * Site navigation (2026-12-20): Home sits where the name used to be, then the
+ * four sections. Every tab is the same kind of link; the current one is marked.
+ */
 const path = Astro.url.pathname;
 const links = [
   { href: '/projects/', label: 'Projects' },
   { href: '/experience/', label: 'Experience' },
-  { href: '/skills/', label: 'Skills' },
+  { href: '/demos/', label: 'Demos' },
   { href: '/contact/', label: 'Contact' },
 ];
 ---
 
 <header class="site-header">
   <div class="wrap">
-    <a class="brand" href="/">{SITE.name}</a>
+    <nav class="site-nav site-nav-home" aria-label="Home">
+      <a href="/" aria-current={path === '/' ? 'page' : undefined}>Home</a>
+    </nav>
     <nav class="site-nav" aria-label="Main">
       {links.map((l) => (
         <a href={l.href} aria-current={path.startsWith(l.href) ? 'page' : undefined}>{l.label}</a>

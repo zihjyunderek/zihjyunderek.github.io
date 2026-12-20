@@ -1,0 +1,9 @@
+---
+/** One hero figure for a project row; it draws itself once scrolled into view (src/scripts/reveal.ts). */
+interface Props { svg: string; basis: string; caption: string }
+const { svg, basis, caption } = Astro.props;
+---
+<figure class="thumb" data-reveal>
+  <div class="thumb-fig" set:html={svg} />
+  <figcaption><span class="tile-basis">{basis}.</span> {caption}</figcaption>
+</figure>

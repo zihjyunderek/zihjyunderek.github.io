@@ -1,0 +1,61 @@
+---
+/**
+ * Home band of projects (2026-12-20): one tile per project, each a small
+ * figure drawn from that project's own data. Each figure is defined once as
+ * an SVG symbol and the track repeats it, so the loop is seamless.
+ *
+ * Behaviour (src/scripts/band.ts):
+ *  - the band scrolls slowly on its own and pauses on hover, on focus and
+ *    with the Pause button;
+ *  - the arrows move three tiles at a time and pause the band, so a reader
+ *    can stop on the project they want; Play resumes;
+ *  - without script the band is a row the reader scrolls by hand, and the
+ *    controls stay hidden; with reduced motion it never moves on its own.
+ */
+import { allThumbs } from '../lib/figures/thumbs';
+
+interface Props { total: number }
+const { total } = Astro.props;
+const thumbs = allThumbs().filter((t) => !t.demo);
+const toSymbol = (svg: string, id: string) =>
+  svg.replace(/^<svg[^>]*?viewBox="([^"]+)"[^>]*>/, `<symbol id="${id}" viewBox="$1">`).replace(/<\/svg>$/, '</symbol>');
+const viewBox = (svg: string) => svg.match(/viewBox="([^"]+)"/)![1];
+---
+
+<section class="band" aria-label="Projects" data-band>
+  <svg class="sprite" aria-hidden="true" focusable="false">
+    <Fragment set:html={thumbs.map((t) => toSymbol(t.svg, `th-${t.key}`)).join('')} />
+  </svg>
+  <div class="wrap band-head">
+    <h2>Projects</h2>
+    <div class="band-controls">
+      <button class="band-btn" type="button" data-band-prev aria-label="Previous three projects" hidden>←</button>
+      <button class="band-btn" type="button" data-band-next aria-label="Next three projects" hidden>→</button>
+      <button class="band-btn" type="button" data-band-toggle aria-pressed="false" hidden>Pause</button>
+      <a class="band-btn band-all" href="/projects/">All {total} projects</a>
+    </div>
+  </div>
+  <div class="band-viewport" data-band-viewport tabindex="0" aria-label="Project figures, scroll sideways">
+    <ul class="band-track" data-band-track>
+      {[0, 1].map((copy) =>
+        thumbs.map((t) => (
+          <li class="tile" aria-hidden={copy === 1 ? 'true' : undefined} data-copy={copy}>
+            <a href={t.href} tabindex={copy === 1 ? -1 : undefined}>
+              <svg class="tile-fig" viewBox={viewBox(t.svg)} preserveAspectRatio="xMidYMid meet" role="img" aria-label={t.note}>
+                <use href={`#th-${t.key}`} />
+              </svg>
+              <span class="tile-title">{t.title}</span>
+              <span class="tile-note">{t.note}</span>
+              <span class="tile-basis">{t.basis}</span>
+            </a>
+          </li>
+        ))
+      )}
+    </ul>
+  </div>
+</section>
+
+<script>
+  import { initBand } from '../scripts/band';
+  document.querySelectorAll<HTMLElement>('[data-band]').forEach(initBand);
+</script>

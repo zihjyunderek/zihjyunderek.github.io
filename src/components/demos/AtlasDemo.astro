@@ -1,0 +1,54 @@
+---
+/**
+ * Atlas in one view (2026-12-20): price, rent and gross yield by district in
+ * Taipei and New Taipei, from the Atlas page's district_map.csv (actual price
+ * registration, Ministry of the Interior), with a link to the study pages,
+ * which are a site of their own. The view switch is CSS, drawn once for all
+ * views (map.ts).
+ */
+import { drawMap } from '../../lib/figures/map';
+import { loadRows } from '../../lib/figures/data';
+
+const rows = loadRows('atlas', 'district_map.csv', ['view', 'towncode', 'value']);
+const views = [...new Set(rows.map((r) => r.view))];
+const byView = views.map((v) => rows.filter((r) => r.view === v));
+const map = drawMap({
+  views: byView.map((r) => ({ rows: r, scaleRows: r })),
+  geometry: 'taipei_districts', place: 'towncode', color: 'value',
+  blank: 'Fewer than 30 records', outside: 'Outside the study', scope: 'atlas-demo',
+  label: 'Taipei and New Taipei districts: price, rent and gross yield',
+});
+const short = (v: string) => v.split(',')[0];
+---
+
+<div class="dash atlas fig" id="atlas-demo">
+  <div class="dash-bar">
+    <span class="dash-name">Atlas, Taipei and New Taipei</span>
+    <span class="dash-flag">July 2025 to June 2026</span>
+  </div>
+  <div class="dash-sec">
+    <div class="dash-sec-head">
+      <h4>By district</h4>
+      <div class="fig-switch" role="radiogroup" aria-label="Measure">
+        {views.map((v, i) => (
+          <label><input type="radio" name="atlas-demo-view" checked={i === 0} /><span>{short(v)}</span></label>
+        ))}
+      </div>
+    </div>
+    <div class="cidx-grid">
+      <div class="cidx-map" set:html={map.svg} />
+      <div class="cidx-side">
+        {map.legends.map((legend, k) => (
+          <div class="atlas-legend" data-v={k}>
+            <p class="dash-read">{views[k]}</p>
+            <ul class="fig-legend">
+              {legend.map((l) => <li><i style={`background:${l.token}`}></i>{l.label}</li>)}
+            </ul>
+          </div>
+        ))}
+        <p class="dash-cap">The study pages read 31 quarterly releases of the actual price registration.</p>
+        <p><a class="btn ghost" href="/Atlas/">Open the Atlas pages ↗</a></p>
+      </div>
+    </div>
+  </div>
+</div>

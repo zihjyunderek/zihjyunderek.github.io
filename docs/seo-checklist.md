@@ -276,10 +276,9 @@ Sitemap 送出日為 2026/8/10，已超過本文件自訂的 3 天門檻，因�
 | --- | --- | --- |
 | Source Serif 4 改為從 npm 自架（`@fontsource-variable/source-serif-4`） | `package.json`、`src/layouts/Base.astro` | 拿掉會阻擋渲染的第三方字型 CSS，首屏少一次跨網域請求；Core Web Vitals 的 LCP 直接受惠 |
 | 首頁照片加 `fetchpriority="high"`，並補上 `height: auto` | `src/pages/index.astro`、`global.css` | 照片是首屏最大的元素，優先載入 |
-| 頁首品牌文字由 "Home" 改為姓名 | `src/components/Header.astro` | 每一頁都多一次姓名出現在可見文字與站內連結文字中，實體訊號更一致 |
+| 頁首最左為 Home 分頁（Derek，2026-12-20）；姓名留在每頁頁尾、`<title>` 與首頁 h1 | `src/components/Header.astro` | 分頁一致好找；姓名的實體訊號由頁尾、標題與 JSON-LD 承擔 |
 | 加 `theme-color` | `src/layouts/Base.astro` | 行動版瀏覽器網址列配色，與版面一致 |
 | 專案列表改為依領域分組的靜態清單，移除篩選用的 JS | `src/pages/projects/index.astro` | 所有專案連結都在 HTML 裡、不靠腳本切換顯示；全站變成零 client JS |
-| `/skills/` 的 meta description 改寫 | `src/pages/skills/index.astro` | 技能列表改成方法分組後，描述跟著對齊頁面實際內容（MGWR、GWPCA、VaR、quantile regression） |
 | 新增服役單位（步兵第 206 旅，新竹關西） | `src/data/profile.ts`、`scripts/build_cv.py`、CV PDF | 內容更新；首頁「Now / Next」兩行也帶出目前狀態 |
 
 其餘頁面的 `<title>`、meta description，以及 JSON-LD（Person、WebSite、ProfilePage、SoftwareSourceCode、BreadcrumbList）、sitemap 設定都沒有改動，避免把排名訊號的變動和版面改版混在一起。

@@ -1,0 +1,59 @@
+---
+/**
+ * The City Indices example of this site set out as a dashboard (2026-12-20):
+ * the four views of the City Indices tract map (ACS 2019-2023, TIGER tracts)
+ * and the borough means beside it, on one colour scale. No Gensler figure,
+ * value or layout is used. The map is drawn once for all views (map.ts) and
+ * the view buttons are CSS, as on the project pages.
+ */
+import { drawMap } from '../../lib/figures/map';
+import { boroughMeans } from '../../lib/figures/thumbs';
+import { loadRows } from '../../lib/figures/data';
+
+const views = ['Exclusion index', 'Economy', 'Housing', 'Access'];
+const rows = loadRows('city-indices', 'index_map.csv', ['view', 'geoid', 'score']);
+const byView = views.map((v) => rows.filter((r) => r.view === v));
+// one colour scale for all four views, as on the City Indices page: a shade means the same score in each
+const shown = byView.flat();
+const map = drawMap({
+  views: byView.map((r) => ({ rows: r, scaleRows: shown })),
+  geometry: 'nyc_tracts', place: 'geoid', color: 'score',
+  blank: 'No estimate', outside: 'Outside the study', scope: 'city-dash', label: 'New York tracts, four index views',
+});
+const bars = views.map((v) => boroughMeans(v));
+---
+
+<div class="dash cidx fig" id="city-dash">
+  <div class="dash-bar">
+    <span class="dash-name">City Indices as a dashboard</span>
+    <span class="dash-flag">ACS 2019–2023 and TIGER tracts only</span>
+  </div>
+  <div class="dash-sec">
+    <div class="dash-sec-head">
+      <h4>New York, {byView[0].length.toLocaleString('en')} tracts</h4>
+      <div class="fig-switch" role="radiogroup" aria-label="Index view">
+        {views.map((v, i) => (
+          <label><input type="radio" name="city-dash-view" checked={i === 0} /><span>{v === 'Exclusion index' ? 'Exclusion' : v}</span></label>
+        ))}
+      </div>
+    </div>
+    <div class="cidx-grid">
+      <div class="cidx-map" set:html={map.svg} />
+      <div class="cidx-side">
+        {bars.map((list, k) => (
+          <div class="cidx-bars" data-v={k}>
+            <p class="dash-read">Mean tract score by borough, 0 to 100</p>
+            <ul>
+              {list.map((x) => (
+                <li><span>{x.b}</span><i style={`--w:${x.v}%`}></i><b class="num">{x.v.toFixed(0)}</b></li>
+              ))}
+            </ul>
+            <ul class="fig-legend">
+              {map.legends[k].map((l) => <li><i style={`background:${l.token}`}></i>{l.label}</li>)}
+            </ul>
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+</div>

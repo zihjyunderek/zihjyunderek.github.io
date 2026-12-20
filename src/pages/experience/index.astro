@@ -3,11 +3,14 @@ import Base from '../../layouts/Base.astro';
 import Section from '../../components/Section.astro';
 import Entry from '../../components/Entry.astro';
 import { SITE } from '../../config';
-import { experience } from '../../data/profile';
+import { activities, education, experience } from '../../data/profile';
+
+// Positions show the latest four; See all opens the rest (a small inline script; without it all show).
+const SHOWN = 4;
 
 const title = `Experience – ${SITE.shortName}`;
 const description =
-  'Career timeline of Zih-Jyun (Derek) Huang (黃子竣): macro research at CIER, market risk at CTBC and Foxconn, Project Consultant at Gensler Research Institute, incoming risk management MA at CTBC Bank.';
+  'Education and career timeline of Zih-Jyun (Derek) Huang (黃子竣): M.S. Money and Banking (NCCU), B.A. Economics (NTU); macro research at CIER, market risk at CTBC and Foxconn, Project Consultant at Gensler Research Institute, incoming risk management MA at CTBC Bank.';
 
 const breadcrumbLd = {
   '@context': 'https://schema.org',
@@ -29,9 +32,61 @@ const breadcrumbLd = {
     </div>
   </header>
 
-  <Section title="Positions">
+  <Section title="Education">
     <ul class="items timeline">
+      {education.map((e) => (
+        <Entry
+          when={e.when}
+          title={e.school}
+          sub={`${e.degree}, ${e.detail}`}
+          note={e.thesis ? `Thesis: ${e.thesis}` : undefined}
+          attachments={e.attachments}
+        />
+      ))}
+    </ul>
+  </Section>
+
+  <Section title="Positions">
+    <ul class="items timeline" id="positions" data-shown={SHOWN}>
       {experience.map((e) => (
+        <Entry
+          when={e.when}
+          title={e.org}
+          sub={`${e.role}, ${e.where}`}
+          note={e.note}
+          attachments={e.attachments}
+        />
+      ))}
+    </ul>
+    {experience.length > SHOWN && (
+      <div class="more-row" id="positions-more" hidden>
+        <button class="btn ghost" type="button" aria-controls="positions" aria-expanded="false">See all positions ({experience.length})</button>
+      </div>
+    )}
+    <script is:inline>
+      (function () {
+        var list = document.getElementById('positions');
+        var row = document.getElementById('positions-more');
+        if (!list || !row) return;
+        var shown = Number(list.getAttribute('data-shown'));
+        var items = Array.prototype.slice.call(list.children);
+        var button = row.querySelector('button');
+        function set(open) {
+          items.forEach(function (li, i) { li.hidden = !open && i >= shown; });
+          items[shown - 1].classList.toggle('is-last-shown', !open);
+          button.setAttribute('aria-expanded', String(open));
+          button.textContent = open ? 'Show fewer positions' : 'See all positions (' + items.length + ')';
+        }
+        row.hidden = false;
+        set(false);
+        button.addEventListener('click', function () { set(button.getAttribute('aria-expanded') !== 'true'); });
+      })();
+    </script>
+  </Section>
+
+  <Section title="Activities">
+    <ul class="items timeline">
+      {activities.map((e) => (
         <Entry
           when={e.when}
           title={e.org}

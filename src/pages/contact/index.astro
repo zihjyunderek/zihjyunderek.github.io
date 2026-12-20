@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import Section from '../../components/Section.astro';
+import ContactList from '../../components/ContactList.astro';
 import { SITE } from '../../config';
 
 const title = `Contact – ${SITE.shortName}`;
@@ -28,13 +29,6 @@ const breadcrumbLd = {
   </header>
 
   <Section title="Channels">
-    <ul class="contact-list">
-      <li><strong>Email:</strong> <a href={`mailto:${SITE.email}`}>{SITE.email}</a></li>
-      <li><strong>GitHub:</strong> <a href={SITE.github} target="_blank" rel="noopener noreferrer">{SITE.github.replace('https://', '')}</a></li>
-      {SITE.linkedin && (
-        <li><strong>LinkedIn:</strong> <a href={SITE.linkedin} target="_blank" rel="noopener noreferrer">{SITE.linkedin.replace('https://www.', '').replace(/\/$/, '')}</a></li>
-      )}
-      <li><strong>CV:</strong> <a href="/cv/ZihJyunHuang_CV_en.pdf" target="_blank" rel="noopener">One-page CV (PDF)</a></li>
-    </ul>
+    <ContactList />
   </Section>
 </Base>

@@ -1,0 +1,72 @@
+---
+/**
+ * Basel traffic light on the TAIEX (2026-12-20): pick a VaR method and read
+ * the worst zone it reached in each year from 1993 to 2026, with the count of
+ * green, yellow and red years. Data: the Plimsoll page's zones.csv (published
+ * outputs of the public Plimsoll repository). The method switch is CSS
+ * (radio buttons and :has()), as on the project pages.
+ */
+import { loadRows } from '../../lib/figures/data';
+
+const rows = loadRows('plimsoll', 'zones.csv', ['method', 'year', 'zone']);
+const methods = [...new Set(rows.map((r) => r.method))];
+const years = [...new Set(rows.map((r) => r.year))];
+const ZONES = ['Green', 'Yellow', 'Red'] as const;
+const tone: Record<string, string> = { Green: 'var(--seq-2)', Yellow: 'var(--neg-1)', Red: 'var(--neg-3)' };
+const byMethod = methods.map((m) => {
+  const mine = rows.filter((r) => r.method === m);
+  const count = Object.fromEntries(ZONES.map((z) => [z, mine.filter((r) => r.zone === z).length]));
+  return { m, cells: years.map((y) => mine.find((r) => r.year === y)?.zone ?? ''), count };
+});
+// wide for the reading column, narrow for a phone, so the year labels keep their size
+const SIZES = [
+  { key: 'wide', W: 680, H: 64, ticks: [0, 7, 17, 27, years.length - 1] },
+  { key: 'narrow', W: 360, H: 56, ticks: [0, 17, years.length - 1] },
+].map((z) => ({ ...z, L: 4, cw: (z.W - 8) / years.length }));
+---
+
+<div class="dash basel fig" id="basel-demo">
+  <div class="dash-bar">
+    <span class="dash-name">Basel traffic light, TAIEX</span>
+    <span class="dash-flag">Plimsoll, examples/taiex</span>
+  </div>
+  <div class="dash-sec">
+    <div class="dash-sec-head">
+      <h4>Worst zone of the 99% VaR in each year</h4>
+      <div class="fig-switch" role="radiogroup" aria-label="VaR method">
+        {methods.map((m, i) => (
+          <label><input type="radio" name="basel-method" checked={i === 0} /><span>{m}</span></label>
+        ))}
+      </div>
+    </div>
+    {byMethod.map((b, k) => (
+      <div class="basel-view" data-v={k}>
+        {SIZES.map((z) => (
+          <div class={`dash-size dash-${z.key}`}>
+            <svg viewBox={`0 0 ${z.W} ${z.H + 18}`} class="dash-chart" role="img" aria-label={`Worst Basel zone per year, ${b.m}`}>
+              {b.cells.map((zone, i) => (
+                <rect x={z.L + i * z.cw + 0.6} y="2" width={z.cw - 1.2} height={z.H} rx="1.5" fill={tone[zone] ?? 'var(--data-none)'}>
+                  <title>{years[i]}: {zone || 'no window'}</title>
+                </rect>
+              ))}
+              {z.ticks.map((i, k) => (
+                <text
+                  x={k === 0 ? z.L : k === z.ticks.length - 1 ? z.W - 4 : z.L + i * z.cw + z.cw / 2}
+                  y={z.H + 15}
+                  text-anchor={k === 0 ? 'start' : k === z.ticks.length - 1 ? 'end' : 'middle'}
+                  class="t-note">{years[i]}</text>
+              ))}
+            </svg>
+          </div>
+        ))}
+        <p class="dash-read">
+          {b.m}: green in <b>{b.count.Green}</b> years, yellow in <b>{b.count.Yellow}</b>, red in <b>{b.count.Red}</b> of {years.length}.
+        </p>
+      </div>
+    ))}
+    <ul class="fig-legend basel-legend">
+      {ZONES.map((z) => <li><i style={`background:${tone[z]}`}></i>{z} zone</li>)}
+    </ul>
+    <p class="dash-cap">Each cell is the worst 250-day window ending in that year: up to 4 breaches is the green zone, 5 to 9 yellow, 10 or more red.</p>
+  </div>
+</div>

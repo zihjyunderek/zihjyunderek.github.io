@@ -1,0 +1,130 @@
+---
+/**
+ * The desk dashboard of Derek-portfolio, redrawn on a generated book
+ * (2026-12-20). No position, cost or result of Derek's own book
+ * appears: the series come from a seeded random walk (thumbs.ts
+ * simulatedBook) and every label says so. The look follows the dashboard's
+ * rules: sections split by hairlines, numbers in charts and tables, no big
+ * figures, period buttons with 6M by default, green up and red down.
+ * Period switching is CSS (radio buttons and :has()).
+ */
+import { simulatedBook } from '../../lib/figures/thumbs';
+
+const book = simulatedBook(504);
+const periods = [
+  { key: '1m', label: '1M', days: 21 },
+  { key: '3m', label: '3M', days: 63 },
+  { key: '6m', label: '6M', days: 126 },
+  { key: '1y', label: '1Y', days: 252 },
+  { key: 'all', label: 'All', days: 504 },
+];
+// two drawings of each chart: wide for the reading column, narrow for a phone, so chart text keeps its size
+const SIZES = [
+  { key: 'wide', W: 680, H: 230, P: 84 },
+  { key: 'narrow', W: 360, H: 200, P: 70 },
+];
+function draw(W: number, H: number, P: number) {
+  const L = 8, R = W - 40, T = 10, B = H - 8;
+  const path = (vals: number[], lo: number, hi: number, y0: number, y1: number) =>
+    vals.map((v, i) => `${i ? 'L' : 'M'}${(L + ((R - L) * i) / (vals.length - 1)).toFixed(1)} ${(y1 - ((y1 - y0) * (v - lo)) / (hi - lo)).toFixed(1)}`).join('');
+  return periods.map((p) => {
+    const n = Math.min(p.days, book.days);
+    const hold = book.hold.slice(-n).map((v, _, a) => (100 * v) / a[0]);
+    const strat = book.strat.slice(-n).map((v, _, a) => (100 * v) / a[0]);
+    const pct = book.pct.slice(-(n - 1));
+    const all = [...hold, ...strat];
+    const lo = Math.min(...all), hi = Math.max(...all);
+    return {
+      ...p, W, H, P, L, R,
+      hold: path(hold, lo, hi, T, B), strat: path(strat, lo, hi, T, B),
+      area: `${path(pct, 0, 1, 0, P - 8)}L${R} ${P - 8}L${L} ${P - 8}Z`,
+      change: { hold: hold[hold.length - 1] - 100, strat: strat[strat.length - 1] - 100 },
+      ticks: [lo, (lo + hi) / 2, hi].map((v) => ({ y: B - ((B - T) * (v - lo)) / (hi - lo), v })),
+      gate: (P - 8) - (P - 8) * 0.9,
+    };
+  });
+}
+const drawn = Object.fromEntries(SIZES.map((z) => [z.key, draw(z.W, z.H, z.P)]));
+const series = drawn.wide;
+
+// strategy table on the generated book: annualised Sharpe, CAGR, drawdown
+function stats(vals: number[]) {
+  const r = vals.slice(1).map((v, i) => v / vals[i] - 1);
+  const mean = r.reduce((a, b) => a + b, 0) / r.length;
+  const sd = Math.sqrt(r.reduce((a, b) => a + (b - mean) ** 2, 0) / (r.length - 1));
+  let peak = vals[0], dd = 0;
+  for (const v of vals) { peak = Math.max(peak, v); dd = Math.min(dd, v / peak - 1); }
+  return { sharpe: (mean / sd) * Math.sqrt(252), cagr: (vals[vals.length - 1] / vals[0]) ** (252 / (vals.length - 1)) - 1, dd };
+}
+const trendBook = [100];
+for (let t = 1; t < book.days; t++) {
+  const ma = book.hold.slice(Math.max(0, t - 200), t).reduce((a, b) => a + b, 0) / Math.min(200, t);
+  const ret = book.hold[t] / book.hold[t - 1] - 1;
+  trendBook.push(trendBook[t - 1] * (1 + (book.hold[t - 1] >= ma ? ret : 0.3 * ret)));
+}
+const table = [
+  { name: 'Risk percentile', mode: 'monitor', ...stats(book.strat) },
+  { name: 'Trend, 200 days', mode: 'monitor', ...stats(trendBook) },
+  { name: 'Hold', mode: 'reference', ...stats(book.hold) },
+].sort((a, b) => b.sharpe - a.sharpe);
+const pct = (v: number, d = 1) => `${v >= 0 ? '+' : '−'}${Math.abs(100 * v).toFixed(d)}%`;
+---
+
+<div class="dash desk" id="desk-dash">
+  <div class="dash-bar">
+    <span class="dash-name">Desk</span>
+    <span class="dash-flag">Generated book, not real positions</span>
+  </div>
+
+  <div class="dash-sec">
+    <div class="dash-sec-head">
+      <h4>Book against hold</h4>
+      <div class="dash-periods" role="radiogroup" aria-label="Period">
+        {periods.map((p) => (
+          <label><input type="radio" name="desk-period" value={p.key} checked={p.key === '6m'} /><span>{p.label}</span></label>
+        ))}
+      </div>
+    </div>
+    {series.map((s) => (
+      <div class="dash-series" data-p={s.key}>
+        <p class="dash-read">
+          Strategy <b class={s.change.strat >= 0 ? 'up' : 'down'}>{pct(s.change.strat / 100)}</b>,
+          hold <b class={s.change.hold >= 0 ? 'up' : 'down'}>{pct(s.change.hold / 100)}</b> over {s.label}
+        </p>
+        {SIZES.map((z) => {
+          const c = drawn[z.key].find((d) => d.key === s.key)!;
+          return (
+            <div class={`dash-size dash-${z.key}`}>
+              <svg viewBox={`0 0 ${c.W} ${c.H}`} class="dash-chart" role="img" aria-label={`Generated book, ${s.label}`}>
+                {c.ticks.map((t) => (
+                  <g><line x1={c.L} x2={c.R} y1={t.y} y2={t.y} stroke="var(--rule)" /><text x={c.R + 6} y={t.y + 4} class="t-note">{t.v.toFixed(0)}</text></g>
+                ))}
+                <path d={c.hold} fill="none" stroke="var(--data-2)" stroke-width="1.4" stroke-dasharray="4 3" />
+                <path d={c.strat} fill="none" stroke="var(--data-1)" stroke-width="2" />
+              </svg>
+              <p class="dash-cap">Index, start of period = 100. Navy line: strategy; grey dashed: hold.</p>
+              <svg viewBox={`0 0 ${c.W} ${c.P}`} class="dash-chart" role="img" aria-label="Risk percentile">
+                <path d={c.area} fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1" />
+                <line x1={c.L} x2={c.R} y1={c.gate} y2={c.gate} stroke="var(--neg-2)" stroke-dasharray="3 3" />
+                <text x={c.R + 6} y={c.gate + 4} class="t-note">0.90</text>
+              </svg>
+            </div>
+          );
+        })}
+        <p class="dash-cap">Risk percentile of the generated model; above 0.90 the strategy keeps 30% of its exposure.</p>
+      </div>
+    ))}
+  </div>
+
+  <div class="dash-sec">
+    <div class="dash-sec-head"><h4>Strategies, ranked by Sharpe</h4><span class="dash-cap">Whole generated book, two years</span></div>
+    <table class="dash-table">
+      <thead><tr><th>Strategy</th><th class="n">Sharpe</th><th class="n">CAGR</th><th class="n">Max drawdown</th><th>Mode</th></tr></thead>
+      <tbody>
+        {table.map((r) => (
+          <tr><td>{r.name}</td><td class="n">{r.sharpe.toFixed(2)}</td><td class={`n ${r.cagr >= 0 ? 'up' : 'down'}`}>{pct(r.cagr)}</td><td class="n down">{pct(r.dd)}</td><td>{r.mode}</td></tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+</div>
