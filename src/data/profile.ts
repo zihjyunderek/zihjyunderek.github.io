@@ -1,15 +1,15 @@
 /**
- * Profile data: status, experience, education, skills, certificates.
+ * Profile data: status, experience, education, skill groups.
  * Update THIS file when your CV changes; pages render from it automatically.
  * The one-page CV is generated from `scripts/build_cv.py`, which mirrors
  * this file; change both together.
  *
  * Attachments are publishable evidence only: the thesis (already public via
- * the university), the competition award, and certificate licenses. Diplomas
- * and employer deliverables are excluded on purpose (identity documents,
- * NDA), so those entries carry no attachment field at all. Never add one
- * back for a document that cannot be public.
- * Files live in `public/attachments/{experience|education|certificates}/`.
+ * the university) and the competition award. Diplomas, certificate licenses
+ * (2026-12-20: easy to copy or alter) and employer deliverables (NDA) are
+ * excluded on purpose, so those entries carry no attachment field at all.
+ * Never add one back for a document that cannot be public.
+ * Files live in `public/attachments/{experience|education}/`.
  */
 
 export interface Attachment {
@@ -32,15 +32,10 @@ export interface EducationEntry {
   degree: string;
   when: string;
   detail: string;
-  /** Thesis title; rendered on the skills page when present. */
+  /** Thesis title; rendered on the experience page when present. */
   thesis?: string;
   /** Publishable evidence only; omit when nothing may be published. */
   attachments?: Attachment[];
-}
-
-export interface Certificate {
-  name: string;
-  attachments: Attachment[];
 }
 
 export const experience: ExperienceEntry[] = [
@@ -63,7 +58,7 @@ export const experience: ExperienceEntry[] = [
     role: 'Project Consultant, Cities Research',
     when: '2025/02 – present',
     where: 'New York (remote from Taipei)',
-    note: 'Statistical research on major US cities for the city research: geospatial regression models linking urban indicators to population, home prices, rents and city satisfaction. Flagship study: "Decoding the City: Unveiling NYC\'s Geographical Phenomena with MGWR".',
+    note: 'Statistical research on major US cities: geospatial regression models linking urban indicators to population, home prices, rents and city satisfaction. Flagship study: "Decoding the City: Unveiling NYC\'s Geographical Phenomena with MGWR".',
   },
   {
     org: 'CTBC Bank',
@@ -125,27 +120,6 @@ export const education: EducationEntry[] = [
   },
 ];
 
-export const certificates: Certificate[] = [
-  {
-    name: 'Futures Specialist',
-    attachments: [
-      { label: 'License (PDF)', href: '/attachments/certificates/futures-specialist.pdf' },
-    ],
-  },
-  {
-    name: 'Securities Investment Trust and Consulting Professional',
-    attachments: [
-      { label: 'License (PDF)', href: '/attachments/certificates/investment-trust-consulting.pdf' },
-    ],
-  },
-  {
-    name: 'Senior Securities Specialist',
-    attachments: [
-      { label: 'License (PDF)', href: '/attachments/certificates/senior-securities-specialist.pdf' },
-    ],
-  },
-];
-
 /**
  * The two lines under the introduction on the home page: what I am doing
  * now and what comes next. Update when either changes.
@@ -174,9 +148,9 @@ export const status: StatusLine[] = [
 ];
 
 /**
- * Skills as plain groups (no self-rated scores). Each group is one line on
- * the home page and the skills page; keep items to what the projects and
- * the CV can back up.
+ * Skills as plain groups (no self-rated scores), kept as the source the CV
+ * mirrors; the site shows no skills section since 2026-12-20. Keep items to
+ * what the projects and the CV can back up.
  */
 export const skillGroups = [
   {

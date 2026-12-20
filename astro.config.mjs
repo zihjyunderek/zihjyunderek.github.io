@@ -26,27 +26,22 @@ export default defineConfig({
     '/projects/pygwpcc': '/projects/',
     '/projects/spatial-factor-analysis': '/projects/',
     '/projects/python-notebook-toolkit': '/projects/',
-    // 2026-11-27: repositories renamed (City-Milestone -> Gensler-Milestone, City-* -> city research-*);
-    // City-Size-Demo became a work task and Gensler-data is no longer listed.
-    '/projects/city-milestone': '/projects/',
-    '/projects/city-clusters': '/projects/city-clusters/',
-    '/projects/city-indices': '/projects/city-indices/',
+    // 2026-11-27: pages of renamed repositories, of City-Size-Demo (now a work task) and of
+    // Gensler-data (no longer listed).
     '/projects/city-survey': '/projects/',
     '/projects/city-typology': '/projects/',
     '/projects/city-size-demo': '/projects/',
     '/projects/gensler-data': '/projects/',
     // 2026-12-14: the projects page keeps the projects shown with figures;
     // the rest send readers to the list.
-    '/projects/city-demo': '/projects/',
-    '/projects/city-papers': '/projects/',
-    '/projects/city-survey': '/projects/',
-    '/projects/city-typology': '/projects/',
     '/projects/gensler-milestone': '/projects/',
     '/projects/gensler-tasks': '/projects/',
     '/projects/gw-corr': '/projects/',
     '/projects/gw-pca': '/projects/',
     '/projects/gw-rf': '/projects/',
     '/projects/spatial-fa': '/projects/',
+    // 2026-12-20: Skills folded into Home and Experience.
+    '/skills': '/',
   },
   integrations: [
     // Project pages that show figures are `.mdx`, so prose can place a

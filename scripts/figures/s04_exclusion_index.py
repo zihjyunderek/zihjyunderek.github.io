@@ -1,4 +1,4 @@
-"""An exclusion index on ACS proxies, for the City-Indices page.
+"""An exclusion index on ACS proxies, for the City Indices page.
 
 The USEI itself rests on access metrics that are confidential. This stage
 shows the same construction on public data: choose components, put them on

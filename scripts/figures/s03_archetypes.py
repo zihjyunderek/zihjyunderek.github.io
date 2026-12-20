@@ -1,4 +1,4 @@
-"""Clustering tracts into archetypes, for the City-Clusters page.
+"""Clustering tracts into archetypes, for the City Clusters page.
 
 Seven algorithms in three families, as in the project, on ACS indicators:
   numerical  K-Means, GMM, Ward           Yeo-Johnson features

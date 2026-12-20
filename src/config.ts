@@ -37,7 +37,6 @@ export const SITE = {
     'geographically weighted regression',
     'Taiwan housing prices',
     'PostGIS',
-    'city research',
     'urban analytics',
     'Value at Risk',
     'implied volatility',
@@ -70,7 +69,6 @@ export const WEBSITE_ID = `${SITE.url}/#website`;
  */
 export const DOMAINS: Record<string, string> = {
   urban: 'Urban analytics',
-  city: 'city research',
   spatial: 'Geospatial statistics',
   finance: 'Quantitative finance',
   gensler: 'Gensler',

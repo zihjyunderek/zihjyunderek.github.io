@@ -10,10 +10,10 @@ import { z } from 'astro/zod';
  * Frontmatter contract (validated at build time — typos fail the build):
  *  - title     : project name shown everywhere
  *  - tagline   : one-line summary (also used as the page meta description)
- *  - domain    : gensler | city | urban | spatial | finance (labels and order: DOMAINS in config.ts)
+ *  - domain    : gensler | urban | spatial | finance (labels and order: DOMAINS in config.ts)
  *  - stack     : tech list, rendered as a comma-separated line
  *  - stats     : 1–4 key figures, listed in the project page's facts column
- *  - featured  : true => pinned first on the home page (home shows 3)
+ *  - featured  : unused since 2026-12-20 (the home band follows src/lib/figures/thumbs.ts)
  *  - order     : sort key within the projects index (low = first)
  *  - repo      : GitHub URL (private links allowed); omit to hide the button
  *  - status    : public | private | research (controls the badge)
@@ -26,7 +26,7 @@ const projects = defineCollection({
   schema: z.object({
     title: z.string(),
     tagline: z.string().max(220),
-    domain: z.enum(['gensler', 'city', 'urban', 'spatial', 'finance']),
+    domain: z.enum(['gensler', 'urban', 'spatial', 'finance']),
     stack: z.array(z.string()),
     stats: z
       .array(z.object({ value: z.string(), label: z.string() }))
