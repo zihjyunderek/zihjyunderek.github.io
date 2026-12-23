@@ -4,7 +4,7 @@ Personal portfolio of **Zih-Jyun (Derek) Huang** (黃子竣). Spatial statistics
 
 **Live:** https://zihjyunderek.github.io
 
-Built with [Astro](https://astro.build): static and SEO-first; small scripts enhance the home band of projects, the drawing of figures and the filter row on Projects, Experience and Demos, and every page works without them (the dashboards on the Demos pages switch views with CSS alone). Design ("Curriculum"): a CV read on screen. Every page uses one two-column rail, section names (or a project's contents) on the left and a reading column on the right, on a graph-paper canvas with navy timeline markers and solid buttons; two self-hosted typefaces (Source Serif 4 for text, JetBrains Mono for data); a single deep-navy accent. Pills are the filter row alone; no cards or skill bars.
+Built with [Astro](https://astro.build): static and SEO-first; small scripts enhance the home band of projects, the drawing of figures and the filter row on Projects, Experience and Demos, and every page works without them (the dashboards on the Demos pages switch views with CSS alone). Design ("Curriculum"): a CV read on screen. Every page uses one two-column rail, section names (or a project's contents) on the left and a reading column on the right, on a graph-paper canvas with navy timeline markers and solid buttons; two self-hosted typefaces (Source Serif 4 for text, JetBrains Mono for data); a single deep-navy accent. No cards, chips, or skill bars.
 
 ## Retention policy: Only public
 
@@ -37,7 +37,7 @@ zihjyunderek.github.io/
 │   ├── fetch_acs.py              # one-off download of the public ACS extract (needs a free API key)
 │   ├── extract_tracts.py         # one-off save of the census tract shapes, GEOID and polygon only
 │   ├── build_figures.py          # rebuilds the figure CSVs and map shapes
-│   └── figures/                  # one stage per file; config.py; data/ (ACS extract, shapes, copies of Atlas, Plimsoll and G7-VaR outputs)
+│   └── figures/                  # one stage per file; config.py; data/ (ACS extract, shapes, copies of Atlas, Plimsoll and G7_VaR outputs)
 ├── .github/                      # CI: deploy.yml (Pages)
 └── LICENSE                       # MIT for code; written content reserved
 ```

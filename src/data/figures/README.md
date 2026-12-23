@@ -10,7 +10,7 @@ Everything here is published with the site. Only numbers that may be public belo
 | --- | --- | --- |
 | `implied-vol-var/breach_ratio_1pct.csv` | NCCU master's thesis (2026), Table 5-2 | Transcribed by hand: 13 models by 7 currency pairs, breach ratio in percent. |
 | `implied-vol-var/basel_zone.csv` | Same thesis, Table 5-10 | Transcribed by hand: `zone` is the rating, `code` the letter printed in the table. |
-| `implied-vol-var/events.csv` | Same thesis, Table 7-1 (G7-VaR `results/tables/Table_7-1.csv`) | Stage `risk` (`scripts/figures/s08_risk.py`): one-week ATM implied volatility, mean over the trading days before and after each event, as printed. |
+| `implied-vol-var/events.csv` | Same thesis, Table 7-1 (G7_VaR `results/tables/Table_7-1.csv`) | Stage `risk` (`scripts/figures/s08_risk.py`): one-week ATM implied volatility, mean over the trading days before and after each event, as printed. |
 
 ## Built from public data
 

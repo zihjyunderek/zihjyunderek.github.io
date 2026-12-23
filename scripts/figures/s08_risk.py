@@ -1,4 +1,4 @@
-"""Figures for the risk pages: Plimsoll's TAIEX backtest and the G7-VaR tariff event study.
+"""Figures for the risk pages: Plimsoll's TAIEX backtest and the G7_VaR tariff event study.
 
 Reads copies of published outputs (scripts/figures/data/plimsoll/ and g7-var/) and
 writes src/data/figures/plimsoll/*.csv and src/data/figures/implied-vol-var/events.csv.
@@ -22,7 +22,7 @@ METHODS = {
     "ewma": "EWMA",
     "fhs": "Filtered HS",
 }
-# G7-VaR's event labels are cut at 30 characters in Table 7-1; the full names, by date
+# G7_VaR's event labels are cut at 30 characters in Table 7-1; the full names, by date
 EVENTS = {
     "2018-07-06": "2018-07-06, US-China tariffs on $34bn",
     "2019-05-10": "2019-05-10, US tariff raised to 25%",

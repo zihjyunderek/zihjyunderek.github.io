@@ -5,7 +5,7 @@
 
 Stages read the public ACS extract saved by scripts/fetch_acs.py, the tract
 shapes saved by scripts/extract_tracts.py, and the copies of the Atlas, Plimsoll
-and G7-VaR outputs in scripts/figures/data/ (no network, no key), and write to
+and G7_VaR outputs in scripts/figures/data/ (no network, no key), and write to
 src/data/figures/<project>/ and, for the map shapes, src/data/figures/geometry/.
 The site then draws the figures from those files at build time. Settings:
 scripts/figures/config.py.
