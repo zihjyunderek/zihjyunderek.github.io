@@ -124,7 +124,7 @@ export function bandwidthBars(): string {
     body += `<circle class="m-pop" style="--i:${i}" cx="${x(g)}" cy="${y}" r="3.5" fill="var(--data-2)"/>`;
     body += `<circle class="m-pop" style="--i:${i + 1}" cx="${x(m)}" cy="${y}" r="5" fill="var(--data-1)"/>`;
   });
-  body += `<text x="${right}" y="${H - 4}" text-anchor="end" class="t-note">neighbours, log scale; grey GWR, navy MGWR</text>`;
+  body += `<text x="${right}" y="${H - 4}" text-anchor="end" class="t-note">neighbors, log scale; gray GWR, navy MGWR</text>`;
   return frame(body, 'Bandwidth per predictor, GWR against MGWR');
 }
 
@@ -147,7 +147,7 @@ export function breachDots(): string {
     body += `<circle class="m-pop" style="--i:${i}" cx="${x(i) + ((k % 7) - 3) * 1.6}" cy="${y(num('breach_pct')(r))}" r="2.6" fill="${fill}" fill-opacity="0.85"/>`;
   });
   body += `<line x1="${left}" x2="${right}" y1="${bottom}" y2="${bottom}" stroke="var(--rule-2)"/>`;
-  body += `<text x="${left}" y="${H - 8}" class="t-note">${models.length} models × 7 pairs; grey benchmarks</text>`;
+  body += `<text x="${left}" y="${H - 8}" class="t-note">${models.length} models × 7 pairs; gray benchmarks</text>`;
   return frame(body, 'One-percent VaR breach ratio by model and currency pair');
 }
 
@@ -215,7 +215,7 @@ export function deskThumb(): string {
   let body = `<line x1="${L}" x2="${R}" y1="${B}" y2="${B}" stroke="var(--rule-2)"/>`;
   body += `<path class="m-draw" pathLength="1" d="${line(b.hold, L, R, T, B, lo, hi)}" fill="none" stroke="var(--data-2)" stroke-width="1.4"/>`;
   body += `<path class="m-draw" style="--i:1" pathLength="1" d="${line(b.strat, L, R, T, B, lo, hi)}" fill="none" stroke="var(--data-1)" stroke-width="1.8"/>`;
-  body += `<text x="${L}" y="${H - 8}" class="t-note t-cap">Generated book: hold (grey) and strategy (navy)</text>`;
+  body += `<text x="${L}" y="${H - 8}" class="t-note t-cap">Generated book: hold (gray) and strategy (navy)</text>`;
   return frame(body, 'Simulated desk book: hold against a strategy that steps aside');
 }
 
@@ -278,7 +278,7 @@ export function allThumbs() {
       basis: 'Public data',
       svg: mapSvg({ slug: 'city-clusters', file: 'archetype_map.csv', geometry: 'nyc_tracts', place: 'geoid', color: 'archetype',
         filter: (r) => r.algorithm === 'K-Medoids', label: 'New York tracts by K-Medoids archetype' }) },
-    { key: 'city-indices', title: 'City Indices', note: 'Urban Spatial Exclusion Index by tract', href: '/projects/city-indices/',
+    { key: 'city-indices', title: 'City Indices', note: 'Exclusion index by tract, New York', href: '/projects/city-indices/',
       basis: 'Public data',
       svg: mapSvg({ slug: 'city-indices', file: 'index_map.csv', geometry: 'nyc_tracts', place: 'geoid', color: 'score',
         filter: (r) => r.view === 'Exclusion index', label: 'Exclusion index by tract, New York' }) },

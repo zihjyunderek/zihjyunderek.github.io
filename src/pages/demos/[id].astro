@@ -6,7 +6,7 @@
  * there is one, the project it belongs to. Text lives in src/data/demos.ts.
  */
 import Base from '../../layouts/Base.astro';
-import { SITE, PERSON_ID } from '../../config';
+import { SITE, DOMAINS, PERSON_ID } from '../../config';
 import { DEMOS, type Demo } from '../../data/demos';
 import DeskDemo from '../../components/demos/DeskDemo.astro';
 import CityIndicesDemo from '../../components/demos/CityIndicesDemo.astro';
@@ -18,7 +18,7 @@ export function getStaticPaths() {
 }
 
 const { demo } = Astro.props as { demo: Demo };
-const { id, title, basis, line, stack, summary, data, sources, related, external } = demo;
+const { id, title, area, basis, line, stack, summary, data, sources, related, external } = demo;
 
 const pageTitle = `${title} – ${SITE.shortName}`;
 const pageUrl = new URL(`/demos/${id}/`, SITE.url).href;
@@ -66,7 +66,7 @@ const breadcrumbLd = {
     <header class="rail-main page-head">
       <h1>{title}</h1>
       <p class="lead justify">{line}</p>
-      <p class="facts-line"><span class="area">{basis}</span>. {stack.join(', ')}</p>
+      <p class="facts-line"><span class="area">{DOMAINS[area]}</span>. {basis}. {stack.join(', ')}</p>
     </header>
 
     <div class="rail-main body demo-live" id="dashboard">

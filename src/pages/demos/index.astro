@@ -1,18 +1,24 @@
 ---
 /**
- * Demos (2026-12-20): interactive pieces built beside the projects. The page
- * lists them two to a row, each with its figure, title and one line; the
- * figure and the title open the demo's own page (src/pages/demos/[id].astro).
- * Header and grid share the reading column, as on the Projects page.
+ * Demos: interactive pieces built beside the projects, in the areas of the
+ * Projects page (DOMAINS in config.ts). Each area lists its demos two to a
+ * row, each with its figure, title and one line; the figure and the title
+ * open the demo's own page (src/pages/demos/[id].astro). Header and grid
+ * share the reading column, as on the Projects page.
  */
 import Base from '../../layouts/Base.astro';
 import Section from '../../components/Section.astro';
-import { SITE, PERSON_ID } from '../../config';
+import { SITE, DOMAINS, PERSON_ID } from '../../config';
 import { DEMOS } from '../../data/demos';
+
+// One section per area, in the order DOMAINS lists them; empty areas are skipped.
+const groups = Object.entries(DOMAINS)
+  .map(([key, label]) => ({ key, label, items: DEMOS.filter((d) => d.area === key) }))
+  .filter((g) => g.items.length > 0);
 
 const title = `Demos – ${SITE.shortName}`;
 const description =
-  'Interactive demos by Zih-Jyun (Derek) Huang: a portfolio desk dashboard on a generated book, a census-tract index dashboard for New York, a Basel traffic-light explorer for the TAIEX and a Taipei housing map.';
+  'Interactive demos by Zih-Jyun (Derek) Huang. Urban analytics: a census-tract index dashboard for New York and a Taipei housing map. Quantitative finance: a portfolio desk on a generated book and a Basel traffic light for the TAIEX.';
 
 const collectionLd = {
   '@context': 'https://schema.org',
@@ -40,20 +46,22 @@ const collectionLd = {
     </div>
   </header>
 
-  <Section id="all" title={`All demos (${DEMOS.length})`}>
-    <ul class="demo-grid">
-      {DEMOS.map((d) => (
-        <li class="demo-card">
-          <a class="demo-card-link" href={`/demos/${d.id}/`}>
-            <span class="demo-card-fig" data-reveal aria-hidden="true" set:html={d.thumb()} />
-            <span class="demo-card-title">{d.title}</span>
-          </a>
-          <p class="justify">{d.line}</p>
-          <p class="meta"><span class="tile-basis">{d.basis}</span></p>
-        </li>
-      ))}
-    </ul>
-  </Section>
+  {groups.map((g) => (
+    <Section id={g.key} title={`${g.label} (${g.items.length})`}>
+      <ul class="demo-grid">
+        {g.items.map((d) => (
+          <li class="demo-card">
+            <a class="demo-card-link" href={`/demos/${d.id}/`}>
+              <span class="demo-card-fig" data-reveal aria-hidden="true" set:html={d.thumb()} />
+              <span class="demo-card-title">{d.title}</span>
+            </a>
+            <p class="justify">{d.line}</p>
+            <p class="meta"><span class="tile-basis">{d.basis}</span></p>
+          </li>
+        ))}
+      </ul>
+    </Section>
+  ))}
 </Base>
 
 <script>

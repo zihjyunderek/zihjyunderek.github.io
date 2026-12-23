@@ -2,8 +2,8 @@
 /**
  * Atlas in one view (2026-12-20): price, rent and gross yield by district in
  * Taipei and New Taipei, from the Atlas page's district_map.csv (actual price
- * registration, Ministry of the Interior), with a link to the study pages,
- * which are a site of their own. The view switch is CSS, drawn once for all
+ * registration, Ministry of the Interior), with a link to the Data page of
+ * the Atlas website, which maps every item recorded by district for the whole country. The view switch is CSS, drawn once for all
  * views (map.ts).
  */
 import { drawMap } from '../../lib/figures/map';
@@ -46,8 +46,8 @@ const short = (v: string) => v.split(',')[0];
             </ul>
           </div>
         ))}
-        <p class="dash-cap">The study pages read 31 quarterly releases of the actual price registration.</p>
-        <p><a class="btn ghost" href="/Atlas/">Open the Atlas pages ↗</a></p>
+        <p class="dash-cap">The Atlas website maps every item recorded by district, across Taiwan.</p>
+        <p><a class="btn ghost" href="/Atlas/en/data/">Open the full map ↗</a></p>
       </div>
     </div>
   </div>
