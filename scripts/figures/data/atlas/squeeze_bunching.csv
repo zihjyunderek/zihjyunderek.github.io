@@ -1,0 +1,22 @@
+period,threshold,kind,n,excess_bins,excess_se,missing_bins,missing_se,count_below,excess_t
+P0 before youth loan,NT$9M,placebo,237391,0.033,0.166,-0.018,0.084,19905,0.198
+P0 before youth loan,NT$10M,youth loan / round,237022,-0.09,0.165,-0.064,0.084,18174,-0.547
+P0 before youth loan,NT$11M,placebo,227956,0.121,0.175,0.102,0.095,17090,0.688
+P0 before youth loan,NT$12M,placebo,213904,-0.187,0.156,0.099,0.078,15434,-1.204
+P0 before youth loan,NT$12.5M,youth loan / round,204528,-0.048,0.318,0.344,0.144,15325,-0.153
+P0 before youth loan,High-priced line,LTV notch,23928,16.675,1.688,-4.461,1.562,3190,9.878
+P0 before youth loan,Another market's line,placebo,32932,0.127,1.392,0.736,1.314,1715,0.091
+"P1 youth loan, LTV 40%",NT$9M,placebo,111267,-0.007,0.202,-0.039,0.102,8789,-0.033
+"P1 youth loan, LTV 40%",NT$10M,youth loan / round,119766,-0.092,0.176,-0.076,0.089,9132,-0.524
+"P1 youth loan, LTV 40%",NT$11M,placebo,124382,0.153,0.173,0.078,0.083,9702,0.886
+"P1 youth loan, LTV 40%",NT$12M,placebo,125787,-0.158,0.138,0.109,0.073,9681,-1.148
+"P1 youth loan, LTV 40%",NT$12.5M,youth loan / round,124310,-0.035,0.232,0.35,0.119,9953,-0.15
+"P1 youth loan, LTV 40%",High-priced line,LTV notch,20915,15.232,1.072,-5.4,1.059,2658,14.211
+"P1 youth loan, LTV 40%",Another market's line,placebo,22598,0.482,1.039,-0.334,1.057,1249,0.464
+"P2 seventh round, LTV 30%",NT$9M,placebo,78041,-0.072,0.256,-0.041,0.123,5885,-0.281
+"P2 seventh round, LTV 30%",NT$10M,youth loan / round,81751,-0.047,0.224,-0.014,0.12,6107,-0.209
+"P2 seventh round, LTV 30%",NT$11M,placebo,82879,0.056,0.25,0.031,0.127,6001,0.224
+"P2 seventh round, LTV 30%",NT$12M,placebo,82476,-0.187,0.215,0.121,0.108,5955,-0.87
+"P2 seventh round, LTV 30%",NT$12.5M,youth loan / round,81150,-0.014,0.364,0.412,0.175,6316,-0.039
+"P2 seventh round, LTV 30%",High-priced line,LTV notch,16164,12.142,1.264,-4.648,1.207,1991,9.606
+"P2 seventh round, LTV 30%",Another market's line,placebo,24977,1.277,0.992,0.466,0.978,1499,1.287

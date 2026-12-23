@@ -20,7 +20,7 @@ zihjyunderek.github.io/
 │   ├── content/projects/         # add a file = add a project (.md, or .mdx with figures)
 │   ├── content.config.ts         # frontmatter schema (validated at build)
 │   ├── data/figures/<project>/   # one CSV per figure, plus README.md (where each came from)
-│   ├── data/demos.ts             # the demos: title, one line, reading guide, data, related project
+│   ├── data/demos.ts             # the demos: title, area, one line, reading guide, data, related project
 │   ├── components/               # Section (the rail), ProjectItem, Entry, Header, Footer, Figure; demos/ (the dashboards)
 │   ├── lib/figures/              # build-time drawing behind Figure: data, classes, draw, map, theme
 │   ├── layouts/Base.astro        # SEO: meta, OG, JSON-LD, font imports
@@ -49,21 +49,30 @@ zihjyunderek.github.io/
 ```markdown
 ---
 title: "My New Project"
-tagline: "One sentence. Also the page meta description."
+tagline: "One sentence for the lists. Also the page meta description."
+abstract: "Question, data, method and main result in one paragraph (200 to 1,100 characters)."
+keywords: ["three", "to", "six"]
 domain: spatial            # urban | spatial | finance
 stack: ["Python", "..."]
-stats:
-  - { value: "31", label: "cities" }
 featured: false            # true = pinned first on home page (home shows 3)
 order: 13                  # sort position (lower = first)
 status: public             # public | private | research
 repo: "https://github.com/zihjyunderek/..."   # optional; private repo links are fine
+site: "https://..."        # optional: the project's own website
 ---
 
-Markdown body renders as the project detail page.
+## Introduction
+## Data
+## Methods
+## Results
+## Discussion
+## Data and code availability
+## References
+```
+
+A project page reads as a paper: the abstract and keywords from the frontmatter, then the seven sections above, on every page and in that order (`OUTLINE` in `src/content.config.ts`; a page that departs from it fails the build). Methods and Results take `###` parts. Sections 1 to 5 and their parts are numbered by the styles, in the text and in the contents, so the Markdown carries no numbers. The introduction states the research questions, the discussion its limits, and every reference is cited in the text and linked by DOI.
 
 Project names follow their repository, and the file name is the name in lower case; the two city pages are `city-clusters` and `city-indices`, since internal project names stay off the site. The site lists the projects that can be shown with figures: `Atlas`, `City Clusters` and `City Indices` (urban analytics, on public data), `Multiscale-GWR` (geospatial statistics), the thesis and `Plimsoll` (quantitative finance); `order` in the frontmatter sets the order. A renamed, merged or removed project keeps its old address through `redirects` in `astro.config.mjs` (removed ones point to `/projects/`); addresses that carried an internal project name were dropped instead.
-```
 
 **Add a figure**: a figure is drawn from a CSV when the site is built and sits inline in the prose. The page receives finished SVG and HTML; hover labels and the view switch are CSS.
 
@@ -114,7 +123,7 @@ python scripts/build_figures.py taiwan risk      # or only the stages named
 
 Settings (variables, K, seed, map drawing) live in `scripts/figures/config.py`. After a rebuild, check the numbers quoted in the page text against the new CSVs. Maps draw census tracts from `src/data/figures/geometry/nyc_tracts.json`, which stage `geometry` writes from the shapes in `scripts/figures/data/geometry/` (TIGER/Line 2023 tracts clipped to the shoreline; GEOID is the only attribute kept). The extract comes from the Census Bureau Data API; this site is not endorsed or certified by the Census Bureau.
 
-**Add a demo**: a demo is an interactive piece beside the projects, on public or generated data. Put the dashboard in `src/components/demos/` (build-time SVG, views switched by radio inputs and CSS, no script), add its entry to `src/data/demos.ts` (title, basis, one line, summary, data and its public sources, related project, figure for the list) and its line to `src/pages/demos/[id].astro`. The Demos page lists the demos two to a row and each opens its own page, laid out like a project page: Dashboard, Summary, Data and, when the demo belongs to one, Project.
+**Add a demo**: a demo is an interactive piece beside the projects, on public or generated data. Put the dashboard in `src/components/demos/` (build-time SVG, views switched by radio inputs and CSS, no script), add its entry to `src/data/demos.ts` (title, area, basis, one line, summary, data and its public sources, related project, figure for the list) and its line to `src/pages/demos/[id].astro`. The Demos page lists the demos by area (urban analytics, quantitative finance: the labels of `DOMAINS` in `src/config.ts`), two to a row, and each opens its own page, laid out like a project page: Dashboard, Summary, Data and, when the demo belongs to one, Project.
 
 **Update personal details**: edit `src/config.ts` (name, email, GitHub, LinkedIn) and `src/data/profile.ts` (now / next status, positions, activities, education, skill groups). The Experience page shows the latest four positions and a See all button. The contact rows (`src/components/ContactList.astro`) put a black line mark before each link (mail, GitHub, LinkedIn, page), from [Tabler Icons](https://tabler.io/icons) (MIT, licence in `src/assets/icons/`).
 
@@ -153,7 +162,7 @@ Run `scripts/preview.bat` before pushing to see the exact production build local
 
 - Per-page `<title>`, meta description, canonical URL (auto-derived from page path)
 - Open Graph and Twitter card with `og-default.png`
-- JSON-LD: `Person` and `WebSite` on home; `SoftwareSourceCode` and `BreadcrumbList` on project pages
+- JSON-LD: `Person` and `WebSite` on home; `SoftwareSourceCode` (with abstract and keywords) and `BreadcrumbList` on project pages
 - `sitemap-index.xml` via `@astrojs/sitemap`
 
 After first deploy: verify the domain in [Google Search Console](https://search.google.com/search-console) and submit the sitemap URL.

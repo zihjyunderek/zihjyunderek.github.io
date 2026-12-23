@@ -1,29 +1,63 @@
 ---
 title: "Atlas"
-tagline: "A spatial database of Taiwan's housing, population and access built from open government data. Studies: prices, rents and yields since 2019, and four studies of the 2024 to 2026 credit squeeze."
+tagline: "A database of Taiwan's housing market built from open government data, by district, with maps and studies: prices, rents and yields since 2019, and the credit tightening of 2024 to 2026."
+abstract: "Atlas turns Taiwan’s open government records on housing, people, incomes and credit into data that can be compared across 365 districts and towns, and studies the housing market with them. This page summarizes the first five studies. One measures prices, rents and yields in the six municipalities since 2019; four follow the credit tightening that began in August 2024. From the first half of 2024 to the first half of 2026, presale contracts in the seven big markets fell 77%, while presale prices, comparing each project with itself, rose 4% to 11%. Contracts signed later were cancelled sooner. With stock returns held fixed, existing-home sales since the tightening run 46% below the rest of the sample. The adjustment came in the number of transactions, not in prices."
+keywords: ["housing prices", "presale market", "credit constraints", "loan-to-value limits", "open government data", "Taiwan"]
 domain: urban
 stack: ["Python", "PostGIS", "pandas", "GeoPandas"]
-stats:
-  - { value: "1.19M", label: "records after cleaning" }
-  - { value: "31", label: "quarterly releases" }
-  - { value: "6", label: "municipalities" }
-  - { value: "+58%", label: "Tainan prices since 2019" }
 featured: true
 order: 1
 status: public
 repo: "https://github.com/zihjyunderek/Atlas"
+site: "https://zihjyunderek.github.io/Atlas/en/"
 basis: public-data
 ---
 
-Atlas collects Taiwan's open government data on housing, population and access into one PostgreSQL and PostGIS database, then runs studies on it. Everything in it is public: the Ministry of the Interior's actual price registration of property transactions, boundaries from the National Land Surveying and Mapping Center, and population and access layers to come. Each download is recorded with its URL, size, checksum and licence, so any table can be rebuilt from the sources.
+## Introduction
 
-The first study reads 31 quarterly releases, from the first quarter of 2019 to the third quarter of 2026, for Taipei, New Taipei, Taoyuan, Taichung, Tainan and Kaohsiung. After cleaning, that is 718,372 sales of existing homes, 326,451 presale contracts and 149,252 whole-unit leases signed up to June 2026.
+Taiwan publishes every registered property transaction, but the files are quarterly lists of single deals that differ between years and mix homes with parking spaces and special-relationship sales. Atlas cleans them once, joins them with public data on population, incomes and housing loans, and keeps the result as one database, so each study starts from the same figures.
 
-## Putting every price on one footing
+The first studies are set by events. A youth home loan of up to NT$10 million ran from August 2023 to July 2026, and presale contracts climbed until June 2024. In August 2024 the central bank asked banks to manage their property lending, and on 20 September it brought in its seventh round of selective credit controls. Theory gives two reasons to expect volume to react before prices: a limit on borrowing cuts the number of buyers who can close (Stein, 1995), and sellers who need not sell hold their asking prices (Genesove and Mayer, 2001). Five questions follow:
 
-The registration files list the total price and the total area, both including any parking space. The study takes the parking space's own price and area out before computing NT$ per ping (3.3 m²), and drops records that bundle a parking space without pricing it. It also drops special-relationship sales, presale completions filed as ordinary sales, cancelled presale contracts and the top and bottom 1% of unit prices in each city and year. Rents come from whole-unit leases only, since a room in a shared flat is a different product.
+1. How far have prices moved in the six municipalities since 2019, and have rents kept up?
+2. After the tightening, did presale prices fall with volume?
+3. What can NT$10 million still buy, and do prices bunch at the thresholds in the mortgage rules?
+4. Which presale contracts are cancelled, and are later ones cancelled sooner?
+5. Does a rising stock market pull money out of housing?
 
-## Prices since 2019
+## Data
+
+<Figure
+  data="data_items.csv"
+  type="table"
+  title="The Atlas data items, December 2026"
+  caption="Sales, presale and rent items cover the four quarters to each date, so any two dates compare whole years. The two credit items are national series; the others are given by district. Two items start later than their theme: sales per 1,000 households in 2018 Q4 and price to income in 2013."
+  source="Atlas, web/data/catalog.csv. Actual price registration and household registration, Ministry of the Interior; income tax statistics, Ministry of Finance; new housing loans, Central Bank."
+/>
+
+Everything in Atlas is public data, most of it under Taiwan's Open Government Data License. Each download is recorded with its address, size, checksum and license, so any table can be rebuilt from the sources. The transactions come from the actual price registration of the Ministry of the Interior. The study of prices, rents and yields reads 31 quarterly files, 2019 Q1 to 2026 Q3, for Taipei, New Taipei, Taoyuan, Taichung, Tainan and Kaohsiung: 718,372 sales of existing homes, 326,451 presale contracts and 149,252 whole-unit leases after cleaning. The other four read 56 files, from 2012 Q4, and add Hsinchu City and County as a seventh market.
+
+## Methods
+
+### Price per ping
+
+The registration lists the total price and the total area, both including any parking space. The parking space's own price and area are taken out before computing NT$ per ping (3.3 m²), and records that bundle a parking space without pricing it are dropped. Special-relationship sales, presale completions filed as ordinary sales, cancelled presale contracts and the top and bottom 1% of unit prices in each city and year are left out as well. Rents come from whole-unit leases only.
+
+### Study designs
+
+The hypotheses of studies 2 to 5 were written down before estimation.
+
+| Study | Design |
+| --- | --- |
+| 1. [Prices, rents and yields](https://zihjyunderek.github.io/Atlas/en/studies/prices-rents-and-yields/) | Medians per ping by city, district and building age; gross yield as twelve months of median rent over the median price |
+| 2. [Volume falls first](https://zihjyunderek.github.io/Atlas/en/studies/volume-falls-first/) | Price regression with project fixed effects, which compares each project with itself; first half of 2024 against first half of 2026 |
+| 3. [The NT$10 million ceiling](https://zihjyunderek.github.io/Atlas/en/studies/the-ten-million-ceiling/) | Bunching: the number of deals just below a threshold against a smooth distribution fitted around it (Kleven and Waseem, 2013), with placebo thresholds |
+| 4. [The cancellation cohorts](https://zihjyunderek.github.io/Atlas/en/studies/the-cancellation-cohorts/) | Survival estimates that allow for contracts followed for different lengths of time (Kaplan and Meier, 1958) |
+| 5. [Stocks up, homes down?](https://zihjyunderek.github.io/Atlas/en/studies/stocks-up-homes-down/) | Regression of monthly volume on the past year's stock return and the policy periods; local projections for the months after (Jordà, 2005) |
+
+## Results
+
+### Prices, rents and yields
 
 <Figure
   data="price_growth.csv"
@@ -37,9 +71,7 @@ The registration files list the total price and the total area, both including a
   source="Atlas, studies/2026-12_Prices-and-Rents (city_year.csv). Actual price registration, Ministry of the Interior, releases 108S1 to 115S3."
 />
 
-Prices rose everywhere, and fastest in Tainan and Kaohsiung, which started lowest. By the first half of 2026 the median existing home cost 58% more per ping than in 2019 in Tainan and 57% more in Kaohsiung, against 38% in Taipei. Kaohsiung peaked in 2024 at NT$290,000 per ping and fell 12% the following year. Taoyuan, Taichung and Tainan have been flat since 2024, while Taipei kept rising, to NT$815,000 per ping.
-
-## Districts of Taipei and New Taipei
+Prices rose everywhere, and fastest in Tainan and Kaohsiung, which started lowest. By the first half of 2026 the median existing home cost 58% more per ping than in 2019 in Tainan and 57% more in Kaohsiung, against 38% in Taipei. Kaohsiung peaked in 2024 at NT$290,000 per ping and fell 12% the following year. Taoyuan, Taichung and Tainan have moved little since 2024, while Taipei kept rising, to NT$815,000 per ping.
 
 <Figure
   data="district_map.csv"
@@ -54,7 +86,7 @@ Prices rose everywhere, and fastest in Tainan and Kaohsiung, which started lowes
   source="Atlas, studies/2026-12_Prices-and-Rents (district_latest.csv). Boundaries: Ministry of the Interior, via the taiwan-atlas package."
 />
 
-Daan and Zhongzheng are the most expensive districts, at about NT$1.05 million per ping. Rents do not follow prices one for one: Zhongzheng returns 1.37% a year before costs, the lowest of the 32 districts with enough leases, while Zhongshan returns 2.17% at a lower price. Across Taipei, yields fell from 1.84% in 2023 to 1.59% in the first half of 2026, because prices rose faster than rents.
+Daan and Zhongzheng are the most expensive districts, at about NT$1.05 million per ping. Rents do not follow prices one for one: Zhongzheng returns 1.37% a year before costs, the lowest of the 32 districts with enough leases, while Zhongshan returns 2.17% at a lower price.
 
 <Figure
   data="yield.csv"
@@ -68,7 +100,7 @@ Daan and Zhongzheng are the most expensive districts, at about NT$1.05 million p
   source="Atlas, studies/2026-12_Prices-and-Rents (city_year.csv)."
 />
 
-## New homes, presale and age
+Rents rose more slowly than prices, so yields are below 2023 in all six municipalities. In Taipei they fell every year, from 1.84% to 1.59%; elsewhere the low was in 2024.
 
 <Figure
   data="presale.csv"
@@ -96,11 +128,9 @@ A presale contract costs more per ping than a home finished in the last five yea
   source="Atlas, studies/2026-12_Prices-and-Rents (age_profile.csv)."
 />
 
-The discount for age grows up to the 30 to 40 year band: those homes sell 33% to 46% below new ones. Homes over 40 years old sell slightly higher than that band everywhere except Taipei. In Taichung and Tainan the first ten years cost less than 5%, in Taipei and New Taipei 14% to 15%.
+The discount for age grows up to the 30 to 40 year band: those homes sell 33% to 46% below new ones. Homes over 40 years old sell slightly higher than that band in most cities, and lower in Taipei. In Taichung and Tainan the first ten years cost less than 5%, in Taipei and New Taipei 14% to 15%.
 
-## The 2024 to 2026 credit squeeze
-
-In August 2024 the central bank asked banks to cap their property lending, and in September it brought in its seventh and strictest round of loan rules. Four further studies follow what happened next, on a panel of every residential sale and presale contract registered in the seven big markets (the six municipalities and Hsinchu) since 2012: 56 quarterly releases. The full pages, with more charts, are on the [Atlas study site](https://zihjyunderek.github.io/Atlas/).
+### Volume and price after the tightening
 
 <Figure
   data="squeeze_volume_price.csv"
@@ -116,7 +146,9 @@ In August 2024 the central bank asked banks to cap their property lending, and i
   source="Atlas, studies/2026-12_Presale-Volume-Price (city_change.csv)."
 />
 
-Presale contracts fell 77% across the seven markets, by 90% in Kaohsiung and 37% in Taipei. Prices did not follow: compared with itself, the same building sold 4% to 11% higher. The adjustment came in volume, as it does when credit limits who can buy while sellers who need not sell hold their prices.
+From the first half of 2024 to the first half of 2026, presale contracts fell 77% across the seven markets, by 90% in Kaohsiung and 37% in Taipei. Prices did not follow: compared with itself, the same project sold 4% to 11% higher.
+
+### Price thresholds
 
 <Figure
   data="squeeze_ceiling.csv"
@@ -126,11 +158,23 @@ Presale contracts fell 77% across the seven markets, by 90% in Kaohsiung and 37%
   color="share"
   text="share"
   title="The NT$10 million ceiling: share of homes priced at NT$10 million or less, %"
-  caption="Existing homes and presale contracts together, every other year. The youth home loan of August 2023 lends up to NT$10 million."
+  caption="Existing homes and presale contracts together, every other year. The youth home loan lent up to NT$10 million from August 2023 to July 2026."
   source="Atlas, studies/2026-12_Price-Thresholds (price_band_shares.csv)."
 />
 
-Ten million buys a shrinking slice: two thirds of homes in 2014, under a third now, and one in seventeen in Taipei. Prices do not bunch at that figure, since the cap limits the loan and not the price. They do bunch below the high-priced-home line (NT$70 million in Taipei, 60 million in New Taipei, 40 million elsewhere), where the loan-to-value cap falls to 30%.
+Ten million buys a smaller share of the market than it did: 65% of homes in 2014, 27% in 2024 and 30% in 2026. In Taipei it is 6%.
+
+<Figure
+  data="squeeze_bunching.csv"
+  type="table"
+  title="Extra transactions just below each threshold"
+  caption="In multiples of the normal number of transactions in a price bin of NT$200,000: 10 means ten bins' worth of extra deals just below the threshold. The youth loan began in August 2023; the seventh round took effect on 20 September 2024. The placebo is a line that applies in another market."
+  source="Atlas, studies/2026-12_Price-Thresholds (bunching.csv)."
+/>
+
+Prices do not bunch at NT$10 million, since the youth loan limited the amount lent and not the price. They bunch clearly below the high-priced-home line, which stood at NT$70 million in Taipei, 60 million in New Taipei and 40 million elsewhere during the sample. Above it banks could lend 40% of the price, and 30% from 20 September 2024. The lower limit did not make the bunching stronger.
+
+### Presale cancellations
 
 <Figure
   data="squeeze_cancel.csv"
@@ -144,7 +188,19 @@ Ten million buys a shrinking slice: two thirds of homes in 2014, under a third n
   source="Atlas, studies/2026-12_Presale-Cancellations (km_by_vintage.csv)."
 />
 
-Later contracts cancel faster: 0.35% within 180 days for those signed in early 2024, 1.03% for early 2025. Where the project's later contracts sold for less, cancellations run three times higher.
+Later contracts are cancelled sooner: 0.35% within 180 days for those signed in the first quarter of 2024, 1.03% a year later.
+
+<Figure
+  data="squeeze_cancel_price.csv"
+  type="table"
+  title="Cancellations by the project's price in the quarter after signing"
+  caption="Each contract is grouped by a price that was known first, and followed from the end of that quarter, if still in force. Kaplan-Meier estimates."
+  source="Atlas, studies/2026-12_Presale-Cancellations (km_after_price_news.csv)."
+/>
+
+The split planned beforehand used all later prices, many of them recorded only after a contract had been cancelled, so it is replaced here by the price known first. Contracts are cancelled less often where the project's price rose after signing. The gap between a price that held and one that rose is significant at 5%. Where the price fell the rate is the highest of the three, but only 2,002 contracts are in such projects, and the gap is not significant.
+
+### Stocks and housing volume
 
 <Figure
   data="squeeze_drivers.csv"
@@ -160,8 +216,24 @@ Later contracts cancel faster: 0.35% within 180 days for those signed in early 2
   source="Atlas, studies/2026-12_Stocks-and-Housing (level_model.csv)."
 />
 
-The stock market more than doubled while housing slumped, but not because stocks pulled money away: a rising TAIEX goes with more housing deals, not fewer. Since the seventh round, with the stock market held fixed, existing-home sales run 46% below the rest of the sample and presale contracts 65% below. The central bank's policy rate stayed at 2% throughout: the squeeze in these data is the quantity of credit.
+The stock market more than doubled in the year to June 2026 while housing stayed weak, but not because stocks pulled money away: over the whole sample a rising TAIEX goes with more housing deals, not fewer. With the stock market held fixed, existing-home sales since the seventh round run 46% below the rest of the sample and presale contracts 65% below.
 
-## What comes next
+## Discussion
 
-The next study asks whether the premium for living near a metro station differs across districts, with a hedonic model whose coefficients vary in space (MGWR). That needs each transaction placed on the map first. The code, the tests and every table above are in the [Atlas repository](https://github.com/zihjyunderek/Atlas).
+The five studies point the same way. When credit tightened, the market adjusted through the number of deals: fewer contracts and faster cancellations, with no fall in the price of a comparable presale home. This is what models of credit constraints predict when sellers can wait. The tightening in these data is in the quantity of credit, since the central bank's policy rate stayed at 2% from the second quarter of 2024 to the end of the sample.
+
+Four limits apply. Medians by city move with the mix of homes sold; only the project comparison of study 2 adjusts for it, and its prices still include the usual rise of later units as construction advances. The cancellation rates are lower bounds, because the files are still catching up. The period since the seventh round takes in everything that changed after September 2024, so not all of the fall can be put down to one rule. And the rules kept moving: the loan limit on second homes rose from 50% to 60% on 20 March 2026, inside the sample, a new version of the youth loan took over in August after the data end, and on 18 December the central bank raised its policy rate, returned the loan limit for high-priced homes to 40% and moved each line up by NT$10 million.
+
+The next study planned asks whether the premium for living near a metro station differs across districts, with a hedonic model whose coefficients vary in space.
+
+## Data and code availability
+
+The database, the code, the tests and every table above are in the [Atlas repository](https://github.com/zihjyunderek/Atlas). The [Atlas website](https://zihjyunderek.github.io/Atlas/en/) has the full studies, a map of the items recorded by district and the files to download, in Chinese and English. A small version of the map for Taipei and New Taipei is among the [demos](/demos/atlas/).
+
+## References
+
+- Genesove, D., and Mayer, C. (2001). Loss aversion and seller behavior: Evidence from the housing market. *Quarterly Journal of Economics*, 116(4), 1233–1260. [doi:10.1162/003355301753265561](https://doi.org/10.1162/003355301753265561)
+- Jordà, Ò. (2005). Estimation and inference of impulse responses by local projections. *American Economic Review*, 95(1), 161–182. [doi:10.1257/0002828053828518](https://doi.org/10.1257/0002828053828518)
+- Kaplan, E. L., and Meier, P. (1958). Nonparametric estimation from incomplete observations. *Journal of the American Statistical Association*, 53(282), 457–481. [doi:10.1080/01621459.1958.10501452](https://doi.org/10.1080/01621459.1958.10501452)
+- Kleven, H. J., and Waseem, M. (2013). Using notches to uncover optimization frictions and structural elasticities: Theory and evidence from Pakistan. *Quarterly Journal of Economics*, 128(2), 669–723. [doi:10.1093/qje/qjt004](https://doi.org/10.1093/qje/qjt004)
+- Stein, J. C. (1995). Prices and trading volume in the housing market: A model with down-payment effects. *Quarterly Journal of Economics*, 110(2), 379–406. [doi:10.2307/2118444](https://doi.org/10.2307/2118444)

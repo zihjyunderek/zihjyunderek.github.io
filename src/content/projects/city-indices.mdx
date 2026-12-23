@@ -1,32 +1,30 @@
 ---
 title: "City Indices"
 tagline: "A family of composite indices on one scaffolding: an Urban Spatial Exclusion Index (USEI), a Green Index and a Prosperity Index, each explicit about its components, scaling, weights and robustness."
+abstract: "A composite index turns many tract metrics into one score that can be mapped, compared and tracked, and its ranking can depend on how it is built. This project constructs three indices for US census tracts in the same steps: spatial exclusion, green space and prosperity. The method is shown on a public example, an exclusion index of six census measures in three dimensions for 2,192 New York City tracts. The Bronx scores highest, with a mean of 48 out of 100, and Manhattan lowest, with 25. The ranking of tracts changes little under other choices: rank correlations with the baseline are 0.985 or higher when scaling or weights change, and 0.934 or higher when a whole dimension is dropped."
+keywords: ["composite indicators", "social exclusion", "weighting and aggregation", "robustness analysis", "census tracts"]
 domain: urban
 stack: ["Python", "Composite Index", "PCA", "GeoPandas"]
-stats:
-  - { value: "3", label: "indices" }
-  - { value: "v15", label: "Prosperity Index" }
-  - { value: "7", label: "robustness schemes" }
 order: 7
 status: private
 basis: public-data
 ---
 
-A composite index turns many tract metrics into one score that can be mapped, compared and tracked. The three indices here are built the same way and differ only in what they measure:
+## Introduction
 
-- **Urban Spatial Exclusion Index (USEI).** Being cut off from jobs, services and opportunity by where one lives.
+Composite indices are widely used to compare places, and widely questioned, because scaling, weighting and aggregation are choices that can change the ranking (Greco et al., 2019). The handbook of the OECD and the European Commission's Joint Research Centre (2008) asks every index to state these choices and to test them. The three indices here follow that advice. They are built the same way and differ only in what they measure:
+
+- **Urban Spatial Exclusion Index (USEI).** Being cut off from jobs, services and opportunity by where one lives, a subject with a long literature in transport research (Lucas, 2012).
 - **Green Index.** Environmental quality and access to green space.
-- **Prosperity Index.** Economic vitality. Its academic version is in its 15th iteration.
+- **Prosperity Index.** Economic vitality.
 
-> The indices and their inputs are confidential under NDA. The figures on this page build an exclusion index the same way from public American Community Survey data for New York City. It illustrates the method; it is not the USEI.
+The page asks how an index of this kind is built, what it shows for one city, and how far the ranking of tracts depends on the way it is built.
 
-## One scaffolding
+> The three indices and their inputs are confidential under NDA. This page builds an exclusion index the same way from public data. It illustrates the method; it is not the USEI.
 
-Each index states the same choices: which metrics enter, how each is scaled so no unit dominates, how the parts are weighted, and how the result is checked. With one shared construction, the indices share a scale and a change to the method reaches all three at once. Every score is mapped tract by tract, so a high value can be traced back to the components behind it.
+## Data
 
-## An exclusion index for New York City
-
-The illustrative index uses six public measures in three dimensions.
+The example uses the American Community Survey 2019–2023 5-year estimates for New York City. The sample is the 2,192 census tracts with at least 500 residents and 200 households. Six measures enter, two for each of three dimensions: economy, housing and access. Each rises with exclusion.
 
 <Figure
   data="components.csv"
@@ -35,6 +33,24 @@ The illustrative index uses six public measures in three dimensions.
   caption="Each component is clipped to its 1st and 99th percentile and rescaled to 0–100, where 100 is the most excluded. A dimension is the mean of its components and the index is the mean of the three dimensions. Rent burden is the median share of income spent on rent, which the ACS reports as one top category above 50%."
   source="American Community Survey 2019–2023, 5-year estimates (U.S. Census Bureau), New York City census tracts."
 />
+
+## Methods
+
+### Construction
+
+Each index states the same choices: which metrics enter, how each is scaled so no unit dominates, how the parts are weighted, and how the result is checked. With one shared construction the indices share a scale, a change to the method reaches all three at once, and a high score can be traced back to the components behind it. A related public example is the social vulnerability index of Flanagan et al. (2011), which ranks census tracts by percentile.
+
+### Scaling and weights
+
+Each component is clipped to its 1st and 99th percentile, so a few extreme tracts do not set the scale, and rescaled to 0–100, where 100 is the most excluded. A dimension is the mean of its components, and the index is the mean of the three dimensions, so each component weighs one sixth.
+
+### Robustness
+
+The index is rebuilt under seven other choices, in the spirit of the uncertainty analysis of Saisana, Saltelli and Tarantola (2005): z-scores, percentile ranks, weights from a principal component analysis, a geometric mean, and the index without each of its three dimensions. The ranking of tracts under each choice is compared with the baseline by Spearman's rank correlation.
+
+## Results
+
+### Scores by tract
 
 <Figure
   data="index_map.csv"
@@ -49,7 +65,7 @@ The illustrative index uses six public measures in three dimensions.
   source="American Community Survey 2019–2023, 5-year estimates (U.S. Census Bureau). 2,192 census tracts with at least 500 residents and 200 households. Built by scripts/figures/s04_exclusion_index.py. Tract boundaries: TIGER/Line 2023 (U.S. Census Bureau)."
 />
 
-Averaging the tract scores within each borough gives a first reading of the map.
+### Scores by borough
 
 <Figure
   data="borough_profile.csv"
@@ -64,9 +80,9 @@ Averaging the tract scores within each borough gives a first reading of the map.
   source="Tract scores averaged within each borough, unweighted."
 />
 
-The Bronx scores highest at 48 and Manhattan lowest at 25. The share without a college degree and rent burden are the two highest-scoring components in every borough: the Bronx averages 81 and 56 on them. Crowding and internet access separate the boroughs far less, from 15 to 32 and from 18 to 29.
+The Bronx scores highest at 48 and Manhattan lowest at 25. The share without a college degree and rent burden are the two highest-scoring components in every borough: the Bronx averages 81 and 56 on them. Crowding and internet access separate the boroughs less, from 15 to 32 and from 18 to 29.
 
-The last check rebuilds the index under other reasonable choices and compares the ranking of tracts with the baseline.
+### Robustness of the ranking
 
 <Figure
   data="robustness.csv"
@@ -80,3 +96,21 @@ The last check rebuilds the index under other reasonable choices and compares th
 />
 
 The ranking changes little. How components are scaled or weighted barely matters, with correlations of 0.985 to 0.999. Dropping a whole dimension matters most, and the correlation still stays between 0.934 and 0.949.
+
+## Discussion
+
+For this index, what is measured matters more than how the parts are combined: leaving out a dimension moves the ranking further than any change of scaling or weights. The choice of components is therefore the part of an index that needs the most argument.
+
+Three limits apply. The six measures describe residents and stand in for exclusion; they do not say how far jobs and services are. Rent burden is top-coded in the survey above 50% of income. The scores are relative to New York City tracts, so they compare places within the city and not with other cities.
+
+## Data and code availability
+
+The census extract and the scripts that build every figure are in the [repository of this site](https://github.com/zihjyunderek/zihjyunderek.github.io) (`scripts/figures/s04_exclusion_index.py`). An interactive version is in the [City Indices dashboard](/demos/city-indices/). The client indices, their inputs and code are confidential.
+
+## References
+
+- Flanagan, B. E., Gregory, E. W., Hallisey, E. J., Heitgerd, J. L., and Lewis, B. (2011). A social vulnerability index for disaster management. *Journal of Homeland Security and Emergency Management*, 8(1). [doi:10.2202/1547-7355.1792](https://doi.org/10.2202/1547-7355.1792)
+- Greco, S., Ishizaka, A., Tasiou, M., and Torrisi, G. (2019). On the methodological framework of composite indices: A review of the issues of weighting, aggregation, and robustness. *Social Indicators Research*, 141(1), 61–94. [doi:10.1007/s11205-017-1832-9](https://doi.org/10.1007/s11205-017-1832-9)
+- Lucas, K. (2012). Transport and social exclusion: Where are we now? *Transport Policy*, 20, 105–113. [doi:10.1016/j.tranpol.2012.01.013](https://doi.org/10.1016/j.tranpol.2012.01.013)
+- OECD, European Union, and Joint Research Centre (2008). *Handbook on constructing composite indicators: Methodology and user guide*. OECD Publishing. [doi:10.1787/9789264043466-en](https://doi.org/10.1787/9789264043466-en)
+- Saisana, M., Saltelli, A., and Tarantola, S. (2005). Uncertainty and sensitivity analysis techniques as tools for the quality assessment of composite indicators. *Journal of the Royal Statistical Society: Series A*, 168(2), 307–323. [doi:10.1111/j.1467-985X.2005.00350.x](https://doi.org/10.1111/j.1467-985X.2005.00350.x)

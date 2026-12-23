@@ -1,25 +1,51 @@
 ---
 title: "Plimsoll"
 tagline: "A market-risk engine where every estimator cites its paper and every formula is pinned by a test: VaR and expected shortfall, backtests, Euler risk allocation and limits, run here on the TAIEX since 1990."
+abstract: "Plimsoll is an open market-risk engine: five estimators of Value-at-Risk (VaR) and expected shortfall, the standard backtests, the allocation of VaR to positions, stress windows and limits. Every formula is taken from a published source and pinned by a test. This page asks which estimator would have measured the risk of the Taiwanese stock market correctly. On 8,969 one-day forecasts for the TAIEX from October 1991 to November 2026, the normal and EWMA models are breached about twice as often as a 99% VaR should be. Filtered historical simulation is breached on 1.07% of days and never reaches the Basel red zone. Its breaches still cluster in turbulent weeks, so no method passes every test."
+keywords: ["Value-at-Risk", "expected shortfall", "backtesting", "Basel traffic light", "filtered historical simulation", "TAIEX"]
 domain: finance
 stack: ["Python", "NumPy", "SciPy", "PostgreSQL"]
-stats:
-  - { value: "5", label: "VaR methods" }
-  - { value: "8,969", label: "daily TAIEX forecasts" }
-  - { value: "1.07%", label: "FHS breach rate at 99%" }
 order: 16
 status: public
 repo: "https://github.com/zihjyunderek/Plimsoll"
 basis: public-data
 ---
 
-Plimsoll measures the market risk of a book: Value-at-Risk and expected shortfall from five estimators, the standard backtests, Euler allocation of VaR to positions, stress windows and limit use. The name comes from the load line painted on a ship's hull; a risk limit is the same line drawn on a portfolio.
+## Introduction
 
-Each estimator follows its published form (RiskMetrics EWMA, historical and filtered historical simulation, normal and Student-t), each forecast uses only the returns before its day, and each formula is pinned by a test; `docs/methodology.md` lists the source and the test for every one. The repository also runs a synthetic three-asset demo with a fixed seed, so anyone can reproduce it without market data.
+A bank's Value-at-Risk (VaR) model is judged by its backtests: the losses that exceed the forecast must be as rare as the confidence level says, and must not arrive in clusters. Commercial risk platforms report the number and seldom show how it was made or whether it held up. Plimsoll is built the other way round. Each estimator follows its published form, each formula has a test, and each model is backtested before its number is used. The name comes from the load line painted on a ship's hull; a risk limit is the same line drawn on a portfolio.
 
-## The TAIEX since 1990
+The page applies the engine to one long series and asks which of five standard estimators gives a 99% VaR that is breached as often as it should be, and whether that holds in crises.
 
-The example on this page runs the engine on the Taiwan Stock Exchange's daily close of the TAIEX from January 1990 to November 2026. Every method forecasts the next day's VaR from the 500 returns before it, which gives 8,969 daily forecasts from 1992 on. A well-calibrated 99% VaR is breached on 1% of days, so the ratio of the breach rate to the nominal rate should be close to one.
+## Data
+
+The series is the daily close of the TAIEX, from the Taiwan Stock Exchange, 4 January 1990 to 27 November 2026. Each forecast uses the 500 returns before its day, which leaves 8,969 one-day forecasts, the first for 5 October 1991. The repository also holds a synthetic three-asset demo with a fixed seed, so the engine can be run without market data.
+
+## Methods
+
+### Estimators
+
+Five estimators forecast the next day’s VaR and expected shortfall.
+
+| Method | Forecast | Source |
+| --- | --- | --- |
+| Historical simulation | Empirical quantile of the window | Jorion (2007) |
+| Normal | Normal quantile times the window's volatility | J.P. Morgan/Reuters (1996) |
+| Student-t | t quantile, degrees of freedom from the window's kurtosis | Christoffersen (2012) |
+| EWMA (RiskMetrics) | Normal quantile times exponentially weighted volatility, decay 0.94 | J.P. Morgan/Reuters (1996) |
+| Filtered historical simulation | Quantile of past returns divided by their volatility, rescaled by today's | Barone-Adesi, Giannopoulos and Vosper (1999); Hull and White (1998) |
+
+### Backtests
+
+The number of breaches is tested against the nominal rate (Kupiec, 1995), and jointly with their independence (Christoffersen, 1998). The engine also computes the dynamic quantile test (Engle and Manganelli, 2004), a joint score for VaR and expected shortfall (Patton, Ziegel and Chen, 2019), and the Basel traffic light: up to 4 breaches of the 99% VaR in the last 250 trading days is green, 5 to 9 yellow, 10 or more red. Yellow and red raise the multiplier a bank applies to its VaR when it sets market-risk capital (Basel Committee, 1996).
+
+### Risk allocation and limits
+
+For a book of several positions, VaR is allocated to positions by Euler's rule, so the components add up to the total (Jorion, 2007). Named stress windows give the book's return and largest drawdown, and limits report how much of each is used. A PostgreSQL schema with read-only and writer roles stores runs for later comparison.
+
+## Results
+
+### Breach rates
 
 <Figure
   data="breach_ratio.csv"
@@ -37,6 +63,8 @@ The example on this page runs the engine on the Taiwan Stock Exchange's daily cl
 
 The normal and EWMA models are breached about twice as often as they should be at 99%: TAIEX returns have fatter tails than a normal distribution allows. Historical simulation gets the average right but adapts slowly. Filtered historical simulation, which scales past returns by today's volatility, is breached on 1.07% of days at 99% and 2.68% at 97.5%.
 
+### Coverage tests
+
 <Figure
   data="tests.csv"
   type="table"
@@ -47,9 +75,7 @@ The normal and EWMA models are breached about twice as often as they should be a
 
 Only historical and filtered historical simulation pass the Kupiec test. None of the five passes the conditional-coverage test at 5%: even filtered historical simulation (p = 0.013) sees breaches cluster in turbulent weeks more than chance allows.
 
-## The supervisor's view
-
-Basel's traffic light counts the breaches of the 99% VaR in the last 250 trading days: up to 4 is green, 5 to 9 yellow, 10 or more red. Yellow and red raise the multiplier a bank applies to its VaR when it sets market-risk capital.
+### Basel traffic light
 
 <Figure
   data="zones.csv"
@@ -64,7 +90,9 @@ Basel's traffic light counts the breaches of the 99% VaR in the last 250 trading
   source="Plimsoll, examples/taiex (zones_by_year.csv)."
 />
 
-The normal model reaches the red zone in 17 of 34 years, EWMA in 5, historical simulation in 1 (2025) and filtered historical simulation in none.
+The normal model reaches the red zone in 17 of 34 years, Student-t in 9, EWMA in 5, historical simulation in 1 (2025) and filtered historical simulation in none. The [Basel traffic light demo](/demos/basel/) shows the same years method by method.
+
+### Stress episodes
 
 <Figure
   data="episodes.csv"
@@ -76,6 +104,25 @@ The normal model reaches the red zone in 17 of 34 years, EWMA in 5, historical s
 
 In the 2008 crisis the normal model was breached 16 times where about 2 were expected; filtered historical simulation was not breached at all. In the first months of the pandemic every method was breached at least twice where fewer than one breach was expected.
 
-## Engineering
+## Discussion
 
-The package is four modules, one per step, plus the demo and a command line: estimators and rolling forecasts, backtests (Kupiec, Christoffersen, dynamic quantile, Basel traffic light, FZ0 loss for VaR and ES together), book returns with component VaR and stress windows, and limits. A PostgreSQL schema with read-only and writer roles holds runs for later comparison. The code and the TAIEX example are in the [Plimsoll repository](https://github.com/zihjyunderek/Plimsoll).
+Two properties of the TAIEX decide the ranking: tails fatter than normal, and volatility that comes in spells. Historical simulation allows for the first and EWMA for the second; filtered historical simulation, which does best here, allows for both.
+
+It is a better model, not a finished one. Its breaches still cluster, and its decay factor is the RiskMetrics value rather than one estimated for the TAIEX. The example covers one index and one-day horizons; it says nothing about illiquid positions, where losses build up over longer periods.
+
+## Data and code availability
+
+The engine, its tests, the TAIEX series and every output shown here are in the [Plimsoll repository](https://github.com/zihjyunderek/Plimsoll) (`examples/taiex/`). `docs/methodology.md` lists the source and the test of each formula.
+
+## References
+
+- Barone-Adesi, G., Giannopoulos, K., and Vosper, L. (1999). VaR without correlations for portfolios of derivative securities. *Journal of Futures Markets*, 19(5), 583–602. [doi:10.1002/(SICI)1096-9934(199908)19:5\<583::AID-FUT5\>3.0.CO;2-S](https://doi.org/10.1002/%28SICI%291096-9934%28199908%2919:5%3C583::AID-FUT5%3E3.0.CO;2-S)
+- Basel Committee on Banking Supervision (1996). *Supervisory framework for the use of "backtesting" in conjunction with the internal models approach to market risk capital requirements*. Bank for International Settlements.
+- Christoffersen, P. F. (1998). Evaluating interval forecasts. *International Economic Review*, 39(4), 841–862. [doi:10.2307/2527341](https://doi.org/10.2307/2527341)
+- Christoffersen, P. F. (2012). *Elements of financial risk management* (2nd ed.). Academic Press.
+- Engle, R. F., and Manganelli, S. (2004). CAViaR: Conditional autoregressive value at risk by regression quantiles. *Journal of Business and Economic Statistics*, 22(4), 367–381. [doi:10.1198/073500104000000370](https://doi.org/10.1198/073500104000000370)
+- Hull, J., and White, A. (1998). Incorporating volatility updating into the historical simulation method for value-at-risk. *Journal of Risk*, 1(1), 5–19. [doi:10.21314/JOR.1998.001](https://doi.org/10.21314/JOR.1998.001)
+- J.P. Morgan/Reuters (1996). *RiskMetrics: Technical document* (4th ed.).
+- Jorion, P. (2007). *Value at risk: The new benchmark for managing financial risk* (3rd ed.). McGraw-Hill.
+- Kupiec, P. H. (1995). Techniques for verifying the accuracy of risk measurement models. *Journal of Derivatives*, 3(2), 73–84. [doi:10.3905/jod.1995.407942](https://doi.org/10.3905/jod.1995.407942)
+- Patton, A. J., Ziegel, J. F., and Chen, R. (2019). Dynamic semiparametric models for expected shortfall (and value-at-risk). *Journal of Econometrics*, 211(2), 388–413. [doi:10.1016/j.jeconom.2018.10.008](https://doi.org/10.1016/j.jeconom.2018.10.008)

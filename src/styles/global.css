@@ -591,10 +591,43 @@ button.btn { font-family: inherit; cursor: pointer; }  /* a button does not inhe
   text-decoration: none;
 }
 .toc a:hover { color: var(--accent); border-left-color: var(--accent); }
-.prose h2[id], .prose.body { scroll-margin-top: 2rem; }
+/* the parts of a section, one step in; as large as the ### headings they name */
+.toc ol ol { margin: 0.1rem 0 0.35rem; border-left: 0; }
+.toc ol ol li + li { margin-top: 0; }
+.toc ol ol a { padding-left: 2.35rem; font-size: var(--fs-body); color: var(--ink-3); line-height: 1.4; }
+.toc ol ol a:hover { color: var(--accent); }
+.toc-n { display: inline-block; min-width: 1.35rem; font-variant-numeric: lining-nums tabular-nums; }
+.toc ol ol .toc-n { min-width: 2rem; }
+.toc a:has(> .toc-n) { padding-left: calc(1rem + 1.35rem); text-indent: -1.35rem; }
+.toc a > .toc-n { text-indent: 0; }
+.toc ol ol a:has(> .toc-n) { padding-left: calc(2.35rem + 2rem); text-indent: -2rem; }
+.prose h2[id], .prose h3[id], .prose.body, .abstract { scroll-margin-top: 2rem; }
 @media (max-width: 760px) {
   .project-page .toc-col { display: none; }
 }
+
+/* ---- Outline: a project page reads as a paper (src/pages/projects/[slug].astro) ----
+   Abstract between two rules, then numbered sections; the closing sections (availability, references)
+   carry no number. The contents in the rail count the same way. */
+.abstract { margin-top: 2.5rem; padding: 1.35rem 0 1.45rem; border-top: 1px solid var(--ink); border-bottom: 1px solid var(--rule-2); }
+.abstract h2 { font-size: var(--fs-item); font-weight: 700; }
+.abstract p { margin-top: 0.7rem; color: var(--ink-2); }
+.abstract .keywords { font-size: var(--fs-meta); color: var(--ink-3); }
+.abstract .keywords b { font-weight: 600; color: var(--ink-2); }
+.numbered { counter-reset: fig tbl sec; }
+.numbered h2 { margin-top: 3.5rem; font-size: var(--fs-item); font-weight: 700; counter-increment: sec; counter-reset: part; }
+.numbered h3 { margin-top: 2.1rem; font-size: var(--fs-body); counter-increment: part; }
+.numbered h2::before, .numbered h3::before { display: inline-block; font-variant-numeric: lining-nums tabular-nums; }
+.numbered h2::before { content: counter(sec); min-width: 1.5rem; }
+.numbered h3::before { content: counter(sec) '.' counter(part); min-width: 2.1rem; }
+.numbered h2#data-and-code-availability::before, .numbered h2#references::before { content: none; }
+.numbered h2 + h3 { margin-top: 1.1rem; }
+.numbered > table th, .numbered > table td { vertical-align: baseline; color: var(--ink-2); }
+.numbered > table th { color: var(--ink); }
+.numbered h2 + .fig, .numbered h3 + .fig { margin-top: 1.5rem; }  /* a heading and the figure that opens its section stay together */
+/* references: hanging indent, one size down */
+.numbered h2#references + ul { list-style: none; padding: 0; font-size: var(--fs-meta); }
+.numbered h2#references + ul li { margin: 0.45rem 0; padding-left: 1.5rem; text-indent: -1.5rem; text-align: left; line-height: 1.6; overflow-wrap: anywhere; }
 
 
 /* ==========================================================================

@@ -114,8 +114,9 @@ INDEX_LABEL = "Exclusion index"
 # ==========================================================================
 # Copies of the published outputs of the public repositories, refreshed by hand
 # when a repository reruns: Atlas studies/2026-12_Prices-and-Rents/data/ and, as
-# squeeze_*.csv, the four credit-tightening studies of 2026-12-15 (city_change.csv,
-# price_band_shares.csv, km_by_vintage.csv, level_model.csv),
+# squeeze_*.csv, the four credit-tightening studies (city_change.csv, price_band_shares.csv,
+# bunching.csv, km_by_vintage.csv, km_after_price_news.csv, level_model.csv), and
+# web/data/catalog.csv as data_items.csv; last taken from Atlas 2a2aa7f, 2026-12-23.
 # Plimsoll examples/taiex/output/ and demo/output/, G7-VaR results/tables/.
 ATLAS_DATA = REPO_ROOT / "scripts" / "figures" / "data" / "atlas"
 PLIMSOLL_DATA = REPO_ROOT / "scripts" / "figures" / "data" / "plimsoll"

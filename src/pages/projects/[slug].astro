@@ -2,6 +2,7 @@
 import { getCollection, render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import Figure from '../../components/Figure.astro';
+import { OUTLINE } from '../../content.config';
 import { SITE, DOMAINS, PERSON_ID } from '../../config';
 
 export async function getStaticPaths() {
@@ -14,9 +15,28 @@ export async function getStaticPaths() {
 
 const { project } = Astro.props;
 const { Content, headings } = await render(project);
-// contents in the rail: the opening paragraphs, then each section
-const sections = headings.filter((h) => h.depth === 2);
-const { title, tagline, domain, stack, repo, status } = project.data;
+const { title, tagline, abstract, keywords, domain, stack, repo, site, status } = project.data;
+
+// Every page has the sections of a research paper, in one order (OUTLINE in content.config.ts).
+const found = headings.filter((h) => h.depth === 2).map((h) => h.text);
+if (found.join('|') !== OUTLINE.join('|')) {
+  throw new Error(`Project ${project.id}: the ## sections must be ${OUTLINE.join(', ')}; found ${found.join(', ') || 'none'}.`);
+}
+
+/* Contents in the rail: the abstract, then each section with its parts. Sections are numbered as in a
+   journal, up to the discussion; the same rule numbers the headings themselves (global.css, "Outline"). */
+const NUMBERED = OUTLINE.indexOf('Discussion') + 1;
+interface Entry { slug: string; text: string; number: string; parts: { slug: string; text: string; number: string }[] }
+const contents = headings.reduce<Entry[]>((list, h) => {
+  if (h.depth === 2) {
+    const n = list.length + 1;
+    list.push({ slug: h.slug, text: h.text, number: n <= NUMBERED ? `${n}` : '', parts: [] });
+  } else if (h.depth === 3) {
+    const section = list[list.length - 1];
+    section.parts.push({ slug: h.slug, text: h.text, number: `${section.number}.${section.parts.length + 1}` });
+  }
+  return list;
+}, []);
 
 const pageTitle = `${title} – ${SITE.shortName}`;
 const pageUrl = new URL(`/projects/${project.id}/`, SITE.url).href;
@@ -26,6 +46,8 @@ const projectLd = {
   '@type': 'SoftwareSourceCode',
   name: title,
   description: tagline,
+  abstract,
+  keywords: keywords.join(', '),
   url: pageUrl,
   ...(repo ? { codeRepository: repo } : {}),
   programmingLanguage: 'Python',
@@ -54,31 +76,43 @@ const statusLabel =
     </nav>
 
     <aside class="rail-side toc-col">
-      {sections.length > 0 && (
-        <nav class="toc" aria-label="Contents">
-          <p class="toc-title">Contents</p>
-          <ol>
-            <li><a href="#overview">Overview</a></li>
-            {sections.map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}
-          </ol>
-        </nav>
-      )}
+      <nav class="toc" aria-label="Contents">
+        <p class="toc-title">Contents</p>
+        <ol>
+          <li><a href="#abstract">Abstract</a></li>
+          {contents.map((c) => (
+            <li>
+              <a href={`#${c.slug}`}>{c.number && <span class="toc-n">{c.number}</span>}{c.text}</a>
+              {c.parts.length > 0 && (
+                <ol>
+                  {c.parts.map((p) => <li><a href={`#${p.slug}`}><span class="toc-n">{p.number}</span>{p.text}</a></li>)}
+                </ol>
+              )}
+            </li>
+          ))}
+        </ol>
+      </nav>
     </aside>
 
     <header class="rail-main page-head">
       <h1>{title}</h1>
-      <p class="lead justify">{tagline}</p>
       <p class="facts-line">
         <span class="area">{DOMAINS[domain]}</span>. {statusLabel}. {stack.join(', ')}
       </p>
-      {repo && (
+      {(repo || site) && (
         <div class="actions">
-          <a class="btn" href={repo} target="_blank" rel="noopener noreferrer">View source on GitHub ↗</a>
+          {repo && <a class="btn" href={repo} target="_blank" rel="noopener noreferrer">View source on GitHub ↗</a>}
+          {site && <a class="btn ghost" href={site}>{title} website ↗</a>}
         </div>
       )}
+      <section class="abstract" id="abstract">
+        <h2>Abstract</h2>
+        <p class="justify">{abstract}</p>
+        <p class="keywords"><b>Keywords:</b> {keywords.join(', ')}</p>
+      </section>
     </header>
 
-    <div class="rail-main prose body" id="overview">
+    <div class="rail-main prose body numbered">
       <Content components={{ Figure }} />
       <div class="actions"><a class="btn ghost" href="/projects/">All projects</a></div>
     </div>

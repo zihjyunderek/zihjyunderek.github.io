@@ -35,6 +35,8 @@ Copies of their published outputs sit in `scripts/figures/data/{atlas,plimsoll,g
 | Folder | Built by | From | Files |
 | --- | --- | --- | --- |
 | `atlas/` | `scripts/figures/s07_taiwan.py` (stage `taiwan`) | Atlas `studies/2026-12_Prices-and-Rents/data/`: the Ministry of the Interior's actual price registration, 2019 Q1 to 2026 Q3 | `price_growth.csv`, `yield.csv`, `district_map.csv`, `presale.csv`, `age_gap.csv` |
+| | the same stage | Atlas studies `2026-12_Presale-Volume-Price`, `2026-12_Price-Thresholds`, `2026-12_Presale-Cancellations` and `2026-12_Stocks-and-Housing`: the same registration, 2012 Q4 to 2026 Q3, and the TAIEX | `squeeze_volume_price.csv`, `squeeze_ceiling.csv`, `squeeze_bunching.csv`, `squeeze_cancel.csv`, `squeeze_cancel_price.csv`, `squeeze_drivers.csv` |
+| | the same stage | Atlas `web/data/catalog.csv`: the catalogue of the data items | `data_items.csv` |
 | `plimsoll/` | `scripts/figures/s08_risk.py` (stage `risk`) | Plimsoll `examples/taiex/output/`: TAIEX daily close, Taiwan Stock Exchange, 1990–2026 | `breach_ratio.csv`, `tests.csv`, `zones.csv`, `episodes.csv` |
 
 The Taipei and New Taipei districts are drawn from `geometry/taipei_districts.json`, written by stage `taiwan` from `scripts/figures/data/geometry/taipei_towns.geojson`: the 41 districts of the Ministry of the Interior's district boundaries (鄉鎮市區界線), taken from `towns-10t.json` of the taiwan-atlas package (MIT, version 2021.9.20). The map CSV names each district by its town code.

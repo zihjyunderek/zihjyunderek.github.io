@@ -1,12 +1,10 @@
 ---
 title: "MGWR"
 tagline: "Multiscale geographically weighted regression on New York City rents: predictors chosen by AICc, three nested models, a bandwidth for every predictor, and diagnostics for the local estimates."
+abstract: "Ordinary regression gives each predictor one coefficient for a whole city. This study asks which census characteristics go with a tract’s median rent in New York City, and over what distance each relationship holds. On 2,158 census tracts, five predictors are chosen by AICc, and ordinary least squares, geographically weighted regression (GWR) and multiscale GWR (MGWR) are fitted to the same data. MGWR fits best: adjusted R² rises from 0.650 under ordinary least squares to 0.747, and the positive spatial autocorrelation of the residuals disappears. The scale differs by predictor. The income coefficient changes within the 44 nearest tracts, while the college-degree coefficient draws on the 1,015 nearest, almost half the city."
+keywords: ["spatial nonstationarity", "multiscale GWR", "bandwidth selection", "housing rents", "New York City"]
 domain: spatial
 stack: ["Python", "MGWR", "GWR", "GeoPandas"]
-stats:
-  - { value: "0.747", label: "MGWR adjusted R²" }
-  - { value: "44–1,015", label: "bandwidths, tracts" }
-  - { value: "2,158", label: "census tracts" }
 featured: true
 order: 5
 status: research
@@ -14,20 +12,40 @@ repo: "https://github.com/zihjyunderek/MGWR"
 basis: public-data
 ---
 
-Ordinary regression fits one coefficient per predictor for the whole city, so an extra point of income is assumed to change rents by the same amount in Manhattan as in Staten Island. **Multiscale Geographically Weighted Regression (MGWR)** fits a coefficient for every place and lets each predictor choose the distance over which its relationship holds, which gives a coefficient surface per variable instead of a single number.
+## Introduction
 
-> I run this workflow across US cities in research at Gensler, whose data is confidential under NDA. The example below runs the same steps on public American Community Survey data for New York City.
+An ordinary regression of rents on neighborhood characteristics fits one coefficient per predictor for the whole city, so an extra point of income is assumed to change rents by the same amount in Manhattan as in Staten Island. Geographically weighted regression (GWR) drops that assumption: it estimates the coefficients again at every location, from the observations nearby (Brunsdon, Fotheringham and Charlton, 1996). The number of neighbors used, the bandwidth, is shared by all predictors.
 
-## The workflow
+**Multiscale GWR (MGWR)** gives each predictor a bandwidth of its own (Fotheringham, Yang and Kang, 2017). The bandwidth then becomes a result: it says whether a relationship changes from one neighborhood to the next or holds across the city. This page asks two questions about New York:
 
-- **Variable selection.** Forward selection on GWR's AICc, with the bandwidth searched again at every step.
-- **Calibration.** OLS, GWR and MGWR on the same predictors, adaptive bisquare kernels, bandwidths chosen by AICc.
-- **Diagnostics.** Model comparison (adjusted R², AICc, ENP), global and local collinearity, significance corrected for multiple tests, and Moran's I on the residuals.
-- **Maps.** Coefficient surfaces masked by significance, and standardized residuals for every model.
+1. Which census characteristics go with a tract's median gross rent?
+2. At what spatial scale does each of these relationships hold?
 
-## New York City, step by step
+> I run this workflow across US cities in research at Gensler, whose data is confidential under NDA. This page runs the same steps on public data.
 
-The example asks what goes with a tract's median gross rent. Eight census indicators are candidates; every variable is standardized.
+## Data
+
+The data are the American Community Survey 2019–2023 5-year estimates for the census tracts of the five New York City counties. The sample is the 2,158 tracts with at least 500 residents, 200 households and a value for every variable. The outcome is median gross rent, which the survey top-codes at $3,500; 70 tracts are at that value.
+
+Eight indicators are candidate predictors: household income, rooms per home, transit commuters, homes built before 1940, adults with a college degree, population density, foreign-born residents and median age. Rent, income and density enter in logs. Every variable is standardized, so a coefficient is the change in log rent, in standard deviations, that goes with one standard deviation more of the predictor.
+
+## Methods
+
+### Variable selection
+
+Predictors enter by forward selection on GWR's corrected Akaike information criterion (AICc). At each step the candidate that lowers AICc the most is added, with the bandwidth searched again. Selection stops when the best remaining candidate gains less than 10 points or five predictors are in.
+
+### Model calibration
+
+The chosen predictors are fitted three ways: one coefficient for the whole city (OLS), local coefficients with one shared bandwidth (GWR), and local coefficients with a bandwidth for each predictor (MGWR). GWR and MGWR use an adaptive bisquare kernel, with bandwidths counted in nearest tracts and chosen by AICc. The estimation uses the `mgwr` package (Oshan et al., 2019).
+
+### Diagnostics
+
+The models are compared by adjusted R², AICc and the effective number of parameters. Collinearity is checked for the city and again inside every GWR neighborhood, because local coefficients can be collinear where city-wide ones are not (Wheeler and Tiefelsdorf, 2005). The significance of the local estimates is corrected for multiple tests (da Silva and Fotheringham, 2016). Spatial autocorrelation left in the residuals is measured by Moran's I (Moran, 1950) on each tract's eight nearest neighbors.
+
+## Results
+
+### Selected predictors
 
 <Figure
   data="forward_selection.csv"
@@ -42,7 +60,7 @@ The example asks what goes with a tract's median gross rent. Eight census indica
 
 Household income enters first and already brings the adjusted R² to 0.725. Median age, the foreign-born share, the share of homes built before 1940 and the share of adults with a college degree follow, lowering AICc from 3,625 to 3,483, and the selected bandwidth grows from 46 to 199 tracts as predictors are added. Selection stopped at the cap of five predictors.
 
-The five predictors are then fitted three ways: one coefficient for the whole city (OLS), local coefficients with one shared bandwidth (GWR), and local coefficients with a bandwidth for each predictor (MGWR).
+### Model comparison
 
 <Figure
   data="model_comparison.csv"
@@ -52,7 +70,9 @@ The five predictors are then fitted three ways: one coefficient for the whole ci
   source="Same tracts and predictors as Figure 1."
 />
 
-One city-wide coefficient per predictor explains 65% of the variation in log rent and leaves residuals that cluster on the map (Moran's I 0.111). Letting coefficients vary raises the adjusted R² to 0.729 with one shared bandwidth and to 0.747 with a bandwidth for each predictor, and the positive clustering disappears. MGWR has the lowest AICc, 3,389 against 3,483 for GWR. Its residual Moran's I is slightly negative (−0.024, p = 0.012): small, but worth watching when a bandwidth is as narrow as 44 tracts.
+One city-wide coefficient per predictor explains 65% of the variation in log rent and leaves residuals that cluster on the map (Moran's I 0.111). Letting coefficients vary raises the adjusted R² to 0.729 with one shared bandwidth and to 0.747 with a bandwidth for each predictor, and the positive clustering disappears. MGWR has the lowest AICc, 3,389 against 3,483 for GWR.
+
+### Spatial scale
 
 <Figure
   data="bandwidths.csv"
@@ -69,6 +89,8 @@ One city-wide coefficient per predictor explains 65% of the variation in log ren
 
 GWR settles on 199 tracts for every term. MGWR spreads the terms from 44 to 1,015 tracts. Income's coefficient varies at the smallest scale, changing within a few dozen tracts. Education's varies at the largest: the 1,015 nearest tracts, almost half the city, inform each local estimate.
 
+### Local coefficients
+
 <Figure
   data="coefficients.csv"
   type="map"
@@ -83,9 +105,9 @@ GWR settles on 199 tracts for every term. MGWR spreads the terms from 44 to 1,01
   source="Same model as Table 1. Tract boundaries: TIGER/Line 2023 (U.S. Census Bureau)."
 />
 
-The college-degree coefficient is positive and significant in nearly every tract, between 0.08 and 0.25: a broad, steady premium. The income coefficient is significant in 58% of tracts and ranges from 0.28 to 1.40 where it is. Median age is the one negative term, from −0.58 to −0.13, significant in 24% of tracts. The foreign-born share and pre-1940 homes matter in pockets only, in 14% and 11% of tracts. These are associations in one cross-section, not causal effects.
+The college-degree coefficient is positive and significant in nearly every tract, between 0.08 and 0.25: a broad, steady premium. The income coefficient is significant in 58% of tracts and ranges from 0.28 to 1.40 where it is. Median age is the one negative term, from −0.58 to −0.13, significant in 24% of tracts. The foreign-born share and pre-1940 homes matter in pockets only, in 14% and 11% of tracts.
 
-## Checks on the local estimates
+### Collinearity and residuals
 
 <Figure
   data="diagnostics.csv"
@@ -95,7 +117,7 @@ The college-degree coefficient is positive and significant in nearly every tract
   source="Same model as Table 1. Bandwidths in nearest tracts."
 />
 
-City-wide, no predictor is collinear: the largest VIF is 2.37. Inside GWR neighborhoods the margin is thinner. Household income and college degree reach local VIFs of 10.48 and 10.57 in their worst neighborhoods, just past the usual threshold, so their local estimates should be read together.
+City-wide, no predictor is collinear: the largest VIF is 2.37. Inside GWR neighborhoods the margin is thinner. Household income and college degree reach local VIFs of 10.48 and 10.57 in their worst neighborhoods, just past the usual threshold.
 
 <Figure
   data="residuals.csv"
@@ -111,3 +133,22 @@ City-wide, no predictor is collinear: the largest VIF is 2.37. Inside GWR neighb
 />
 
 Under OLS, neighboring tracts tend to err in the same direction. Under GWR and MGWR the colors mix, which is what the drop in Moran's I in Table 1 measures. The change is hard to see by eye, so the statistic is reported beside every residual map.
+
+## Discussion
+
+Rents in New York go with income at the scale of a neighborhood and with education at the scale of the city. A single city-wide coefficient hides the first, and the shared bandwidth of GWR, 199 tracts, fits neither.
+
+Four limits apply. The estimates are associations in one cross-section, not causal effects. Income and college degree should be read together in the neighborhoods where their local VIFs pass 10. MGWR's residual Moran's I is slightly negative (−0.024, p = 0.012): small, but worth watching when a bandwidth is as narrow as 44 tracts. Rents above the survey's top code of $3,500 are not observed.
+
+## Data and code availability
+
+The census extract and the scripts that build every figure are in the [repository of this site](https://github.com/zihjyunderek/zihjyunderek.github.io) (`scripts/figures/s02_mgwr.py`). The data of the client work are confidential and are not used here.
+
+## References
+
+- Brunsdon, C., Fotheringham, A. S., and Charlton, M. E. (1996). Geographically weighted regression: A method for exploring spatial nonstationarity. *Geographical Analysis*, 28(4), 281–298. [doi:10.1111/j.1538-4632.1996.tb00936.x](https://doi.org/10.1111/j.1538-4632.1996.tb00936.x)
+- da Silva, A. R., and Fotheringham, A. S. (2016). The multiple testing issue in geographically weighted regression. *Geographical Analysis*, 48(3), 233–247. [doi:10.1111/gean.12084](https://doi.org/10.1111/gean.12084)
+- Fotheringham, A. S., Yang, W., and Kang, W. (2017). Multiscale geographically weighted regression (MGWR). *Annals of the American Association of Geographers*, 107(6), 1247–1265. [doi:10.1080/24694452.2017.1352480](https://doi.org/10.1080/24694452.2017.1352480)
+- Moran, P. A. P. (1950). Notes on continuous stochastic phenomena. *Biometrika*, 37(1–2), 17–23. [doi:10.1093/biomet/37.1-2.17](https://doi.org/10.1093/biomet/37.1-2.17)
+- Oshan, T., Li, Z., Kang, W., Wolf, L., and Fotheringham, A. S. (2019). mgwr: A Python implementation of multiscale geographically weighted regression for investigating process spatial heterogeneity and scale. *ISPRS International Journal of Geo-Information*, 8(6), 269. [doi:10.3390/ijgi8060269](https://doi.org/10.3390/ijgi8060269)
+- Wheeler, D., and Tiefelsdorf, M. (2005). Multicollinearity and correlation among local regression coefficients in geographically weighted regression. *Journal of Geographical Systems*, 7(2), 161–187. [doi:10.1007/s10109-005-0155-6](https://doi.org/10.1007/s10109-005-0155-6)

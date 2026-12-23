@@ -1,43 +1,52 @@
 ---
 title: "City Clusters"
 tagline: "Grouping census tracts into urban archetypes with seven algorithms in three families, then K-Medoids on a distance that weighs geography, so every archetype is anchored by a real tract."
+abstract: "Describing a city tract by tract produces too many numbers to read. This project groups census tracts into urban archetypes, neighborhoods that are alike on many measures at once, and asks how many groups the data support and how far the answer depends on the algorithm. Seven algorithms in three families are run on twelve census indicators for 2,159 New York City tracts. The groups are not sharply separated: for the four algorithms that take a number of clusters the silhouette never exceeds 0.24, and at five clusters their solutions agree only in part, with adjusted Rand indices of 0.36 to 0.52. The five archetypes, from K-Medoids on a distance that blends features with geography, are therefore read as cuts through a continuum. Each is described by a real tract."
+keywords: ["neighborhood typology", "cluster analysis", "K-Medoids", "cluster validity", "census tracts"]
 domain: urban
 stack: ["Python", "scikit-learn", "K-Medoids", "HDBSCAN"]
-stats:
-  - { value: "7", label: "algorithms" }
-  - { value: "3", label: "method families" }
-  - { value: "137", label: "metrics in the client work" }
 order: 6
 status: private
 basis: public-data
 ---
 
-Describing a city tract by tract produces too many numbers to read. Clustering condenses them into a few **urban archetypes**: groups of neighborhoods that look alike on many measures at once. The pipeline runs seven algorithms across three families, reports them side by side, and uses K-Medoids for the archetypes themselves.
+## Introduction
 
-> The 137 isochrone metrics and the client results are confidential under NDA. The figures on this page rerun the same steps on twelve public American Community Survey indicators for New York City.
+A neighborhood typology condenses many tract measures into a few **urban archetypes** that can be named, mapped and compared. Spielman and Singleton (2015) build one for the United States from the American Community Survey. Any such typology rests on choices that are often reported only in passing: the algorithm, the number of clusters and the role of geography. This project makes them explicit and asks three questions:
 
-## The approach
+1. How many groups do the data support?
+2. Do different algorithms find the same groups?
+3. What does each archetype look like, and which tract stands for it?
 
-In the client work each tract is described by 137 isochrone metrics, what can be reached within a walk, a transit ride or a drive, covering mobility, land use, economic conditions, environmental quality and urban form. Each family gets the preprocessing its assumptions need:
+> The method was developed in client work on 137 isochrone metrics per tract, what can be reached within a walk, a transit ride or a drive. Those metrics and results are confidential under NDA. This page reruns the same steps on public data.
 
-| Family | Algorithms | Features | Preprocessing |
-| --- | --- | --- | --- |
-| Numerical | K-Means, GMM, Ward | 30 curated | Yeo-Johnson power transform |
-| Spatial | K-Medoids (FasterPAM) | about 132 | Robust scaling and a fused distance |
-| Density | DBSCAN, HDBSCAN, OPTICS | 12 orthogonal | Yeo-Johnson power transform |
+## Data
 
-For every method and every K the pipeline computes three validity indices and writes everything into one self-contained dashboard per city.
+The data are twelve indicators from the American Community Survey 2019–2023 5-year estimates: population density, household income, gross rent, median age, college degree, poverty, renters, homes built before 1940, transit commuters, households with no vehicle, foreign-born residents and crowded homes. Density, income and rent enter in logs. The sample is the 2,159 New York City tracts with at least 500 residents, 200 households and all twelve indicators.
 
-## Design choices
+## Methods
 
-- **K-Medoids for the archetypes.** A medoid is a real tract, not an average, so every archetype has a neighborhood one can point to and describe.
-- **A fused distance.** Distance in the features is blended with distance on the ground, so tracts that are both alike and near land together.
-- **Robust scaling.** Centering on the median and scaling by the interquartile range keeps outlier tracts, with extreme rent or pollution, from dominating.
-- **FasterPAM.** The `kmedoids` package implements FasterPAM (Schubert and Rousseeuw, 2021); a fixed seed makes every run repeatable.
+### Algorithms
 
-## New York City, step by step
+Seven algorithms from three families are run side by side. Each family gets the preprocessing its assumptions need.
 
-The three families are run on twelve census indicators per tract, from population density and income to commuting and housing age. The first question is how many clusters the data supports.
+| Family | Algorithms | Preprocessing |
+| --- | --- | --- |
+| Numerical | K-Means, Gaussian mixture (GMM), Ward (1963) | Yeo-Johnson power transform |
+| Spatial | K-Medoids by FasterPAM (Schubert and Rousseeuw, 2021) | Robust scaling and a fused distance |
+| Density | DBSCAN, HDBSCAN (Campello, Moulavi and Sander, 2013), OPTICS (Ankerst et al., 1999) | Yeo-Johnson power transform, then four principal components |
+
+### K-Medoids on a fused distance
+
+K-Medoids gives the archetypes themselves, for two reasons. A medoid is a real tract, not an average, so every archetype has a neighborhood one can point to. And K-Medoids accepts any distance, so distance in the features can be blended with distance on the ground, and tracts that are both alike and near land together. The main solution gives geography a weight of 20%. Robust scaling, centering on the median and scaling by the interquartile range, keeps outlier tracts from dominating.
+
+### Validity and agreement
+
+Three indices score each solution for two to eight clusters: the silhouette (Rousseeuw, 1987), Davies-Bouldin (Davies and Bouldin, 1979) and Calinski-Harabasz (Caliński and Harabasz, 1974). Agreement between solutions is measured by the adjusted Rand index (Hubert and Arabie, 1985).
+
+## Results
+
+### Number of clusters
 
 <Figure
   data="validity.csv"
@@ -53,7 +62,9 @@ The three families are run on twelve census indicators per tract, from populatio
   source="American Community Survey 2019–2023, 5-year estimates (U.S. Census Bureau). 2,159 census tracts with at least 500 residents, 200 households and all twelve indicators. Built by scripts/figures/s03_archetypes.py."
 />
 
-No algorithm finds sharply separated groups: the silhouette never exceeds 0.24. It peaks at two or three clusters for every algorithm and declines slowly after that, so the indices alone do not settle K. At five clusters it stays between 0.14 and 0.20, with K-Medoids highest. For K-Medoids itself, five is the best of the solutions with four or more clusters, and the archetypes below use it.
+None of the four algorithms that take K finds sharply separated groups: the silhouette never exceeds 0.24. It peaks at two or three clusters for every algorithm and declines slowly after that, so the indices alone do not settle K. At five clusters it stays between 0.14 and 0.20, with K-Medoids highest. For K-Medoids itself, five has the highest silhouette of the solutions with four or more clusters, by a narrow margin over four; the other two indices favor fewer clusters. The archetypes below use five, which trades some separation for a finer description.
+
+### Density-based methods
 
 Density-based methods take no K. They find dense regions and leave the rest as noise.
 
@@ -65,7 +76,9 @@ Density-based methods take no K. They find dense regions and leave the rest as n
   source="Same tracts as Figure 1."
 />
 
-On this data they find one or two clusters. DBSCAN keeps 97% of tracts in two clusters, OPTICS puts every tract in one, and HDBSCAN finds two dense cores and leaves 90% of tracts as noise. The data show no sharply separated groups, so the archetypes below are best read as cuts through a continuum.
+On this data they find one or two clusters. DBSCAN keeps 97% of tracts in two clusters, OPTICS puts every tract in one, and HDBSCAN finds two dense cores and leaves 90% of tracts as noise.
+
+### Agreement between algorithms
 
 <Figure
   data="archetype_map.csv"
@@ -87,11 +100,9 @@ On this data they find one or two clusters. DBSCAN keeps 97% of tracts in two cl
   source="Same solutions as Figure 2."
 />
 
-The four solutions agree only in part: the adjusted Rand index runs from 0.36 to 0.52. Ward and GMM are closest to each other. K-Medoids, the only one that also weighs distance on the ground, agrees with the others at 0.36 to 0.41. That is why every algorithm is reported side by side.
+The four solutions agree only in part: the adjusted Rand index runs from 0.36 to 0.52. Ward and GMM are closest to each other. K-Medoids, the only one that also weighs distance on the ground, agrees with the others at 0.36 to 0.41.
 
-## The K-Medoids archetypes
-
-The geography weight decides how far closeness on the ground counts.
+### The weight of geography
 
 <Figure
   data="geography_map.csv"
@@ -105,7 +116,9 @@ The geography weight decides how far closeness on the ground counts.
   source="Same tracts as Figure 1, K = 5. Tract boundaries: TIGER/Line 2023 (U.S. Census Bureau)."
 />
 
-Each archetype has a medoid, the tract with the smallest total distance to the other members: an actual tract with its own numbers, not an average.
+The geography weight decides how far closeness on the ground counts. At zero, similar tracts group wherever they are; at 40%, archetypes turn into contiguous areas.
+
+### The five archetypes
 
 <Figure
   data="medoids.csv"
@@ -128,3 +141,25 @@ Each archetype has a medoid, the tract with the smallest total distance to the o
 />
 
 Archetype 1 is dense and poor: income 1.2 standard deviations below the city mean, poverty 1.2 above, mostly renters who commute by transit. Archetype 2 is dense and affluent, with the highest income, rent and share of college graduates. Archetype 3, the largest group, sits near the city mean with more foreign-born residents and more crowded homes. Archetypes 4 and 5 are the low-density edges: fewer renters, fewer transit commuters, more households with a car. The medoids make this concrete. Tract 83 in the Bronx, with a median income of $53,560 and a median rent of $1,356, stands for Archetype 1; Tract 563.01 in Brooklyn, at $146,458 and $2,780, for Archetype 2.
+
+## Discussion
+
+The three questions get one answer between them. The data show a continuum rather than separate types, so the number of groups is a choice, and algorithms draw the lines in different places. That is why every algorithm is reported side by side, and why each archetype is tied to a tract with its own numbers.
+
+Two limits apply. The indicators are survey estimates with sampling error, which is largest in small tracts. The weight of geography is set by the analyst: a higher weight gives areas that are easier to map and less alike inside.
+
+## Data and code availability
+
+The census extract and the scripts that build every figure are in the [repository of this site](https://github.com/zihjyunderek/zihjyunderek.github.io) (`scripts/figures/s03_archetypes.py`). The client metrics, results and code are confidential.
+
+## References
+
+- Ankerst, M., Breunig, M. M., Kriegel, H.-P., and Sander, J. (1999). OPTICS: Ordering points to identify the clustering structure. *Proceedings of the 1999 ACM SIGMOD International Conference on Management of Data*, 49–60. [doi:10.1145/304182.304187](https://doi.org/10.1145/304182.304187)
+- Caliński, T., and Harabasz, J. (1974). A dendrite method for cluster analysis. *Communications in Statistics*, 3(1), 1–27. [doi:10.1080/03610927408827101](https://doi.org/10.1080/03610927408827101)
+- Campello, R. J. G. B., Moulavi, D., and Sander, J. (2013). Density-based clustering based on hierarchical density estimates. *Advances in Knowledge Discovery and Data Mining*, 160–172. [doi:10.1007/978-3-642-37456-2_14](https://doi.org/10.1007/978-3-642-37456-2_14)
+- Davies, D. L., and Bouldin, D. W. (1979). A cluster separation measure. *IEEE Transactions on Pattern Analysis and Machine Intelligence*, PAMI-1(2), 224–227. [doi:10.1109/TPAMI.1979.4766909](https://doi.org/10.1109/TPAMI.1979.4766909)
+- Hubert, L., and Arabie, P. (1985). Comparing partitions. *Journal of Classification*, 2(1), 193–218. [doi:10.1007/BF01908075](https://doi.org/10.1007/BF01908075)
+- Rousseeuw, P. J. (1987). Silhouettes: A graphical aid to the interpretation and validation of cluster analysis. *Journal of Computational and Applied Mathematics*, 20, 53–65. [doi:10.1016/0377-0427(87)90125-7](https://doi.org/10.1016/0377-0427%2887%2990125-7)
+- Schubert, E., and Rousseeuw, P. J. (2021). Fast and eager k-medoids clustering: O(k) runtime improvement of the PAM, CLARA, and CLARANS algorithms. *Information Systems*, 101, 101804. [doi:10.1016/j.is.2021.101804](https://doi.org/10.1016/j.is.2021.101804)
+- Spielman, S. E., and Singleton, A. (2015). Studying neighborhoods using uncertain data from the American Community Survey: A contextual approach. *Annals of the Association of American Geographers*, 105(5), 1003–1025. [doi:10.1080/00045608.2015.1052335](https://doi.org/10.1080/00045608.2015.1052335)
+- Ward, J. H. (1963). Hierarchical grouping to optimize an objective function. *Journal of the American Statistical Association*, 58(301), 236–244. [doi:10.1080/01621459.1963.10500845](https://doi.org/10.1080/01621459.1963.10500845)

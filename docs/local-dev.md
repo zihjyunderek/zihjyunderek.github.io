@@ -38,7 +38,7 @@ dev 模式為了即時性會跳過部分優化；preview 才是 GitHub Pages 真
 
 ## 最常改的四個地方
 
-1. **新增/修改專案** → `src/content/projects/`（一個檔＝一個專案，frontmatter 規格見 README）
+1. **新增/修改專案** → `src/content/projects/`（一個檔＝一個專案，frontmatter 規格見 README）。每頁都是論文架構：frontmatter 的 `abstract`、`keywords`，加上固定順序的七個 `##` 章節（Introduction、Data、Methods、Results、Discussion、Data and code availability、References），少一個或順序不對 build 會失敗；章節編號由樣式產生，內文不用寫號碼
 2. **個人資料、連結** → `src/config.ts`
 3. **經歷、學歷、技能條** → `src/data/profile.ts`
 4. **在專案頁加圖或表** → 三步驟，完整規格見 README 的「Add a figure」：
