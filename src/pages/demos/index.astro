@@ -7,6 +7,7 @@
  * share the reading column, as on the Projects page.
  */
 import Base from '../../layouts/Base.astro';
+import FilterBar from '../../components/FilterBar.astro';
 import Section from '../../components/Section.astro';
 import { SITE, DOMAINS, PERSON_ID } from '../../config';
 import { DEMOS } from '../../data/demos';
@@ -42,8 +43,8 @@ const collectionLd = {
         <a href="/">Home</a> / <span>Demos</span>
       </nav>
       <h1>Demos</h1>
-      <p class="page-lead">Interactive pieces built beside the projects: dashboards and small tools, each on public or generated data.</p>
     </div>
+    <FilterBar label="Field" items={groups.map((g) => ({ id: g.key, text: `${g.label} (${g.items.length})` }))} />
   </header>
 
   {groups.map((g) => (

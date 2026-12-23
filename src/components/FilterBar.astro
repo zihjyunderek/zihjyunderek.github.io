@@ -1,0 +1,24 @@
+---
+/**
+ * The pill row under a page title (Projects, Experience, Demos): one pill per
+ * section of the page. A pill shows only its own section; pressed again, it
+ * shows every section. Without the script each pill is a plain link to its
+ * section, so the row works either way (src/scripts/filter.ts).
+ */
+interface Props {
+  /** name of the row, set in the rail */
+  label: string;
+  /** one entry per section: the section's id, and the words on the pill */
+  items: { id: string; text: string }[];
+}
+const { label, items } = Astro.props;
+---
+
+<div class="filter-label" id="filter-label">{label}</div>
+<ul class="filter" data-filter aria-labelledby="filter-label">
+  {items.map((i) => <li><a class="pill" href={`#${i.id}`}>{i.text}</a></li>)}
+</ul>
+
+<script>
+  import '../scripts/filter.ts';
+</script>

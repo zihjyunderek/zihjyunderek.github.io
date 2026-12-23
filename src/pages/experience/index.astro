@@ -1,5 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
+import FilterBar from '../../components/FilterBar.astro';
 import Section from '../../components/Section.astro';
 import Entry from '../../components/Entry.astro';
 import { SITE } from '../../config';
@@ -30,9 +31,13 @@ const breadcrumbLd = {
       </nav>
       <h1>Experience</h1>
     </div>
+    <FilterBar
+      label="Section"
+      items={[{ id: 'education', text: 'Education' }, { id: 'positions', text: 'Positions' }, { id: 'activities', text: 'Activities' }]}
+    />
   </header>
 
-  <Section title="Education">
+  <Section id="education" title="Education">
     <ul class="items timeline">
       {education.map((e) => (
         <Entry
@@ -46,8 +51,8 @@ const breadcrumbLd = {
     </ul>
   </Section>
 
-  <Section title="Positions">
-    <ul class="items timeline" id="positions" data-shown={SHOWN}>
+  <Section id="positions" title="Positions">
+    <ul class="items timeline" id="positions-list" data-shown={SHOWN}>
       {experience.map((e) => (
         <Entry
           when={e.when}
@@ -60,12 +65,12 @@ const breadcrumbLd = {
     </ul>
     {experience.length > SHOWN && (
       <div class="more-row" id="positions-more" hidden>
-        <button class="btn ghost" type="button" aria-controls="positions" aria-expanded="false">See all positions ({experience.length})</button>
+        <button class="btn ghost" type="button" aria-controls="positions-list" aria-expanded="false">See all positions ({experience.length})</button>
       </div>
     )}
     <script is:inline>
       (function () {
-        var list = document.getElementById('positions');
+        var list = document.getElementById('positions-list');
         var row = document.getElementById('positions-more');
         if (!list || !row) return;
         var shown = Number(list.getAttribute('data-shown'));
@@ -84,7 +89,7 @@ const breadcrumbLd = {
     </script>
   </Section>
 
-  <Section title="Activities">
+  <Section id="activities" title="Activities">
     <ul class="items timeline">
       {activities.map((e) => (
         <Entry

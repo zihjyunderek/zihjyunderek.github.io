@@ -1,6 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
 import Base from '../../layouts/Base.astro';
+import FilterBar from '../../components/FilterBar.astro';
 import Section from '../../components/Section.astro';
 import ProjectItem from '../../components/ProjectItem.astro';
 import { SITE, DOMAINS, PERSON_ID } from '../../config';
@@ -44,6 +45,7 @@ const collectionLd = {
       </nav>
       <h1>Projects</h1>
     </div>
+    <FilterBar label="Field" items={groups.map((g) => ({ id: g.key, text: `${g.label} (${g.items.length})` }))} />
   </header>
 
   {groups.map((g) => (
