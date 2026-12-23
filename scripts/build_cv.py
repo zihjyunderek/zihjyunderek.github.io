@@ -127,7 +127,7 @@ EDUCATION = [
 EXPERIENCE = [
     {
         "org": "Gensler Research Institute",
-        "role": "Project Consultant, Cities Research",
+        "role": "Project Consultant",
         "meta": "New York, United States (remote)",
         "when": "2025/02 – present",
         "bullets": [

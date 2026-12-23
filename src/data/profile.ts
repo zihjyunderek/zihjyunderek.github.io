@@ -45,18 +45,18 @@ export const experience: ExperienceEntry[] = [
     role: 'Incoming Management Associate, Risk Management',
     when: '2027/02 (expected)',
     where: 'Taipei',
-    note: 'Admitted to the CTBC Management Associate program, risk management track. Onboarding is expected in February 2027, after completion of military service.',
+    note: 'Admitted to the CTBC Management Associate program, risk management track. Onboarding is expected in February 2027.',
   },
   {
     org: 'Republic of China Army',
     role: 'Compulsory Military Service, 206th Infantry Brigade',
     when: '2026/08 – 2026/12',
     where: 'Guanxi, Hsinchu',
-    note: 'Statutory military service of the Republic of China (Taiwan): basic training, then assignment to the 206th Infantry Brigade in Guanxi, Hsinchu. Email is the best way to reach me during service.',
+    note: 'Statutory military service of the Republic of China (Taiwan): basic training, then assignment to the 206th Infantry Brigade in Guanxi, Hsinchu. Completed in December 2026.',
   },
   {
     org: 'Gensler Research Institute',
-    role: 'Project Consultant, Cities Research',
+    role: 'Project Consultant',
     when: '2025/02 – present',
     where: 'New York (remote from Taipei)',
     note: 'Statistical research on major US cities: geospatial regression models linking urban indicators to population, home prices, rents and city satisfaction. Flagship study: "Decoding the City: Unveiling NYC\'s Geographical Phenomena with MGWR".',
@@ -142,8 +142,8 @@ export interface StatusLine {
 export const status: StatusLine[] = [
   {
     label: 'Now',
-    parts: ['Military service', '206th Infantry Brigade', { detail: 'Guanxi, Hsinchu' }],
-    when: '2026/08 – 2026/12',
+    parts: ['City research', 'Gensler Research Institute', { detail: 'remote from Taipei' }],
+    when: '2025/02 – present',
   },
   {
     label: 'Next',
