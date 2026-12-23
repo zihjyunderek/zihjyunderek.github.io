@@ -176,30 +176,23 @@ main { display: block; flex: 1 0 auto; width: 100%; padding-bottom: var(--block)
 .btn.ghost:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
 button.btn { font-family: inherit; cursor: pointer; }  /* a button does not inherit the page's typeface */
 
-/* pill row under a page title (FilterBar.astro): its name in the rail, one
-   pill per section in the reading column; the pressed pill is filled */
-.filter-label { margin-top: 1.75rem; font-size: var(--fs-section); font-weight: 700; line-height: 1.6; letter-spacing: -0.01em; color: var(--ink); }
-.filter { display: flex; flex-wrap: wrap; gap: 0.6rem; margin: 1.75rem 0 0; padding: 0; list-style: none; }
-.pill {
+/* filter row under a page title (FilterBar.astro), in the reading column. It
+   stands on the hairline of the list below it: no space under the row, and
+   the chosen tab is underlined on that line, as in the header */
+.filter { grid-column: 2; display: flex; flex-wrap: wrap; gap: 0 1.75rem; margin: 1.1rem 0 0; padding: 0; list-style: none; }
+.tab {
   display: block;
-  padding: 0.35rem 1rem;
-  border: 1px solid var(--rule-2);
-  border-radius: 999px;
-  background: var(--bg-raised);
-  font-size: var(--fs-meta);
-  font-weight: 600;
+  padding: 0.55rem 0 0.7rem;
+  font-size: var(--fs-body);
   line-height: 1.4;
-  color: var(--ink);
+  color: var(--ink-2);
   text-decoration: none;
-  transition: background 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+  transition: color 0.14s ease, box-shadow 0.14s ease;
 }
-.pill:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
-/* the cross says that a second press clears it; it takes its room from the
-   padding, so the row does not move */
-.pill[aria-pressed='true'] { padding-inline: 0.6rem; border-color: var(--accent); background: var(--accent); color: #fff; }
-.pill[aria-pressed='true']::after { content: '\00d7' / ''; display: inline-block; width: 0.5rem; margin-left: 0.3rem; font-weight: 400; }
-.pill:focus-visible { border-radius: 999px; }
-@media (max-width: 760px) { .filter { margin-top: 0.75rem; } }
+.tab .count { margin-left: 0.1rem; font-size: var(--fs-meta); color: var(--ink-3); font-variant-numeric: tabular-nums; }
+.tab:hover { color: var(--accent); box-shadow: inset 0 -2px 0 var(--accent-border); }
+.tab[aria-pressed='true'] { color: var(--accent); box-shadow: inset 0 -2px 0 var(--accent); }
+@media (max-width: 760px) { .filter { grid-column: 1; } }
 .block[hidden] { display: none; }
 /* the scroll bar stays while a filter shortens the page, so nothing moves sideways */
 html:has(.filter) { overflow-y: scroll; }
@@ -404,7 +397,8 @@ html:has(.filter) { overflow-y: scroll; }
 .breadcrumb a { color: var(--ink-2); }
 .page-head h1 { font-size: var(--fs-page); letter-spacing: -0.015em; }
 .page-head .lead, .page-head .page-lead { margin-top: 1.1rem; font-size: var(--fs-item); color: var(--ink-2); line-height: 1.6; }
-.page-head + .block, .page-head:has(.pill[aria-pressed='true']) ~ .block { margin-top: clamp(2.75rem, 6vw, 3.75rem); }
+.page-head + .block { margin-top: clamp(2.75rem, 6vw, 3.75rem); }
+.page-head:has(.filter) ~ .block:not(.block:not([hidden]) ~ .block) { margin-top: 0; }  /* the first section shown */
 
 /* project page: facts line under the title */
 .facts-line { margin-top: 1.25rem; font-size: var(--fs-meta); color: var(--ink-3); }

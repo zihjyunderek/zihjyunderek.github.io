@@ -1,33 +1,33 @@
 /**
- * The pill row (src/components/FilterBar.astro): a pressed pill hides every
- * other section of the page, a second press shows them all again. The choice
- * is kept in the address (/projects/#finance), so a filtered page can be
- * linked. Without this script the pills are links to their sections.
+ * The filter row (src/components/FilterBar.astro): a chosen tab hides every
+ * other section of the page; All, or the same tab again, shows them all. The
+ * choice is kept in the address (/projects/#finance), so a filtered page can
+ * be linked. Without this script the tabs are links to their sections.
  */
-const pills = Array.from(document.querySelectorAll<HTMLAnchorElement>('[data-filter] .pill'));
-const idOf = (pill: HTMLAnchorElement) => pill.hash.slice(1);
-const known = (id: string) => (pills.some((p) => idOf(p) === id) ? id : '');
+const tabs = Array.from(document.querySelectorAll<HTMLAnchorElement>('[data-filter] .tab'));
+const idOf = (tab: HTMLAnchorElement) => tab.hash.slice(1);
+const known = (id: string) => (tabs.some((p) => idOf(p) === id) ? id : '');
 
 function show(id: string) {
-  for (const pill of pills) {
-    const on = idOf(pill) === id;
-    pill.setAttribute('aria-pressed', String(on));
-    document.getElementById(idOf(pill))?.toggleAttribute('hidden', id !== '' && !on);
+  for (const tab of tabs) {
+    const on = idOf(tab) === id;
+    tab.setAttribute('aria-pressed', String(on));
+    if (idOf(tab)) document.getElementById(idOf(tab))?.toggleAttribute('hidden', id !== '' && !on);
   }
 }
 
-for (const pill of pills) {
-  pill.setAttribute('role', 'button');
-  pill.addEventListener('click', (event) => {
+for (const tab of tabs) {
+  tab.setAttribute('role', 'button');
+  tab.addEventListener('click', (event) => {
     event.preventDefault();
-    const id = pill.getAttribute('aria-pressed') === 'true' ? '' : idOf(pill);
+    const id = tab.getAttribute('aria-pressed') === 'true' ? '' : idOf(tab);
     show(id);
     history.replaceState(null, '', id ? `#${id}` : location.pathname + location.search);
   });
-  pill.addEventListener('keydown', (event) => {
+  tab.addEventListener('keydown', (event) => {
     if (event.key === ' ') {
       event.preventDefault();
-      pill.click();
+      tab.click();
     }
   });
 }

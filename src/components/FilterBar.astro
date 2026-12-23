@@ -1,22 +1,32 @@
 ---
 /**
- * The pill row under a page title (Projects, Experience, Demos): one pill per
- * section of the page. A pill shows only its own section; pressed again, it
- * shows every section. Without the script each pill is a plain link to its
- * section, so the row works either way (src/scripts/filter.ts).
+ * The filter row under a page title (Projects, Experience, Demos): All, then
+ * one tab per section of the page. The row stands on the hairline that opens
+ * the list, and the chosen tab is underlined there, like the page in the
+ * header. A tab shows only its own section; All, or the same tab again, shows
+ * every section. Without the script each tab is a plain link to its section,
+ * so the row works either way (src/scripts/filter.ts).
  */
 interface Props {
-  /** name of the row, set in the rail */
-  label: string;
-  /** one entry per section: the section's id, and the words on the pill */
-  items: { id: string; text: string }[];
+  /** one entry per section: the section's id, its name, and how many items it holds */
+  items: { id: string; text: string; count?: number }[];
 }
-const { label, items } = Astro.props;
+const { items } = Astro.props;
+const counted = items.every((i) => i.count !== undefined);
+const all = { id: '', text: 'All', count: counted ? items.reduce((n, i) => n + (i.count ?? 0), 0) : undefined };
 ---
 
-<div class="filter-label" id="filter-label">{label}</div>
-<ul class="filter" data-filter aria-labelledby="filter-label">
-  {items.map((i) => <li><a class="pill" href={`#${i.id}`}>{i.text}</a></li>)}
+<ul class="filter" data-filter aria-label="Show">
+  {
+    [all, ...items].map((i) => (
+      <li>
+        <a class="tab" href={`#${i.id}`}>
+          {i.text}
+          {i.count !== undefined && <span class="count">{i.count}</span>}
+        </a>
+      </li>
+    ))
+  }
 </ul>
 
 <script>

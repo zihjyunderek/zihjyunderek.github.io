@@ -45,7 +45,7 @@ const collectionLd = {
       </nav>
       <h1>Projects</h1>
     </div>
-    <FilterBar label="Field" items={groups.map((g) => ({ id: g.key, text: `${g.label} (${g.items.length})` }))} />
+    <FilterBar items={groups.map((g) => ({ id: g.key, text: g.label, count: g.items.length }))} />
   </header>
 
   {groups.map((g) => (
