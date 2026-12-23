@@ -76,7 +76,7 @@ def g7var() -> None:
     if t["event"].isna().any():
         raise ValueError("Table_7-1.csv has an event that is not in EVENTS")
     rows = []
-    for when, col in (("10 days before", "ATM_pre"), ("10 days after", "ATM_post")):
+    for when, col in (("Before", "ATM_pre"), ("After", "ATM_post")):
         rows.append(pd.DataFrame({"event": t["event"], "pair": t["Pair"], "window": when, "atm": t[col].round(2)}))
     pd.concat(rows).to_csv(config.FIGURE_DATA / "implied-vol-var" / "events.csv", index=False)
 

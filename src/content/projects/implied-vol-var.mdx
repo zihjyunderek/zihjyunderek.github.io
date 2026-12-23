@@ -37,7 +37,7 @@ Five models represent current practice: historical simulation, RiskMetrics (J.P.
 
 ### Machine learning
 
-Random forest, XGBoost, LightGBM and CatBoost, and three neural networks (FFNN, RNN, LSTM), read the same two implied volatilities and their product. The ensembles learn the quantiles that QR-IM fits on the training sample, as in Blom, de Lange and Risstad (2023), so any gain over QR-IM comes from the shape of the link; the networks learn from the returns themselves. Both can pick up nonlinear and regime-dependent links that a linear quantile model misses.
+Random forest, XGBoost, LightGBM and CatBoost read the same two implied volatilities as QR-IM. They learn the quantiles that QR-IM fits on the training sample, as in Blom, de Lange and Risstad (2023), so any gain over QR-IM comes from the shape of the link. Three neural networks (FFNN, RNN, LSTM) read the two volatilities and their product, and learn from the returns themselves. Both can pick up nonlinear and regime-dependent links that a linear quantile model misses.
 
 ### Backtests
 
@@ -94,7 +94,7 @@ QR-IM, GJR-GARCH and all four ensemble models are green in every pair. Each neur
   color="window"
   xLabel="One-week ATM implied volatility, % a year"
   title="Implied volatility before and after four US tariff announcements"
-  caption="Each dot is one currency pair (EUR/USD, USD/JPY, AUD/USD): the mean of the 10 trading days before or after the announcement. Hover or tap a dot for the pair."
+  caption="Each dot is one currency pair (EUR/USD, USD/JPY, AUD/USD): the mean over the trading days just before or just after the announcement. Hover or tap a dot for the pair."
   source="Thesis Table 7-1."
 />
 
