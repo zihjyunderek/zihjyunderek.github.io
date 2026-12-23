@@ -9,7 +9,7 @@
 
 | 項目 | 由誰產生 | 線上位置 | 狀態 |
 | --- | --- | --- | --- |
-| Sitemap | `@astrojs/sitemap` | `/sitemap-index.xml`（含 18 頁） | 已完成 |
+| Sitemap | `@astrojs/sitemap` | `/sitemap-index.xml`（含 15 頁） | 已完成 |
 | robots.txt | `public/robots.txt` | `/robots.txt`，已宣告 sitemap | 已完成 |
 | Canonical URL | `src/layouts/Base.astro` | 每頁自動產生 | 已完成 |
 | Meta description | `src/config.ts` | 每頁 | 已完成 |
@@ -58,7 +58,7 @@ Cancelled 的典型訊息是 `Canceling since a higher priority waiting request 
 
 Search Console 左側 → **索引 → Sitemap** → 輸入 `sitemap-index.xml` → 提交。
 
-狀態顯示「成功」即可。18 個頁面（首頁、4 個列表頁、13 個專案頁）會被自動帶入，之後新增專案不用再提交一次。
+狀態顯示「成功」即可。15 個頁面（首頁、Projects 與 6 個專案頁、Demos 與 4 個 demo 頁、Experience、Contact）會被自動帶入，之後新增專案不用再提交一次。
 
 **如果狀態是「無法擷取」**，先看另外兩欄再決定要不要動手：
 
@@ -84,7 +84,7 @@ Search Console 左側 → **索引 → Sitemap** → 輸入 `sitemap-index.xml` 
 2. `/projects/`
 3. 最想被搜到的 2–3 個專案頁（例如 `/projects/atlas/`、`/projects/multiscale-gwr/`、`/projects/implied-vol-var/`）。2026-11 改版後舊網址（例如 `/projects/decoding-the-city-mgwr/`）會轉到新頁，舊網址不必再送
 
-> 這個站只有 18 頁，而且每一頁都能從首頁點得到。依 Google 的說法，500 頁以下且能從首頁走到的網站「其實不需要 sitemap」。送出首頁之後，爬蟲會沿著導覽列和專案連結自己走完其餘 17 頁。sitemap 是加速用的保險，不是前提。
+> 這個站只有 15 頁，而且每一頁都能從首頁點得到。依 Google 的說法，500 頁以下且能從首頁走到的網站「其實不需要 sitemap」。送出首頁之後，爬蟲會沿著導覽列和專案連結自己走完其餘 14 頁。sitemap 是加速用的保險，不是前提。
 
 ### Step 5：Bing Webmaster Tools
 
@@ -126,7 +126,7 @@ Bing 的索引同時供給 DuckDuckGo、Yahoo 及部分 AI 搜尋產品，五分
 ## 驗收方式
 
 - Google 搜尋 `site:zihjyunderek.github.io` → 看實際收錄幾頁
-- Search Console → **索引 → 網頁** → 已建立索引數量應逐步逼近 18
+- Search Console → **索引 → 網頁** → 已建立索引數量應逐步逼近 15（這個資源也會算進 `/Atlas/` 的頁面，看總數時先用網址篩掉）
 - Search Console → **成效** → 開始出現曝光與點擊
 - 用 <https://opengraph.xyz> 或 <https://metatags.io> 貼網址，確認社群縮圖與標題正確
 
@@ -305,3 +305,17 @@ Sitemap 送出日為 2026/8/10，已超過本文件自訂的 3 天門檻，因�
 1. push 之後等 GitHub Actions 綠勾，對首頁 `/` 送一次「要求建立索引」，讓新版首頁（短版自介、服役單位）較快更新到搜尋結果
 2. 一到兩週後回來看：已建立索引是否到 18、`sitemap-0.xml` 是否轉為「成功」
 3. 若 `sitemap-0.xml` 讀取成功，可以刪掉狀態一直停在「無法擷取」的 `/sitemap.xml` 那筆，只保留一份，避免報表雜訊
+
+## 2026-12-23 結構化資料通知（Dataset）
+
+2026-12-15 Search Console 對 `https://zihjyunderek.github.io/` 與 `https://zihjyunderek.github.io/Atlas/` 各寄一封「資料集結構化資料問題：description 欄位中的字串長度無效」。
+
+| 問題 | 判讀 |
+| --- | --- |
+| 為什麼兩個資源都收到 | 個人網站的資源是網址前置字元，涵蓋它底下的所有網址，包括 `/Atlas/`。兩封信講的是同一頁 |
+| 哪一頁 | 當時的 Atlas 中文首頁：`Dataset` 的 description 只有 42 個字元，Google 要求 50 到 5,000。個人網站本身沒有任何 `Dataset` |
+| 影響 | 只影響 Google Dataset Search 能不能收錄那些資料集；一般搜尋的收錄與排名不受影響 |
+| 處理 | 在 Atlas repo 修正（每項資料的說明都在 50 字元以上，並有測試把關），這個 repo 不用改 |
+| push 之後 | 兩個資源都要做：左側 **資料集** 報表 → 點進該問題 → **驗證修正後的項目**。Google 重新檢查最多約兩週 |
+
+下次收到 `/Atlas/` 開頭網址的通知，先看 Atlas repo 的 `docs/google_seo.md`。
