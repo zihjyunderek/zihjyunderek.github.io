@@ -1,0 +1,77 @@
+# 中文履歷的文字。改完後執行：uv run python scripts/build_cv.py
+#
+# 內容對應 cv.yaml（英文版），兩份一起改。成品在 docs/cv/，不放上網站。
+# 專有名詞與方法縮寫保留英文；客戶專案寫範圍、產出與重點發現，不寫詳細的方法論。
+# 每一點寫成一行，句尾不加句號。
+name: 黃子竣
+labels: { education: 學歷, experience: 經歷, projects: 專案, skills: 榮譽與技能, honors: 榮譽, thesis: 論文：, sep: ， }
+
+contact:
+  - { icon: mail, text: derek4953098@gmail.com, url: "mailto:derek4953098@gmail.com" }
+  - { icon: web, text: zihjyunderek.github.io, url: "https://zihjyunderek.github.io/" }
+  - { icon: github, text: github.com/zihjyunderek, url: "https://github.com/zihjyunderek" }
+  - { icon: linkedin, text: in/derekhuang0426, url: "https://www.linkedin.com/in/derekhuang0426/" }
+
+education:
+  - org: 國立政治大學
+    role: 金融學系碩士
+    side: GPA 4.21 / 4.3
+    when: 2024 – 2026
+    thesis: { text: 運用選擇權隱含波動率預測現貨風險值 (VaR)：以 G7 貨幣對為例, url: "https://zihjyunderek.github.io/attachments/education/nccu-thesis.pdf" }
+  - org: 國立臺灣大學
+    role: 經濟學系學士
+    side: GPA 3.6 / 4.3
+    when: 2020 – 2024
+
+experience:
+  - org: Gensler Research Institute
+    role: Project Consultant
+    side: 紐約，台北遠端
+    when: 2025.02 – 至今
+    bullets:
+      - '主力研究 City Design Index (CDI)：以 MGWR 與分群模型分析美國 31 座城市的 137 項都市指標'
+      - 交付 15 座城市共 103 份互動儀表板、方法論 demo，以及給不動產開發商的選址流程 demo
+      - 撰寫 2 篇論文與 11 份簡報；主要發現：控制社經地位後，城市設計仍與居民滿意度相關
+      - 定期維護 35 座城市、15,854 個普查區的指標資料庫，並在每週例會報告進度
+  - org: 中國信託商業銀行
+    role: 市場風險管理實習生
+    side: 台北
+    when: 2025.07 – 2025.08, 2025.10 – 2026.02
+    bullets:
+      - 以隱含波動率預測匯率風險值 VaR；碩士論文中，LightGBM 在七個貨幣對皆落在巴塞爾綠燈區
+      - 依巴塞爾加密資產標準 SCO60，設計穩定幣業務的風險管理機制
+      - 比較美國 GENIUS Act、香港《穩定幣條例》與歐盟 MiCA，並分析 2023 年 3 月的 USDC 脫鉤事件
+  - org: 鴻海精密工業
+    role: 風險管理暑期實習生
+    side: 新北
+    when: 2025.08 – 2025.09
+    bullets:
+      - 以 5+1 架構進行匯率的總經個案研究，預測重大事件前後的走勢；核對應收應付的交易紀錄
+  - org: 中華經濟研究院
+    role: 第一研究所專案助理
+    side: 台北
+    when: 2023.06 – 2023.12
+    bullets:
+      - 分析中國總體經濟，並建立所內研究用的經濟資料庫
+      - 為《經貿透視雙周刊》撰稿
+
+projects:
+  - name: Multiscale-GWR (MGWR)
+    links:
+      - { icon: web, text: 網站, url: "https://zihjyunderek.github.io/projects/multiscale-gwr/" }
+    bullets:
+      - 以 AICc 從八項普查指標中選出五項，解釋紐約市 2,158 個普查區的租金中位數
+      - 調整後 R² 由 OLS 的 0.650 升至 0.747；收入的影響範圍為鄰近 44 個普查區，大學學歷為 1,015 個
+  - name: PostGIS 資料庫：Atlas 台灣房市
+    links:
+      - { icon: web, text: 網站, url: "https://zihjyunderek.github.io/Atlas/" }
+      - { icon: github, text: GitHub, url: "https://github.com/zihjyunderek/Atlas" }
+    bullets:
+      - 整理 365 個鄉鎮市區的 20 項政府開放資料，包括 2012 年第四季起共 56 季的實價登錄
+      - 發布五篇研究：七大市場的預售屋契約量兩年內減少 77%，同一建案的價格上漲 4% 至 11%
+
+honors: { text: CFA Research Challenge 台灣區決賽, url: "https://zihjyunderek.github.io/attachments/experience/cfa-research-challenge.pdf", note: 第二名、最佳書面報告，2023 }
+skills:
+  - [專長, 量化金融、市場風險、衍生性商品、都市分析、機器學習]
+  - [工具, Python、R、PostgreSQL 與 PostGIS、LaTeX、Git、AI Agent Harness]
+  - [語言, 中文母語、英文熟練]

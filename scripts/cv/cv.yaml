@@ -1,0 +1,78 @@
+# Wording of the one-page CV. Edit here, then run: python scripts/build_cv.py
+#
+# Facts mirror src/data/profile.ts, the project pages and the Atlas README, so
+# change them together. Client work names scope, deliverables and headline
+# findings; the detailed methodology stays out. cv_zh.yaml is the Chinese copy: edit both. Every bullet is
+# one line without a final period; a CV past one page stops the build.
+name: Zih-Jyun (Derek) Huang
+labels: { education: Education, experience: Experience, projects: Projects, skills: Honors and skills, honors: Honors, thesis: "Thesis: ", sep: ", " }
+
+contact:
+  - { icon: mail, text: derek4953098@gmail.com, url: "mailto:derek4953098@gmail.com" }
+  - { icon: web, text: zihjyunderek.github.io, url: "https://zihjyunderek.github.io/" }
+  - { icon: github, text: github.com/zihjyunderek, url: "https://github.com/zihjyunderek" }
+  - { icon: linkedin, text: in/derekhuang0426, url: "https://www.linkedin.com/in/derekhuang0426/" }
+
+education:
+  - org: National Chengchi University
+    role: M.S. Money and Banking
+    side: GPA 4.21 / 4.3
+    when: 2024 – 2026
+    thesis: { text: "Forecasting FX Spot Value-at-Risk (VaR) Using Implied Volatility: Evidence from G7 Currency Pairs", url: "https://zihjyunderek.github.io/attachments/education/nccu-thesis.pdf" }
+  - org: National Taiwan University
+    role: B.A. Economics
+    side: GPA 3.6 / 4.3
+    when: 2020 – 2024
+
+experience:
+  - org: Gensler Research Institute
+    role: Project Consultant
+    side: New York (remote from Taipei)
+    when: Feb 2025 – present
+    bullets:
+      - "Flagship City Design Index (CDI): modeled 137 urban indicators in 31 US cities with MGWR and clustering"
+      - "Delivered 103 interactive dashboards for 15 cities, a methodology demo and a site-selection user journey"
+      - "Wrote 2 papers and 11 decks; key finding: design is linked to city satisfaction beyond socioeconomic status"
+      - "Maintain the metrics database (35 US cities, 15,854 census tracts) and report progress at weekly syncs"
+  - org: CTBC Bank
+    role: Intern, Market Risk Management
+    side: Taipei
+    when: Jul – Aug 2025, Oct 2025 – Feb 2026
+    bullets:
+      - "Forecast FX VaR from implied volatility; in my thesis, LightGBM stayed in Basel’s green zone on all 7 pairs"
+      - "Designed risk-management mechanisms for stablecoin business under the Basel standard SCO60"
+      - "Compared three stablecoin laws (US GENIUS Act, Hong Kong, EU MiCA) and studied the 2023 USDC de-peg"
+  - org: Hon Hai Precision (Foxconn)
+    role: Summer Intern, Risk Management
+    side: New Taipei
+    when: Aug – Sep 2025
+    bullets:
+      - "Researched FX macro case studies with the treasury’s 5+1 framework; reconciled AR and AP records"
+  - org: Chung-hua Institution for Economic Research
+    role: Project Assistant, First Division
+    side: Taipei
+    when: Jun – Dec 2023
+    bullets:
+      - "Analyzed China’s macroeconomy and built an economic database for the division’s research"
+      - "Wrote for Trade Insight Biweekly, a Taiwanese trade magazine"
+
+projects:
+  - name: Multiscale-GWR (MGWR)
+    links:
+      - { icon: web, text: Website, url: "https://zihjyunderek.github.io/projects/multiscale-gwr/" }
+    bullets:
+      - "Modeled median rent in 2,158 New York census tracts with five predictors, chosen by AICc from eight"
+      - "Adjusted R² rose from 0.650 (OLS) to 0.747; income acts within 44 tracts, college degree within 1,015"
+  - name: PostGIS Database (Atlas, Taiwan’s housing market)
+    links:
+      - { icon: web, text: Website, url: "https://zihjyunderek.github.io/Atlas/en/" }
+      - { icon: github, text: GitHub, url: "https://github.com/zihjyunderek/Atlas" }
+    bullets:
+      - "Collected 20 open-data items for 365 districts and towns, including 56 quarters of housing transactions"
+      - "Five studies: presale contracts in seven markets fell 77% (2024–2026); same-project prices rose 4% to 11%"
+
+honors: { text: "CFA Research Challenge, Taiwan Final", url: "https://zihjyunderek.github.io/attachments/experience/cfa-research-challenge.pdf", note: "2nd Place, Best Written Report, 2023" }
+skills:
+  - [Expertise, "Quantitative finance, market risk, derivatives, urban analytics, machine learning"]
+  - [Tools, "Python, R, PostgreSQL and PostGIS, LaTeX, Git, AI agent harness"]
+  - [Languages, "Traditional Chinese (native), English (proficient)"]

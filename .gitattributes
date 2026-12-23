@@ -1,0 +1,2 @@
+# PDFs are binary, so Windows never rewrites their line endings.
+*.pdf binary
